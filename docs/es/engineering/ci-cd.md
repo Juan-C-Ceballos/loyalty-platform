@@ -29,6 +29,7 @@ flowchart LR
 
 | Job | Se ejecuta en | Bloquea el merge |
 |---|---|---|
+| `docs` — espejo `docs/en` ↔ `docs/es`, línea de cambio de idioma, links (`scripts/check-docs.py`) | cada PR y push | sí |
 | `frontend` — lint, typecheck, tests unitarios, chequeo de claves i18n, build | cada PR y push | sí |
 | `backend` — build, tests unitarios y de integración | cada PR y push | sí |
 | `e2e-smoke` — flujos críticos | cada PR | sí |

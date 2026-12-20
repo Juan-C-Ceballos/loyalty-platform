@@ -4,13 +4,11 @@
 
 ## Tenant hierarchy
 
-```
-Organization (holds the license, has a plan/subscription)
- └── Brand (one commercial brand of the organization)
-      └── Location (physical restaurant: where points are earned and redeemed)
-
-Program (the points club, with its rules)
- └── Participating locations (may span brands; later, different owners)
+```mermaid
+flowchart TD
+  O["Organization<br/>holds the license, plan/subscription"] --> B["Brand<br/>commercial brand of the organization"]
+  B --> L["Location<br/>physical restaurant: points are earned and redeemed"]
+  P["Program<br/>the points club and its rules"] -. "participating locations<br/>(may span brands; later, different owners)" .-> L
 ```
 
 Keeping **Program** separate from **Organization** lets a group share points across all its brands and, later, build programs with locations from different owners.
@@ -48,10 +46,11 @@ A fixed QR code on the table does not work (anyone can scan it many times). Inst
 
 ## High-level architecture
 
-```
-[Customer PWA]  ─┐
-                 ├──>  [Backend API]  ──>  [PostgreSQL]
-[Staff dashboard]┘
+```mermaid
+flowchart LR
+  C["Customer PWA"] --> API["Backend API"]
+  S["Staff dashboard"] --> API
+  API --> DB[("PostgreSQL")]
 ```
 
 - Frontend: one React app with two areas (customer and dashboard).

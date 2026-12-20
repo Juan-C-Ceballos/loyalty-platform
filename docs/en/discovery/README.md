@@ -4,8 +4,9 @@
 
 How ideas are turned into agreed requirements.
 
-```
-idea / note ──> open question (Q-NN) ──> decision (D-NN) ──> requirement (REQ-NN, agreed)
+```mermaid
+flowchart LR
+  N["Idea / note"] --> Q["Open question<br/>Q-NN"] --> D["Decision<br/>D-NN"] --> R["Requirement<br/>REQ-NN, agreed"]
 ```
 
 | File | What goes there |

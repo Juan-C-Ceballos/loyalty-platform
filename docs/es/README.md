@@ -17,7 +17,9 @@ Una app de fidelización **licenciable** para restaurantes, franquicias y grupos
 | [`engineering/`](engineering/README.md) | Branches, PRs, CI/CD, testing, seguridad |
 | [`legal/`](legal/README.md) | Términos y responsabilidades |
 | [`business/`](business/) | Modelo de licenciamiento y cotizaciones |
+| [`glossary.md`](glossary.md) | Un término por concepto, en todos los idiomas |
 | [`notes/`](notes/) | Notas en bruto por fecha |
+| [`../reviews/`](../reviews/README.md) | Páginas de revisión para el product owner (en español) |
 | [`design/`](design/README.md) | Prototipos |
 | [`frontend/`](../../frontend/) · [`backend/`](../../backend/) | Código (desde la fase de construcción) |
 

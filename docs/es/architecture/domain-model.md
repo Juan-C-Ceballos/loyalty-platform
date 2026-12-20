@@ -4,13 +4,11 @@
 
 ## Jerarquía de tenants
 
-```
-Organization (holds the license, has a plan/subscription)
- └── Brand (one commercial brand of the organization)
-      └── Location (physical restaurant: where points are earned and redeemed)
-
-Program (the points club, with its rules)
- └── Participating locations (may span brands; later, different owners)
+```mermaid
+flowchart TD
+  O["Organización<br/>titular de la licencia, plan/suscripción"] --> B["Marca<br/>marca comercial de la organización"]
+  B --> L["Local<br/>restaurante físico: se acumulan y canjean puntos"]
+  P["Programa<br/>el club de puntos y sus reglas"] -. "locales adheridos<br/>(pueden ser de varias marcas; a futuro, de distintos dueños)" .-> L
 ```
 
 Mantener **Program** separado de **Organization** permite que un grupo comparta puntos entre todas sus marcas y, más adelante, crear programas con locales de distintos dueños.
@@ -48,10 +46,11 @@ Un código QR fijo en la mesa no es válido (cualquiera puede escanearlo muchas 
 
 ## Arquitectura de alto nivel
 
-```
-[Customer PWA]  ─┐
-                 ├──>  [Backend API]  ──>  [PostgreSQL]
-[Staff dashboard]┘
+```mermaid
+flowchart LR
+  C["PWA del cliente"] --> API["API backend"]
+  S["Panel del staff"] --> API
+  API --> DB[("PostgreSQL")]
 ```
 
 - Frontend: una sola app React con dos áreas (cliente y dashboard).
