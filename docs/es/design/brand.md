@@ -46,12 +46,35 @@ flowchart TD
   --space-4: 16px; --space-6: 24px; --space-8: 32px;
   --radius: 8px;
   --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.4);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }
 }
 ```
+
+## Breakpoints
+
+Mobile first: los estilos base apuntan a teléfonos y estos anchos mínimos agregan layout. Las variables CSS no se pueden usar en media queries, por eso los valores quedan fijos aquí y se replican en la configuración del frontend.
+
+| Nombre | Ancho mínimo | Uso típico |
+|---|---|---|
+| `sm` | 640 px | Teléfonos grandes |
+| `md` | 768 px | Tablets: el panel del staff empieza aquí |
+| `lg` | 1024 px | Notebooks |
+| `xl` | 1280 px | Escritorio |
 
 ## Reglas
 - **Accesibilidad**: WCAG 2.2 AA. Contraste de texto de al menos 4,5:1, áreas táctiles de al menos 44 × 44 px, foco visible y nunca el color como única forma de indicar un estado.
 - **Mobile first**: la app del cliente y las páginas de revisión se diseñan para el teléfono y después se amplían.
 - **Tono**: impersonal y formal (D-11).
+- **Movimiento**: solo `transform` y `opacity`, con los tokens de movimiento; las duraciones bajan a cero con `prefers-reduced-motion` (D-15).
+- **Carga**: skeletons con el layout final, nunca una pantalla en blanco o un spinner solo (D-15).
 - **Íconos**: un único set de íconos de contorno (se elige en el design system); no se usan emojis como íconos.
 - **Diagramas**: Mermaid con su tema por defecto (D-12).

@@ -45,3 +45,12 @@ Closed decisions only. Open topics live in [`discovery/open-questions.md`](disco
 
 ### D-14 · Brand in two layers, tokens only
 2026-12-20. The platform has its own brand (fixed tokens for neutrals, states, typography and spacing) and each tenant can override only the primary color and logo in the customer app, subject to a 4.5:1 contrast check. Every HTML page and screen uses the tokens of `design/brand.md`, never hard-coded values. The v0 tokens are provisional until the design system is defined.
+
+### D-15 · Interface quality rules
+2026-12-20. Every screen of the app follows these rules (REQ-60 to REQ-66):
+- **Responsive**, mobile first for the customer app, with the breakpoints of `design/brand.md`. The staff dashboard works from tablet width up.
+- **No hard-coded visual values** (colors, sizes, spacing, radii, durations): only tokens (D-14).
+- **No hard-coded text**: only i18n keys (D-03).
+- **Smooth motion**: short transitions on `transform` and `opacity`, using the motion tokens; reduced or removed when the user enables `prefers-reduced-motion`.
+- **Skeleton loading** for content that loads from the API, with the same layout as the final content (no layout shift), plus explicit empty and error states.
+- **Calm, warm and appetizing visual style** that invites customers to come back; direction and references in `design/inspiration.md`.

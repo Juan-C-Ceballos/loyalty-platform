@@ -45,3 +45,12 @@ Solo decisiones cerradas. Los temas abiertos están en [`discovery/open-question
 
 ### D-14 · Marca en dos capas, solo con tokens
 2026-12-20. La plataforma tiene su propia marca (tokens fijos para neutros, estados, tipografía y espaciado) y cada tenant puede reemplazar solo el color principal y el logo en la app del cliente, sujeto a un contraste de 4,5:1. Toda página HTML y toda pantalla usan los tokens de `design/brand.md`, nunca valores escritos a mano. Los tokens v0 son provisorios hasta que se defina el design system.
+
+### D-15 · Reglas de calidad de la interfaz
+2026-12-20. Toda pantalla de la app cumple estas reglas (REQ-60 a REQ-66):
+- **Responsiva**, mobile first para la app del cliente, con los breakpoints de `design/brand.md`. El panel del staff funciona desde el ancho de una tablet en adelante.
+- **Sin valores visuales escritos a mano** (colores, tamaños, espaciado, radios, duraciones): solo tokens (D-14).
+- **Sin texto escrito a mano**: solo claves de i18n (D-03).
+- **Animaciones suaves**: transiciones cortas sobre `transform` y `opacity`, con los tokens de movimiento; se reducen o eliminan cuando el usuario activa `prefers-reduced-motion`.
+- **Skeleton loading** para el contenido que se carga desde la API, con el mismo layout que el contenido final (sin saltos de layout), y estados vacíos y de error explícitos.
+- **Estilo visual tranquilo, cálido y apetitoso**, que invite a los clientes a volver; dirección y referencias en `design/inspiration.md`.

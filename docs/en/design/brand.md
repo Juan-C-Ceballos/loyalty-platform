@@ -46,12 +46,35 @@ flowchart TD
   --space-4: 16px; --space-6: 24px; --space-8: 32px;
   --radius: 8px;
   --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.4);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }
 }
 ```
+
+## Breakpoints
+
+Mobile first: base styles target phones and these minimum widths add layout. CSS variables cannot be used in media queries, so the values are fixed here and mirrored in the frontend configuration.
+
+| Name | Min width | Typical use |
+|---|---|---|
+| `sm` | 640 px | Large phones |
+| `md` | 768 px | Tablets: staff dashboard starts here |
+| `lg` | 1024 px | Laptops |
+| `xl` | 1280 px | Desktops |
 
 ## Rules
 - **Accessibility**: WCAG 2.2 AA. Text contrast at least 4.5:1, touch targets at least 44 × 44 px, visible focus, never color alone to convey a state.
 - **Mobile first**: the customer app and the review pages are designed for a phone and then widened.
 - **Tone**: impersonal and formal (D-11).
+- **Motion**: only `transform` and `opacity`, with the motion tokens; durations drop to zero with `prefers-reduced-motion` (D-15).
+- **Loading**: skeletons with the final layout, never a blank screen or a lone spinner (D-15).
 - **Icons**: one outline icon set (chosen in the design system); no emoji as icons.
 - **Diagrams**: Mermaid with its default theme (D-12).

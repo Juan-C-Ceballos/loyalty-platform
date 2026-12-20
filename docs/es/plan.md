@@ -15,7 +15,7 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 
 ## Próximos pasos
 
-- [ ] **Próximo: design system.** El propietario del producto entrega la lista de funcionalidades de interfaz; a partir de ella se definen componentes, pantallas y tokens finales en `docs/es/design/design-system.md` (reemplaza los tokens v0 de `brand.md`).
+- [ ] **Próximo: design system.** Insumos: `docs/es/design/inspiration.md`, D-15 y REQ-60 a REQ-66; el propietario del producto entrega el resto de las funcionalidades de interfaz. A partir de ellos se definen componentes, pantallas y tokens finales en `docs/es/design/design-system.md` (reemplaza los tokens v0 de `brand.md`).
 - [ ] Revisar `requirements.md` y `open-questions.md` con el product owner.
 - [ ] Responder Q-02 (backend) y Q-03 (hosting) antes de la fase de construcción. El detalle del despliegue (contenedores, entornos) se diseña con la primera etapa de construcción, que despliega un esqueleto mínimo en staging; no se deja para el final.
 - [ ] Elegir un nombre de producto (Q-01).
@@ -34,3 +34,4 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 - Decisión de base de datos (D-09), sin atribución de IA en los commits, docs bilingües en `docs/en/` y `docs/es/` (D-10).
 - Diagramas solo en Mermaid (D-12); repositorio preparado para sesiones de trabajo: skills, configuración compartida, verificación de docs en el CI, glosario (D-13).
 - Guía de marca con tokens v0 y skill `brand` (D-14); design system agendado como próximo paso.
+- Reglas de calidad de la interfaz (D-15, REQ-60 a REQ-66), tokens de movimiento y breakpoints, análisis de inspiración.
