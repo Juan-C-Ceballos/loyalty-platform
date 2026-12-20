@@ -20,6 +20,8 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - [ ] Choose a product name (Q-01).
 - [x] GitHub repository created and pushed (`main`, `develop`).
 - [x] Apply `docs/en/engineering/github-setup.md` ("Now" section).
+- [ ] Add `docs` as a required status check once the workflow has run (`docs/en/engineering/github-setup.md`).
+- [ ] Have a native speaker review the `nb` and `it` columns of `docs/en/glossary.md`.
 
 ## Log
 
@@ -29,3 +31,4 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - Repository structure, English everywhere, i18n approach, discovery docs, configuration and legal drafts.
 - Working name `loyalty-platform`; launch locales en, nb, es, it; engineering policies (`docs/en/engineering/`) and feature doc template.
 - Database decision (D-09), no AI attribution in commits, bilingual docs in `docs/en/` and `docs/es/` (D-10).
+- Mermaid-only diagrams (D-12); repository set up for working sessions: skills, shared settings, docs check in CI, glossary (D-13).

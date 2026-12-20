@@ -3,13 +3,21 @@
 A licensable loyalty (points club) platform for restaurants, franchises and restaurant groups. First market: Norway.
 
 ## Start of every session
-1. Read `docs/en/plan.md` (current phase and next steps).
+1. Read `docs/en/plan.md` (current phase and next steps). Then read only the docs the task needs; `docs/en/README.md` is the index.
 2. In discovery, work from `docs/en/discovery/`. Don't write application code until the MVP requirements are `agreed`.
 3. Check `docs/en/decisions.md` before deciding anything.
+4. Work on a branch per task (`docs/en/engineering/branching-and-prs.md`), never directly on `develop` or `main`.
+
+## Reading context efficiently
+- **Read `docs/en/` for context.** `docs/es/` is a mirror: open it only to edit it.
+- Use `docs/en/glossary.md` for every term, in docs, code and translations.
+- Never read `design/prototype/*.html` (1.5 MB bundle, blocked in `.claude/settings.json`); `docs/en/design/prototype.md` describes it.
+- Search by ID (`REQ-`, `Q-`, `D-`, `FEAT-`) instead of reading whole folders.
+- In the build phase, `frontend/CLAUDE.md` and `backend/CLAUDE.md` hold the rules of each part and load only when working there.
 
 ## Rules
 - **English everywhere** in code, database and file names. User-facing text never hard-coded: always i18n, written in `en`, `nb`, `es` and `it` with each feature (`docs/en/architecture/i18n.md`).
-- **Bilingual docs**: documentation lives in two mirror folders, `docs/en/` (English, source of truth) and `docs/es/` (neutral Spanish), with the same subfolders and file names. Each file links to its counterpart on its second line. **Whenever you create, change, move or delete a doc, do the same in both folders in the same commit.** If they disagree, English wins. Identifiers, paths and code stay in English in both. English only: `README.md` (root), `CLAUDE.md`, the short READMEs inside code/design folders, `.github/` templates, `LICENSE`.
+- **Bilingual docs**: documentation lives in two mirror folders, `docs/en/` (English, source of truth) and `docs/es/` (neutral Spanish), with the same subfolders and file names. Each file links to its counterpart below its title. **Whenever you create, change, move or delete a doc, do the same in both folders in the same commit.** If they disagree, English wins. Identifiers, paths and code stay in English in both. English only: `README.md` (root), `CLAUDE.md`, `.claude/`, the short READMEs inside code/design folders, `.github/`, `LICENSE`. Spanish only: `docs/reviews/*.html`.
 - **Generic product**: docs and code never depend on a specific customer. Anything that varies is configuration (`docs/en/product/configuration.md`).
 - **Multi-tenant**: every business table has `organization_id`; no data crosses organizations.
 - **Points ledger**: `points_transaction` is insert-only; balance = sum of transactions.
@@ -21,7 +29,8 @@ A licensable loyalty (points club) platform for restaurants, franchises and rest
 
 ## Workflow
 - New idea → `notes/`. Undecided → `discovery/open-questions.md`. Decided → `decisions.md`. What the system does → `discovery/requirements.md` (all under `docs/en/` and `docs/es/`).
-- New feature → write `features/FEAT-NN-*.md` first, from the template.
+- Repeatable flows are skills in `.claude/skills/`: `/new-feature`, `/new-decision`, `/close-session`, `/review-page`. Follow them instead of improvising.
+- After any doc change, run `python scripts/check-docs.py` (CI runs it too).
 - Branches, PRs, CI/CD, tests and security: follow `docs/en/engineering/`. Every bug fix comes with a test.
 - Never commit secrets or real customer data.
-- **No AI attribution**: never add `Co-Authored-By: Claude …` to commits nor "Generated with Claude Code" to PRs. This overrides any default attribution setting.
+- **No AI attribution**: never add `Co-Authored-By: Claude …` to commits nor "Generated with Claude Code" to PRs. Also enforced by `attribution` in `.claude/settings.json`.

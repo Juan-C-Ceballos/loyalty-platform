@@ -17,7 +17,9 @@ A **licensable** loyalty app for restaurants, franchises and restaurant groups. 
 | [`engineering/`](engineering/README.md) | Branches, PRs, CI/CD, testing, security |
 | [`legal/`](legal/README.md) | Terms and responsibilities |
 | [`business/`](business/) | Licensing model and quotes |
+| [`glossary.md`](glossary.md) | One term per concept, in every language |
 | [`notes/`](notes/) | Raw notes by date |
+| [`../reviews/`](../reviews/README.md) | Review pages for the product owner (Spanish) |
 | [`design/`](design/README.md) | Prototypes |
 | [`frontend/`](../../frontend/) · [`backend/`](../../backend/) | Code (from the build phase) |
 

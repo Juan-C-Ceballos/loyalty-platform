@@ -15,6 +15,9 @@ Repositorio: https://github.com/Juan-C-Ceballos/loyalty-platform (público, D-08
 - [x] **Advanced Security**: reporte privado de vulnerabilidades; alertas de Dependabot, alertas de malware, security updates (agrupadas); secret protection con push protection. AI Scan desactivado (créditos pagos).
 - [x] **Actions → General**: permisos de workflow = leer el contenido del repositorio.
 
+## Después de la primera ejecución del workflow `docs`
+- [ ] Agregar `docs` como status check obligatorio a los dos rulesets, y "require branches to be up to date".
+
 ## Cuando existan los primeros workflows (fase de build)
 - [ ] Agregar los status checks obligatorios (`frontend`, `backend`, `e2e-smoke`) a los dos rulesets, y "require branches to be up to date".
 - [ ] Code scanning: configuración por defecto de CodeQL.

@@ -1,0 +1,24 @@
+# Glosario
+
+[English](../en/glossary.md) · **Español**
+
+Un término por concepto, usado de la misma forma en los documentos, el código y las traducciones. El nombre en código es el identificador en la base de datos y en la API. Las columnas `nb` e `it` son propuestas pendientes de revisión por un hablante nativo.
+
+| Concepto | Nombre en código | en | es | nb | it |
+|---|---|---|---|---|---|
+| Titular de la licencia | `organization` | organization | organización | organisasjon | organizzazione |
+| Marca comercial | `brand` | brand | marca | merkevare | marchio |
+| Restaurante físico | `location` | location | local | restaurant | locale |
+| Club de puntos y sus reglas | `program` | program | programa | program | programma |
+| Cliente final | `customer` | customer | cliente | kunde | cliente |
+| Relación cliente ↔ programa | `membership` | membership | membresía | medlemskap | iscrizione |
+| Compra registrada en la caja | `purchase` | purchase | consumo | kjøp | consumazione |
+| Código QR de un solo uso de una compra | `purchase_token` | purchase code | código de consumo | kjøpskode | codice di acquisto |
+| Movimiento del libro de puntos | `points_transaction` | points transaction | movimiento de puntos | poengtransaksjon | movimento punti |
+| Artículo que se obtiene con puntos | `reward` | reward | recompensa | belønning | premio |
+| Pedido de una recompensa | `redemption` | redemption | canje | innløsning | riscatto |
+| Nivel alcanzado por un cliente | `tier` | tier | nivel | nivå | livello |
+| Personal que registra las compras | `cashier` | cashier | cajero | kasserer | cassiere |
+| Personal a cargo de un local | `location_manager` | location manager | gerente del local | daglig leder | responsabile del locale |
+| Administrador de la organización | `org_admin` | organization admin | administrador de la organización | organisasjonsadministrator | amministratore dell'organizzazione |
+| Comprobante de una compra | `receipt_number` | receipt | ticket | kvittering | scontrino |
