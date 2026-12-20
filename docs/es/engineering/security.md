@@ -5,10 +5,10 @@
 Borrador. Debe revisarse antes de la puesta en producción del primer cliente.
 
 ## Clientes (usuarios finales)
-- **Inicio de sesión sin contraseña** a través del proveedor de identidad (D-17): código de un solo uso por email o SMS (Q-08), o Google. 6 dígitos, válido 10 minutos, de un solo uso, máximo 5 intentos; después se requiere un código nuevo.
-- **Rate limiting** en los pedidos de código por email/teléfono y por IP.
+- **Inicio de sesión sin contraseña** a través del proveedor de identidad (D-17): código de un solo uso por email (D-34), o Google. 6 dígitos, válido 10 minutos, de un solo uso, máximo 5 intentos; después hace falta un código nuevo.
+- **Rate limiting** en los pedidos de código por email y por IP.
 - **Sesiones**: access token de vida corta + refresh token en una cookie `HttpOnly`, `Secure`, `SameSite`. Cerrar sesión revoca el refresh token.
-- **Datos**: solo email o teléfono, nombre (opcional) e idioma preferido. Exportar y borrar la cuenta desde la app (GDPR); el borrado anonimiza al cliente sin tocar el ledger.
+- **Datos**: solo email, nombre (opcional) e idioma preferido; sin número de teléfono (D-34). Exportar y borrar la cuenta desde la app (GDPR); el borrado anonimiza al cliente sin tocar el ledger.
 
 ## Staff
 - Email + contraseña (mínimo 12 caracteres, verificada contra contraseñas filtradas conocidas) o Google, y **2FA obligatorio para los admins de organización**.

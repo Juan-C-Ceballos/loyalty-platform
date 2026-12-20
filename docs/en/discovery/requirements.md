@@ -8,7 +8,7 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 
 | ID | Requirement | Status |
 |---|---|---|
-| REQ-01 | Customers sign up and sign in with a one-time code (email or phone, Q-08) or with Google, without a password (D-17) | draft |
+| REQ-01 | Customers sign up and sign in with a one-time code sent by email or with Google, without a password (D-17, D-34) | draft |
 | REQ-02 | Customers earn points by scanning a single-use QR code generated for their purchase | draft |
 | REQ-03 | Customers see their balance per program, the progress to the next reward and their transaction history | draft |
 | REQ-04 | Customers browse rewards by location and category | draft |

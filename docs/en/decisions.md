@@ -116,3 +116,9 @@ Local is never production, and real data never leaves production.
 
 ### D-32 · Stacked wallets and active wallet theme
 2026-12-20. In the customer app the wallets are stacked cards; switching brings the next one to the front. The theme of the organization that owns the active wallet applies to the whole app: primary and secondary colors, logo and a subtle background tint derived from the primary color.
+
+### D-33 · Default earning rate: 1 point per 10 currency units
+2026-12-20. Answers Q-05. New programs earn 1 point for every 10 units of the organization's currency (1 point per 10 NOK in Norway). Each organization can change it per program.
+
+### D-34 · Customer sign-in by email, no SMS
+2026-12-20. Answers Q-08. Customers sign in with a one-time code sent by email, or with Google. No SMS: it adds a cost per message and a phone number is not needed. The phone is not collected.

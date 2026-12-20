@@ -6,14 +6,14 @@ Status: `open` · `answered → D-NN`. Owner: who has to answer (`product` = pro
 
 | ID | Question | Owner | Status |
 |---|---|---|---|
-| Q-01 | Product name? Must work in Norwegian and English | product | open |
+| Q-01 | Product name? Must work in Norwegian and English. **Deferred** by the team | product | open |
 | Q-02 | Backend technology: Spring Boot or NestJS? Comparison in `architecture/backend.md` | tech | answered → D-28 |
 | Q-03 | Hosting? Must be in the EU/EEA | tech | open |
 | Q-04 | Do points expire? After how long? | product | answered → D-22 |
-| Q-05 | How many points per currency unit by default (for example, 1 point per 10 NOK)? It is the "exchange rate" between money spent and points | product | open |
+| Q-05 | How many points per currency unit by default (for example, 1 point per 10 NOK)? It is the "exchange rate" between money spent and points | product | answered → D-33 |
 | Q-06 | In a program shared by locations of different owners, who pays for a reward redeemed at another location? Not needed while a program belongs to one organization (D-25) | product | open |
-| Q-07 | License pricing: per organization, per location, with a quota of customers? Options in `business/licensing-model.md` | product | open |
-| Q-08 | Customer sign-in: email, phone or both? SMS costs money in Norway | product | open |
+| Q-07 | License pricing: per organization, per location, with a quota of customers? Options in `business/licensing-model.md`. **Deferred** by the team | product | open |
+| Q-08 | Customer sign-in: email, phone or both? SMS costs money in Norway | product | answered → D-34 |
 | Q-09 | Can a customer earn points on a purchase without being signed up yet (claim later)? | product | answered → D-23 |
 | Q-10 | How is text written by each restaurant translated (reward names, club name)? Option A: one `jsonb` column per text with one value per language (proposed). Option B: a separate translations table. Details in `architecture/i18n.md` | tech | open |
 | Q-11 | Who writes the end-customer terms: the provider (template) or each restaurant? | legal | open |
@@ -27,3 +27,4 @@ Status: `open` · `answered → D-NN`. Owner: who has to answer (`product` = pro
 | Q-19 | Are customer tiers needed (for example, silver and gold levels with more benefits)? Proposed: not in the MVP (REQ-95) | product | open |
 | Q-20 | Partial data: the pilot location makes about 300 pizzas per day plus other dishes (estimate in `notes/2026-12-20-pilot-volume.md`). Still needed: do those include takeaway and delivery, how many tickets per day, and what share of diners is expected to join the club? It validates the scale (D-27) and the license customer quota (Q-07) | product | open |
 | Q-21 | Design system: tokens missing for large radii, elevation shadows and warm neutral backgrounds (found while building prototype v2, which uses multiples of `--radius` and borders instead) | tech | answered → D-30 |
+| Q-22 | Default points expiry for new programs: after how many months, or never? Each program can change it (D-22) | product | open |

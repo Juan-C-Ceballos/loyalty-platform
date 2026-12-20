@@ -25,7 +25,7 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 - [x] Proveedor de identidad: Keycloak por ahora (D-29).
 - [ ] **Antes de producción**: revisar el proveedor de identidad con precios reales (mantener Keycloak o migrar, D-29).
 - [ ] Responder Q-03 (hosting) antes de la fase de construcción. El detalle del despliegue (contenedores, entornos) se diseña con la primera etapa de construcción, que despliega un esqueleto mínimo en staging; no se deja para el final.
-- [ ] Elegir un nombre de producto (Q-01).
+- [ ] Elegir un nombre de producto (Q-01, postergada).
 - [x] Repositorio de GitHub creado y subido (`main`, `develop`).
 - [x] Aplicar `docs/es/engineering/github-setup.md` (sección "Ahora").
 - [x] Agregar `docs` como status check obligatorio (`docs/es/engineering/github-setup.md`).
@@ -44,4 +44,4 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 - Guía de marca con tokens v0 y skill `brand` (D-14); design system agendado como próximo paso.
 - Reglas de calidad de la interfaz (D-15, REQ-60 a REQ-66), tokens de movimiento y breakpoints, análisis de inspiración.
 - Changelog generado con git-cliff y check `pr-title` (D-16).
-- Ronda 2 de discovery: inicio de sesión, autorización, entornos, contrato de la API, idempotencia, temas, billeteras, factories, escala (D-17 a D-27; Q-04 y Q-09 respondidas). Backend: Spring Boot (D-28). Estimación del volumen del piloto (`notes/2026-12-20-pilot-volume.md`). Proveedor de identidad: Keycloak, con revisión antes de producción (D-29). Mapa de entidades, prototipo v2 y primera página de revisión; ronda de comentarios: marca v0.1, barra lateral, billeteras apiladas, propuesta de roles fijos (D-30 a D-32).
+- Ronda 2 de discovery: inicio de sesión, autorización, entornos, contrato de la API, idempotencia, temas, billeteras, factories, escala (D-17 a D-27; Q-04 y Q-09 respondidas). Backend: Spring Boot (D-28). Estimación del volumen del piloto (`notes/2026-12-20-pilot-volume.md`). Proveedor de identidad: Keycloak, con revisión antes de producción (D-29). Mapa de entidades, prototipo v2 y primera página de revisión; ronda de comentarios: marca v0.1, barra lateral, billeteras apiladas, propuesta de roles fijos (D-30 a D-32). Respuestas: 1 punto cada 10 (D-33), ingreso por email sin SMS (D-34); Q-01 y Q-07 postergadas.

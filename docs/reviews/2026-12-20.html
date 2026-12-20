@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Revisión 2026-12-20 · loyalty-platform</title>
+<title>Club de puntos · Revisión del 20/12/2026</title>
 <style>
 /* Platform tokens: copied from docs/en/design/brand.md (v0.1) */
 :root {
@@ -79,254 +79,283 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; font-family: var(--font-sans); font-size: var(--font-size-md); line-height: var(--line-height); color: var(--color-text); background: var(--color-surface); }
-main { width: min(100%, 860px); margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
-h1 { font-size: var(--font-size-xl); margin: 0; line-height: 1.25; }
-h2 { font-size: var(--font-size-lg); margin: 0 0 var(--space-3); }
-h3 { font-size: var(--font-size-md); margin: 0; }
+body { margin: 0; font-family: var(--font-sans); font-size: var(--font-size-md); line-height: var(--line-height); color: var(--color-text); background: var(--color-bg); }
+h1, h2, h3 { margin: 0; line-height: 1.25; }
 p { margin: 0; }
-ul { margin: 0; padding-left: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); }
-a { color: var(--color-primary); }
 :focus-visible { outline: none; box-shadow: var(--focus-ring); }
-.muted { color: var(--color-text-muted); font-size: var(--font-size-sm); }
-.card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: calc(var(--radius) * 2); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
-.header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.tag { display: inline-block; font-size: var(--font-size-sm); font-weight: 600; color: var(--color-on-primary); background: var(--color-primary); border-radius: calc(var(--radius) * 3); padding: 0 var(--space-2); }
-.btn { min-height: calc(var(--space-8) + var(--space-3)); padding: 0 var(--space-4); border-radius: calc(var(--radius) * 3); border: 1px solid transparent; cursor: pointer; background: var(--color-primary); color: var(--color-on-primary); font: inherit; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); transition: transform var(--duration-fast) var(--ease-out); }
+.muted { color: var(--color-text-muted); }
+.icon { width: var(--space-6); height: var(--space-6); flex: none; }
+
+/* Hero */
+.hero { background: var(--color-primary); color: var(--color-on-primary); padding: var(--space-8) var(--space-4); }
+.hero-inner, .wrap { width: min(100%, 720px); margin: 0 auto; }
+.hero h1 { font-size: calc(var(--font-size-xl) * 1.15); margin-top: var(--space-2); }
+.hero p { margin-top: var(--space-3); max-width: 60ch; }
+.hero .top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; font-size: var(--font-size-sm); }
+.theme { display: inline-flex; align-items: center; gap: var(--space-2); min-height: calc(var(--space-8) + var(--space-3)); cursor: pointer; }
+.theme input { width: var(--space-6); height: var(--space-6); accent-color: var(--color-secondary); }
+
+/* Sections */
+.wrap { padding: 0 var(--space-4); }
+section { padding: var(--space-8) 0; border-bottom: 1px solid var(--color-border); }
+section:last-of-type { border-bottom: none; }
+.kicker { color: var(--color-secondary); font-weight: 700; font-size: var(--font-size-sm); letter-spacing: 0.04em; text-transform: uppercase; }
+section h2 { font-size: var(--font-size-xl); margin: var(--space-1) 0 var(--space-3); }
+section > .wrap > p { max-width: 62ch; }
+
+/* Steps */
+.steps { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-4); counter-reset: step; }
+.steps li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); align-items: start; }
+.bubble { width: calc(var(--space-8) + var(--space-4)); height: calc(var(--space-8) + var(--space-4)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 14%, var(--color-bg)); }
+.steps h3 { font-size: var(--font-size-md); }
+.steps p { color: var(--color-text-muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: calc(var(--space-8) + var(--space-4)); padding: 0 var(--space-6); border-radius: var(--radius-xl); border: 1px solid transparent; background: var(--color-primary); color: var(--color-on-primary); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform var(--duration-fast) var(--ease-out); }
 .btn:active { transform: scale(0.97); }
-.btn.ghost { background: transparent; color: var(--color-text); border-color: var(--color-border); }
-label.check { display: inline-flex; align-items: center; gap: var(--space-2); min-height: calc(var(--space-8) + var(--space-3)); }
-input[type="checkbox"] { width: var(--space-6); height: var(--space-6); accent-color: var(--color-primary); }
-textarea, select { width: 100%; font: inherit; color: inherit; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-2) var(--space-3); }
-textarea { min-height: calc(var(--space-8) * 2); resize: vertical; }
-select { min-height: calc(var(--space-8) + var(--space-3)); }
-.q-head { display: flex; gap: var(--space-2); align-items: baseline; flex-wrap: wrap; }
-.options { font-size: var(--font-size-sm); }
-.req { display: grid; grid-template-columns: 1fr; gap: var(--space-2); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+.btn.secondary { background: var(--color-secondary); color: var(--color-on-secondary); }
+.actions { margin-top: var(--space-6); }
+.subhead { margin-top: var(--space-8); font-size: var(--font-size-lg); }
+
+/* Questions */
+.question { margin-top: var(--space-8); }
+.question h3 { font-size: var(--font-size-lg); }
+.question .context { margin-top: var(--space-2); color: var(--color-text-muted); max-width: 62ch; }
+.choices { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); border: none; padding: 0; }
+.choices legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; }
+.choice span { display: inline-flex; align-items: center; min-height: calc(var(--space-8) + var(--space-3)); padding: 0 var(--space-4); border-radius: var(--radius-xl); border: 1px solid var(--color-border); background: var(--color-bg); cursor: pointer; transition: transform var(--duration-fast) var(--ease-out); }
+.choice input:checked + span { background: var(--color-primary); color: var(--color-on-primary); border-color: var(--color-primary); font-weight: 700; }
+.choice input:checked + span::before { content: ""; width: var(--space-2); height: var(--space-3); border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 0 var(--space-3) var(--space-1) 0; }
+.choice input:focus-visible + span { box-shadow: var(--focus-ring); }
+textarea, input[type="text"] { width: 100%; margin-top: var(--space-3); font: inherit; color: inherit; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-3); }
+textarea { min-height: calc(var(--space-8) * 2.5); resize: vertical; }
+label.small { display: block; margin-top: var(--space-3); font-size: var(--font-size-sm); color: var(--color-text-muted); }
+label.small input { margin-top: var(--space-1); }
+
+/* Requirements */
+.group { margin-top: var(--space-8); }
+.group h3 { font-size: var(--font-size-lg); display: flex; align-items: center; gap: var(--space-3); }
+.req { padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); }
 .req:last-child { border-bottom: none; }
-@media (min-width: 768px) { .req { grid-template-columns: 1fr 200px; align-items: center; } }
-.group-title { margin-top: var(--space-3); }
-.diagram { overflow-x: auto; background: var(--color-bg); }
-.status { display: flex; gap: var(--space-2); align-items: center; padding: var(--space-3); border-radius: var(--radius); border: 1px solid currentColor; color: var(--color-success); font-size: var(--font-size-sm); }
+.req .choices { margin-top: var(--space-3); }
+.req .note { display: none; }
+.req.with-changes .note { display: block; }
+
+/* Glossary */
+dl { margin: var(--space-6) 0 0; display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
+@media (min-width: 640px) { dl { grid-template-columns: 1fr 1fr; } }
+dt { font-weight: 700; color: var(--color-primary); }
+dd { margin: var(--space-1) 0 0; color: var(--color-text-muted); }
+
+/* Send */
+.sent { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-4); color: var(--color-success); font-weight: 700; }
 .hidden { display: none !important; }
-.icon { width: calc(var(--space-6) - var(--space-1)); height: calc(var(--space-6) - var(--space-1)); flex: none; }
+footer { padding: var(--space-8) var(--space-4); text-align: center; font-size: var(--font-size-sm); }
 </style>
 </head>
 <body>
-<main>
 
-  <header class="header">
-    <div>
-      <p class="muted">Revisión del producto · 20/12/2026</p>
-      <h1>Plataforma de fidelización para restaurantes</h1>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="top">
+      <span>Revisión del 20 de diciembre de 2026</span>
+      <label class="theme"><input type="checkbox" id="dark"><span>Modo oscuro</span></label>
     </div>
-    <label class="check"><input type="checkbox" id="dark"><span>Tema oscuro</span></label>
-  </header>
+    <h1>Club de puntos para restaurantes</h1>
+    <p>Una app para que los clientes sumen puntos cada vez que comen en el local y los cambien por recompensas. El restaurante elige las recompensas, los colores y las reglas; el cliente solo necesita su teléfono.</p>
+  </div>
+</header>
 
-  <!-- 1. Resumen -->
-  <section class="card">
-    <h2>Resumen</h2>
-    <p>El proyecto está en la etapa de <strong>descubrimiento</strong>: se define qué hace el producto antes de programarlo. Ya están decididas la arquitectura general, la seguridad, los idiomas y las reglas de diseño.</p>
-    <p>Esta revisión necesita respuestas a <strong>9 preguntas</strong> y la aprobación de <strong>22 requerimientos</strong>. Con eso se puede definir el MVP y empezar la construcción.</p>
-    <p>Hay un <strong>prototipo navegable</strong> con la app del cliente, la caja, el panel de la organización y el backoffice.</p>
-    <div><a class="btn" href="../../design/prototype/v2/index.html">Abrir el prototipo</a></div>
+<main>
+  <section>
+    <div class="wrap">
+      <p class="kicker">1 · El cliente</p>
+      <h2>Cómo lo vive el cliente</h2>
+      <ol class="steps" id="customerSteps"></ol>
+      <div class="actions"><a class="btn" href="../../design/prototype/v2/index.html">Ver el prototipo</a></div>
+    </div>
   </section>
 
-  <!-- 2. Cambios -->
-  <section class="card">
-    <h2>Cambios desde la última revisión</h2>
-    <p class="muted">Es la primera revisión: se resume todo lo decidido hasta hoy.</p>
-    <h3>Producto</h3>
-    <ul>
-      <li>Producto genérico que se vende como licencia a restaurantes, franquicias y grupos; el piloto es un cliente más. Primer mercado: Noruega.</li>
-      <li>Solo consumo en el local. Cada consumo genera un QR de un solo uso que vence en 5 minutos; sin cuenta no se acreditan puntos.</li>
-      <li>Cada cliente tiene una <strong>billetera por programa</strong>: los puntos de un programa solo se usan en sus locales. La organización decide qué locales comparten puntos.</li>
-      <li>El vencimiento de los puntos se configura por programa.</li>
-      <li>Una sola moneda por organización (NOK en Noruega).</li>
-      <li>Idiomas de la app: inglés, noruego, español e italiano.</li>
-    </ul>
-    <h3>Seguridad y permisos</h3>
-    <ul>
-      <li>Inicio de sesión con un código de un solo uso o con Google, sin contraseñas para los clientes.</li>
-      <li>Todo está denegado por defecto: cada organización define roles con permisos, y siempre conserva al menos un administrador.</li>
-      <li>Existe un administrador de la plataforma (el proveedor) con un backoffice para gestionar organizaciones y planes.</li>
-      <li>Cumplimiento del GDPR: el cliente puede exportar y eliminar sus datos.</li>
-    </ul>
-    <h3>Diseño</h3>
-    <ul>
-      <li>App responsiva, accesible, con animaciones suaves y carga con skeletons.</li>
-      <li>Tema claro y oscuro: cada organización elige si sus clientes pueden usar el oscuro, y define su logo y sus colores.</li>
-      <li>Estilo tranquilo y cálido, pensado para invitar a volver al local.</li>
-    </ul>
-    <h3>Escala estimada</h3>
-    <ul>
-      <li>Pensado para unos 50 restaurantes, del orden de 100.000 a 400.000 miembros, a partir de las 300 pizzas diarias del local piloto.</li>
-    </ul>
+  <section>
+    <div class="wrap">
+      <p class="kicker">2 · El local</p>
+      <h2>Cómo funciona en el local</h2>
+      <p class="muted">La caja tiene dos tareas: dar puntos al cobrar y entregar las recompensas.</p>
+      <h3 class="subhead">Al cobrar</h3>
+      <ol class="steps" id="tillSteps"></ol>
+      <h3 class="subhead">Al entregar una recompensa</h3>
+      <ol class="steps" id="redeemSteps"></ol>
+    </div>
   </section>
 
-  <!-- 3. Preguntas -->
-  <section class="card" id="questions">
-    <h2>Preguntas para responder</h2>
-    <p class="muted">Responder en cada campo; al final, un botón copia todas las respuestas para enviarlas.</p>
+  <section>
+    <div class="wrap">
+      <p class="kicker">3 · Preguntas</p>
+      <h2>Lo que necesitamos saber</h2>
+      <p class="muted">Elegir una opción cuando la haya y agregar cualquier comentario. Ninguna respuesta es definitiva.</p>
+      <div id="questions"></div>
+    </div>
   </section>
 
-  <!-- 4. Requerimientos -->
-  <section class="card" id="requirements">
-    <h2>Requerimientos para aprobar</h2>
-    <p class="muted">Indicar en cada uno si se aprueba, si necesita cambios o si queda fuera del MVP.</p>
+  <section>
+    <div class="wrap">
+      <p class="kicker">4 · Funcionalidades</p>
+      <h2>¿Está bien así?</h2>
+      <p class="muted">Para cada punto: "Sí" si está bien, "Con cambios" para explicar qué cambiar, o "Más adelante" si no hace falta al principio.</p>
+      <div id="requirements"></div>
+    </div>
   </section>
 
-  <!-- 5. Diagramas -->
-  <section class="card">
-    <h2>Diagramas</h2>
-    <h3>Mapa de entidades</h3>
-    <p class="muted">Cada flecha va desde la entidad que guarda la referencia (la clave foránea) hacia la entidad a la que apunta. <code>N : 1</code> significa "muchos de la izquierda pertenecen a uno de la derecha"; <code>N : N</code> necesita una tabla intermedia.</p>
-    <div class="diagram"><pre class="mermaid">
-flowchart TD
-  ADM["Administrador de la plataforma<br/>Personal del proveedor, fuera de las organizaciones"]
-  ORG["Organización<br/>Titular de la licencia"]
-  SUB["Suscripción<br/>Plan y límites de la organización"]
-  BRA["Marca<br/>Marca comercial"]
-  LOC["Local<br/>Restaurante físico"]
-  PRO["Programa<br/>Club de puntos y sus reglas"]
-  REW["Recompensa<br/>Artículo que se obtiene con puntos"]
-  STA["Usuario del personal<br/>Empleado de la organización"]
-  ROL["Rol<br/>Administrador, gerente del local o cajero"]
-  CUS["Cliente<br/>Persona con una cuenta global"]
-  MEM["Membresía (billetera)<br/>Puntos del cliente en un programa"]
-  PUR["Consumo<br/>Cuenta registrada en la caja"]
-  TOK["QR del consumo<br/>Código de un solo uso de un consumo"]
-  RED["Canje<br/>Pedido de una recompensa con un código"]
-  TRX["Movimiento de puntos<br/>Entrada del libro: acumulación, canje, vencimiento, ajuste"]
-
-  ADM -. "administra" .-> ORG
-  SUB -- "1 : 1" --> ORG
-  BRA -- "N : 1" --> ORG
-  LOC -- "N : 1" --> BRA
-  PRO -- "N : 1" --> ORG
-  PRO -- "N : N" --- LOC
-  REW -- "N : 1" --> PRO
-  STA -- "N : 1" --> ORG
-  STA -- "N : N" --- ROL
-  MEM -- "N : 1" --> CUS
-  MEM -- "N : 1" --> PRO
-  PUR -- "N : 1" --> LOC
-  TOK -- "1 : 1" --> PUR
-  RED -- "N : 1" --> MEM
-  RED -- "N : 1" --> REW
-  TRX -- "N : 1" --> MEM
-  TRX -- "0..1 : 1 puntos ganados" --> PUR
-  TRX -- "1 : 1 canje" --> RED
-</pre></div>
-    <h3>Recorrido del cliente</h3>
-    <div class="diagram"><pre class="mermaid">
-flowchart LR
-  W["Bienvenida"] --> S["Ingreso con código"] --> H["Inicio: saldo, progreso, ofertas"]
-  H --> Q["Escanear QR del consumo"] --> P["Puntos acreditados"]
-  H --> R["Recompensas"] --> D["Detalle de recompensa"] --> C["Código de canje"]
-  H --> Pr["Perfil e historial"]
-</pre></div>
+  <section>
+    <div class="wrap">
+      <p class="kicker">5 · Glosario</p>
+      <h2>Palabras que usamos</h2>
+      <dl id="glossary"></dl>
+    </div>
   </section>
 
-  <!-- Envío -->
-  <section class="card">
-    <h2>Enviar las respuestas</h2>
-    <p class="muted">El botón copia todas las respuestas y aprobaciones en un texto listo para pegar en un mensaje.</p>
-    <div><button class="btn" id="copy">Copiar respuestas</button></div>
-    <div class="status hidden" id="copied" role="status"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Respuestas copiadas al portapapeles.</span></div>
-    <textarea id="output" class="hidden" readonly aria-label="Respuestas"></textarea>
+  <section>
+    <div class="wrap">
+      <p class="kicker">6 · Listo</p>
+      <h2>Enviar las respuestas</h2>
+      <p class="muted">El botón copia todas las respuestas en un texto para pegar en un mensaje.</p>
+      <div class="actions"><button class="btn secondary" id="copy">Copiar respuestas</button></div>
+      <p class="sent hidden" id="sent" role="status"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Respuestas copiadas.</p>
+      <textarea id="output" class="hidden" readonly aria-label="Respuestas"></textarea>
+    </div>
   </section>
-
 </main>
+<footer class="muted">Prototipo y datos de ejemplo; nada de esto es definitivo.</footer>
 
-<script type="module">
-import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+<script>
+const icons = {
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="8" height="8" rx="1"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  gift: '<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/>',
+  code: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  till: '<rect x="3" y="10" width="18" height="10" rx="2"/><path d="M6 10V5h8v5M7 15h2M11 15h2M15 15h2"/>',
+  check: '<path d="M5 12l5 5 9-10"/>',
+  store: '<path d="M4 9l1-5h14l1 5M4 9v11h16V9M4 9h16M9 20v-6h6v6"/>'
+};
+const svg = name => '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[name] + '</svg>';
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const steps = (id, list) => { document.getElementById(id).innerHTML = list.map(([icon, title, text]) =>
+  '<li><span class="bubble">' + svg(icon) + '</span><div><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p></div></li>').join(""); };
+
+steps("customerSteps", [
+  ["user", "Se registra en segundos", "Con su cuenta de Google o con un código que le llega por email. Sin contraseñas."],
+  ["scan", "Escanea el QR al pagar", "La caja muestra un código QR con el consumo; el cliente lo escanea con el teléfono."],
+  ["star", "Suma puntos y ve su avance", "Ve cuántos puntos tiene y cuántos le faltan para la próxima recompensa."],
+  ["gift", "Elige una recompensa", "Una pizza, un postre, una bebida o un artículo del local, según lo que ofrezca cada restaurante."],
+  ["code", "Muestra su código en la caja", "La app le da un código para cambiar los puntos por la recompensa."],
+  ["heart", "Vuelve por más", "Cada visita suma. Si es cliente de varios restaurantes, tiene una billetera por cada club."]
+]);
+steps("tillSteps", [
+  ["till", "Se ingresa el monto", "El cajero escribe el total y el número de ticket; la pantalla muestra los puntos que va a ganar el cliente."],
+  ["scan", "Se muestra el QR", "El código sirve una sola vez y vence a los 5 minutos."],
+  ["check", "Puntos acreditados", "Cuando el cliente lo escanea, la caja lo confirma al instante."]
+]);
+steps("redeemSteps", [
+  ["code", "El cliente muestra su código", "Lo tiene en la app después de elegir la recompensa."],
+  ["check", "El cajero lo valida", "La pantalla muestra qué recompensa es y para quién."],
+  ["gift", "Se entrega", "El cajero confirma la entrega y los puntos se descuentan."]
+]);
 
 const questions = [
-  { id: "Q-01", text: "¿Cuál será el nombre del producto?", context: "Debe funcionar en noruego y en inglés. Es el nombre de la plataforma que se vende, no el de un restaurante.", options: "Ideas iniciales: Stamgjest (\"cliente habitual\" en noruego), Poeng (\"puntos\"), u otro." },
-  { id: "Q-05", text: "¿Cuántos puntos por cada unidad de moneda?", context: "Es el \"tipo de cambio\" entre lo que se gasta y los puntos. Cada organización podrá cambiarlo; se necesita un valor por defecto.", options: "Ejemplos: 1 punto cada 10 NOK (una cuenta de 300 NOK da 30 puntos), 1 punto cada 5 NOK, 1 punto cada 1 NOK." },
-  { id: "Q-07", text: "¿Cómo se cobra la licencia?", context: "Lo más predecible es por organización y por cantidad de locales; los clientes generan costos (emails, soporte) y reflejan el valor recibido.", options: "Opciones: precio fijo por organización · precio por local · precio por local con una cantidad de clientes incluida y un extra si se supera." },
-  { id: "Q-08", text: "¿Cómo inician sesión los clientes: email, teléfono o ambos?", context: "Además del inicio con Google. Los SMS tienen un costo por mensaje en Noruega; el email no.", options: "Opciones: solo email · solo teléfono · ambos." },
-  { id: "Q-15", text: "¿Qué roles y permisos necesita el personal?", context: "Propuesta: tres roles fijos, cada uno para un área distinta: Administrador, Gerente del local y Cajero. El administrador decide qué roles tiene cada persona (uno o varios). Todo lo demás queda bloqueado.", options: "Confirmar si estos tres roles alcanzan e indicar qué hace cada puesto en el local (quién genera QR, valida canjes, carga recompensas, ve reportes, gestiona personal)." },
-  { id: "Q-16", text: "¿Qué planes de suscripción deberían existir?", context: "Por ejemplo, un plan para un solo local, otro para grupos y uno a medida. El administrador de la plataforma podrá ajustar límites a cada organización.", options: "Indicar qué diferenciaría a cada plan: cantidad de locales, de clientes, idiomas, reportes, tema propio." },
-  { id: "Q-17", text: "¿Los restaurantes deberían poder enviar emails promocionales a sus clientes?", context: "Por ejemplo, \"martes de puntos dobles\". Requiere que el cliente acepte recibir publicidad (GDPR). Todavía no se había conversado.", options: "Opciones: sí, en el MVP · sí, más adelante · no." },
-  { id: "Q-19", text: "¿Se necesitan niveles de cliente?", context: "Niveles como plata u oro, que se alcanzan consumiendo más y dan más beneficios. La propuesta es dejarlos para después del MVP.", options: "Opciones: no por ahora · sí, en el MVP." },
-  { id: "Q-20", text: "¿Cuál es el volumen real del local piloto?", context: "Se sabe que se hacen unas 300 pizzas por día, además de otros platos. Esto define la escala y la cantidad de clientes que incluiría la licencia.", options: "Falta saber: ¿las 300 pizzas incluyen takeaway y delivery? ¿Cuántos tickets o mesas hay por día? ¿Qué porcentaje de comensales se sumaría al club?" }
+  { id: "Q-15", title: "¿Cómo se reparten las tareas en el local?", context: "La idea es tener tres puestos: Administrador (maneja todo el restaurante), Gerente del local (recompensas y reportes de su local) y Cajero (da puntos y entrega recompensas). Una persona puede tener más de un puesto.",
+    options: ["Esos tres puestos alcanzan", "Falta algún puesto", "No estoy seguro"], comment: "¿Quién cobra, quién entrega las recompensas y quién decide qué recompensas hay?" },
+  { id: "Q-22", title: "¿Cuándo vencen los puntos?", context: "Cada restaurante podrá cambiarlo; esto es el valor con el que arranca.",
+    options: ["A los 6 meses", "A los 12 meses", "A los 24 meses", "No vencen"] },
+  { id: "Q-17", title: "¿Los restaurantes deberían poder mandar promociones por email?", context: "Por ejemplo, \"martes de puntos dobles\". Solo a los clientes que acepten recibirlas.",
+    options: ["Sí, desde el inicio", "Más adelante", "No"] },
+  { id: "Q-19", title: "¿Hacen falta niveles de cliente?", context: "Por ejemplo, clientes \"plata\" y \"oro\" con más beneficios según cuánto vienen. La propuesta es dejarlo para más adelante.",
+    options: ["No por ahora", "Sí, desde el inicio"] },
+  { id: "Q-20", title: "¿Cuánto movimiento tiene el local?", context: "Se sabe que se hacen unas 300 pizzas por día. Con estos datos se calcula cuántos clientes tendría el club.",
+    fields: ["¿Cuántos tickets o mesas hay por día?", "¿Las 300 pizzas incluyen delivery o para llevar?", "¿Qué porcentaje de clientes se sumaría al club?"] }
 ];
 
-const requirements = [
-  { group: "Cliente", items: [
-    ["REQ-01", "Los clientes se registran e inician sesión con un código de un solo uso (email o teléfono) o con Google, sin contraseña."],
-    ["REQ-02", "Los clientes ganan puntos escaneando un código QR de un solo uso generado para su compra."],
-    ["REQ-03", "Los clientes ven su saldo por programa, el avance hacia la próxima recompensa y su historial."],
-    ["REQ-04", "Los clientes navegan las recompensas por local y categoría."],
-    ["REQ-05", "Los clientes piden una recompensa y reciben un código de canje con vencimiento."],
-    ["REQ-06", "Los clientes eligen el idioma de la app entre los habilitados por la organización."],
-    ["REQ-07", "Los clientes pueden exportar y borrar sus datos."] ] },
-  { group: "Caja", items: [
-    ["REQ-20", "El cajero ingresa el monto y el número de ticket y obtiene un código QR de compra."],
-    ["REQ-21", "El cajero valida códigos de canje."],
-    ["REQ-22", "El cajero ve los movimientos del día de su local."] ] },
-  { group: "Administración de la organización", items: [
-    ["REQ-40", "Gestionar marcas y locales."],
-    ["REQ-41", "Configurar el programa: nombre del club, logo, idiomas, puntos por moneda, vencimiento, recompensas."],
-    ["REQ-42", "Gestionar recompensas (costo en puntos, stock, vigencia, traducciones)."],
-    ["REQ-43", "Invitar o crear usuarios del personal y asignarles roles; siempre queda al menos un administrador."],
-    ["REQ-44", "Reportes por organización y por local: puntos emitidos, canjeados y pendientes, clientes activos."],
-    ["REQ-45", "Asignar a cada persona uno o más roles fijos (administrador, gerente del local, cajero), por local cuando corresponda."],
-    ["REQ-46", "Asignar locales a programas: los puntos de un programa se usan solo en sus locales."],
-    ["REQ-47", "Configurar el tema: habilitar el tema oscuro y definir los colores de la marca."] ] },
-  { group: "Plataforma", items: [
-    ["REQ-50", "Backoffice para gestionar organizaciones, suscripciones y ajustes a medida de los planes."],
-    ["REQ-51", "Reportes de toda la plataforma, entre organizaciones."],
-    ["REQ-52", "Emails automáticos: códigos de inicio de sesión, invitaciones del personal, avisos de soporte."],
-    ["REQ-53", "Página pública que presenta el producto a los restaurantes."] ] }
+const groups = [
+  { icon: "user", title: "Lo que puede hacer el cliente", items: [
+    ["REQ-01", "Entrar con un código que llega por email o con su cuenta de Google, sin contraseña."],
+    ["REQ-02", "Sumar puntos escaneando el QR que muestra la caja al pagar."],
+    ["REQ-03", "Ver sus puntos en cada club, cuánto le falta para la próxima recompensa y sus movimientos."],
+    ["REQ-04", "Ver las recompensas de cada local, separadas en comida, bebidas y artículos."],
+    ["REQ-05", "Pedir una recompensa y recibir un código para mostrar en la caja."],
+    ["REQ-06", "Elegir el idioma de la app: noruego, inglés, español o italiano."],
+    ["REQ-07", "Descargar o borrar sus datos cuando quiera, como exige la ley."] ] },
+  { icon: "till", title: "Lo que hace la caja", items: [
+    ["REQ-20", "Ingresar el monto y el número de ticket y mostrarle el QR al cliente."],
+    ["REQ-21", "Validar el código de una recompensa y entregarla."],
+    ["REQ-22", "Ver los movimientos del día del local."] ] },
+  { icon: "store", title: "Lo que configura el restaurante", items: [
+    ["REQ-40", "Cargar sus marcas y sus locales."],
+    ["REQ-41", "Configurar el club: nombre, logo, idiomas, puntos por cada compra y vencimiento."],
+    ["REQ-42", "Cargar las recompensas con su costo en puntos, cantidad disponible y fechas."],
+    ["REQ-43", "Invitar al personal y asignarle uno o más puestos; siempre queda al menos un administrador."],
+    ["REQ-46", "Decidir en qué locales se usan los puntos de cada club."],
+    ["REQ-47", "Elegir los colores de la app y si los clientes pueden usar el modo oscuro."],
+    ["REQ-44", "Ver reportes por local y de todo el grupo: puntos entregados, canjeados y pendientes, y clientes activos."] ] }
 ];
 
-const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const glossary = [
+  ["Club", "El programa de puntos de un restaurante o de un grupo de restaurantes."],
+  ["Billetera", "Los puntos que tiene un cliente en un club. Si es cliente de varios clubes, tiene una billetera por cada uno."],
+  ["Puntos ganados", "Los puntos que recibe el cliente por un consumo: por defecto, 1 punto cada 10 NOK."],
+  ["Recompensa", "Lo que el cliente puede obtener con sus puntos: comida, bebida o un artículo del local."],
+  ["Canje", "Cambiar puntos por una recompensa."],
+  ["QR del consumo", "El código que muestra la caja al cobrar. Sirve una sola vez y vence a los 5 minutos."],
+  ["Código de canje", "El código que el cliente muestra en la caja para recibir su recompensa."],
+  ["Vencimiento", "El plazo después del cual los puntos que no se usaron se pierden."],
+  ["Local", "Cada restaurante físico."],
+  ["Organización", "Quien contrata la app: un restaurante, una franquicia o un grupo."],
+  ["Puesto", "Lo que puede hacer cada persona del personal: Administrador, Gerente del local o Cajero."],
+  ["Modo oscuro", "Una versión de la app con fondo oscuro, más cómoda de noche. Cada restaurante decide si la ofrece."]
+];
 
-const qBox = document.getElementById("questions");
-questions.forEach(q => {
-  const el = document.createElement("div");
-  el.className = "card";
-  el.innerHTML = '<div class="q-head"><span class="tag">' + q.id + '</span><h3>' + esc(q.text) + '</h3></div>' +
-    '<p>' + esc(q.context) + '</p><p class="options muted">' + esc(q.options) + '</p>' +
-    '<textarea data-q="' + q.id + '" aria-label="Respuesta ' + q.id + '"></textarea>';
-  qBox.appendChild(el);
-});
+let uid = 0;
+const choicesHtml = (name, options, label) => '<fieldset class="choices"><legend>' + esc(label) + '</legend>' + options.map(o =>
+  '<label class="choice"><input type="radio" name="' + name + '" value="' + esc(o) + '"><span>' + esc(o) + '</span></label>').join("") + '</fieldset>';
 
-const rBox = document.getElementById("requirements");
-requirements.forEach(g => {
-  const h = document.createElement("h3"); h.className = "group-title"; h.textContent = g.group; rBox.appendChild(h);
-  g.items.forEach(([id, text]) => {
-    const el = document.createElement("div");
-    el.className = "req";
-    el.innerHTML = '<div><span class="tag">' + id + '</span> ' + esc(text) + '</div>' +
-      '<select data-r="' + id + '" aria-label="Estado ' + id + '"><option value="">Sin revisar</option><option>Aprobado</option><option>Con cambios</option><option>Fuera del MVP</option></select>';
-    rBox.appendChild(el);
-  });
+document.getElementById("questions").innerHTML = questions.map(q => '<div class="question" data-q="' + q.id + '"><h3>' + esc(q.title) + '</h3><p class="context">' + esc(q.context) + '</p>' +
+  (q.options ? choicesHtml(q.id, q.options, q.title) : "") +
+  (q.fields ? q.fields.map((f, i) => '<label class="small">' + esc(f) + '<input type="text" data-field="' + i + '"></label>').join("") : "") +
+  '<textarea aria-label="Comentario" placeholder="' + esc(q.comment || "Comentario (opcional)") + '"></textarea></div>').join("");
+
+document.getElementById("requirements").innerHTML = groups.map(g => '<div class="group"><h3><span class="bubble">' + svg(g.icon) + '</span>' + esc(g.title) + '</h3>' +
+  g.items.map(([id, text]) => '<div class="req" data-r="' + id + '"><p>' + esc(text) + '</p>' + choicesHtml(id, ["Sí", "Con cambios", "Más adelante"], text) +
+  '<textarea class="note" aria-label="Qué cambiar" placeholder="Qué cambiar"></textarea></div>').join("") + '</div>').join("");
+
+document.getElementById("glossary").innerHTML = glossary.map(([term, def]) => '<div><dt>' + esc(term) + '</dt><dd>' + esc(def) + '</dd></div>').join("");
+
+document.getElementById("requirements").addEventListener("change", e => {
+  const req = e.target.closest(".req"); if (req) req.classList.toggle("with-changes", e.target.value === "Con cambios");
 });
 
 document.getElementById("copy").addEventListener("click", async () => {
-  const lines = ["Revisión 20/12/2026", "", "PREGUNTAS"];
-  document.querySelectorAll("[data-q]").forEach(t => lines.push(t.dataset.q + ": " + (t.value.trim() || "(sin respuesta)")));
-  lines.push("", "REQUERIMIENTOS");
-  document.querySelectorAll("[data-r]").forEach(s => lines.push(s.dataset.r + ": " + (s.value || "sin revisar")));
-  const text = lines.join("\n");
-  const out = document.getElementById("output");
-  out.value = text;
-  try { await navigator.clipboard.writeText(text); document.getElementById("copied").classList.remove("hidden"); }
+  const lines = ["Revisión del 20/12/2026", "", "PREGUNTAS"];
+  document.querySelectorAll("[data-q]").forEach(q => {
+    const qd = questions.find(x => x.id === q.dataset.q);
+    const choice = q.querySelector("input[type=radio]:checked");
+    const fields = [...q.querySelectorAll("[data-field]")].map((f, i) => qd.fields[i] + " " + (f.value.trim() || "-"));
+    const comment = q.querySelector("textarea").value.trim();
+    const answer = [choice ? choice.value : "", ...fields.filter(f => !f.endsWith(" -")), comment].filter(Boolean).join(" | ");
+    lines.push(q.dataset.q + " · " + qd.title + ": " + (answer || "(sin respuesta)"));
+  });
+  lines.push("", "FUNCIONALIDADES");
+  document.querySelectorAll("[data-r]").forEach(r => {
+    const choice = r.querySelector("input[type=radio]:checked"); const note = r.querySelector("textarea").value.trim();
+    lines.push(r.dataset.r + ": " + (choice ? choice.value : "sin revisar") + (note ? " · " + note : ""));
+  });
+  const text = lines.join("\n"); const out = document.getElementById("output"); out.value = text;
+  try { await navigator.clipboard.writeText(text); document.getElementById("sent").classList.remove("hidden"); }
   catch { out.classList.remove("hidden"); out.select(); }
 });
 
-async function renderDiagrams(dark) {
-  document.querySelectorAll("pre.mermaid").forEach(p => { if (p.dataset.src) { p.removeAttribute("data-processed"); p.innerHTML = p.dataset.src; } else { p.dataset.src = p.innerHTML; } });
-  mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "default" });
-  await mermaid.run({ querySelector: "pre.mermaid" });
-}
-const darkBox = document.getElementById("dark");
-function setTheme(dark) { document.documentElement.dataset.theme = dark ? "dark" : "light"; darkBox.checked = dark; renderDiagrams(dark); }
-darkBox.addEventListener("change", e => setTheme(e.target.checked));
+const dark = document.getElementById("dark");
+const setTheme = on => { document.documentElement.dataset.theme = on ? "dark" : "light"; dark.checked = on; };
+dark.addEventListener("change", e => setTheme(e.target.checked));
 setTheme(window.matchMedia("(prefers-color-scheme: dark)").matches);
 </script>
 </body>

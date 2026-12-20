@@ -25,7 +25,7 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - [x] Identity provider: Keycloak for now (D-29).
 - [ ] **Before production**: review the identity provider with real prices (keep Keycloak or migrate, D-29).
 - [ ] Answer Q-03 (hosting) before the build phase. Deployment detail (containers, environments) is designed with the first build stage, which deploys a minimal skeleton to staging; it is not left for the end.
-- [ ] Choose a product name (Q-01).
+- [ ] Choose a product name (Q-01, deferred).
 - [x] GitHub repository created and pushed (`main`, `develop`).
 - [x] Apply `docs/en/engineering/github-setup.md` ("Now" section).
 - [x] Add `docs` as a required status check (`docs/en/engineering/github-setup.md`).
@@ -44,4 +44,4 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - Brand guide with v0 tokens and `brand` skill (D-14); design system scheduled as the next step.
 - Interface quality rules (D-15, REQ-60 to REQ-66), motion and breakpoint tokens, inspiration analysis.
 - Generated changelog with git-cliff and `pr-title` check (D-16).
-- Discovery round 2: sign-in, authorization, environments, API contract, idempotency, themes, wallets, factories, scale (D-17 to D-27; Q-04 and Q-09 answered). Backend: Spring Boot (D-28). Pilot volume estimate (`notes/2026-12-20-pilot-volume.md`). Identity provider: Keycloak, reviewed before production (D-29). Entity map, prototype v2 and first review page; feedback round: brand v0.1, sidebar, stacked wallets, fixed roles proposal (D-30 to D-32).
+- Discovery round 2: sign-in, authorization, environments, API contract, idempotency, themes, wallets, factories, scale (D-17 to D-27; Q-04 and Q-09 answered). Backend: Spring Boot (D-28). Pilot volume estimate (`notes/2026-12-20-pilot-volume.md`). Identity provider: Keycloak, reviewed before production (D-29). Entity map, prototype v2 and first review page; feedback round: brand v0.1, sidebar, stacked wallets, fixed roles proposal (D-30 to D-32). Answers: 1 point per 10 (D-33), email sign-in without SMS (D-34); Q-01 and Q-07 deferred.

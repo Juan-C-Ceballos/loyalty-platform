@@ -116,3 +116,9 @@ Local nunca es producción, y los datos reales nunca salen de producción.
 
 ### D-32 · Billeteras apiladas y tema de la billetera activa
 2026-12-20. En la app del cliente las billeteras son tarjetas apiladas; al cambiar, la siguiente pasa al frente. El tema de la organización dueña de la billetera activa se aplica a toda la app: colores principal y secundario, logo y un tinte sutil de fondo derivado del color principal.
+
+### D-33 · Tasa de acumulación por defecto: 1 punto cada 10 unidades de moneda
+2026-12-20. Responde Q-05. Los programas nuevos otorgan 1 punto cada 10 unidades de la moneda de la organización (1 punto cada 10 NOK en Noruega). Cada organización puede cambiarla por programa.
+
+### D-34 · Ingreso de clientes por email, sin SMS
+2026-12-20. Responde Q-08. Los clientes ingresan con un código de un solo uso enviado por email, o con Google. Sin SMS: agrega un costo por mensaje y el número de teléfono no es necesario. El teléfono no se recolecta.

@@ -8,7 +8,7 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 
 | ID | Requerimiento | Estado |
 |---|---|---|
-| REQ-01 | Los clientes se registran e inician sesión con un código de un solo uso (email o teléfono, Q-08) o con Google, sin contraseña (D-17) | draft |
+| REQ-01 | Los clientes se registran e inician sesión con un código de un solo uso enviado por email o con Google, sin contraseña (D-17, D-34) | draft |
 | REQ-02 | Los clientes ganan puntos escaneando un código QR de un solo uso generado para su compra | draft |
 | REQ-03 | Los clientes ven su saldo por programa, el avance hacia la próxima recompensa y su historial de transacciones | draft |
 | REQ-04 | Los clientes navegan las recompensas por local y categoría | draft |
