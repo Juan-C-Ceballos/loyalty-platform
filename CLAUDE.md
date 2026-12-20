@@ -17,7 +17,7 @@ A licensable loyalty (points club) platform for restaurants, franchises and rest
 
 ## Rules
 - **English everywhere** in code, database and file names. User-facing text never hard-coded: always i18n, written in `en`, `nb`, `es` and `it` with each feature (`docs/en/architecture/i18n.md`).
-- **Bilingual docs**: documentation lives in two mirror folders, `docs/en/` (English, source of truth) and `docs/es/` (neutral Spanish), with the same subfolders and file names. Each file links to its counterpart below its title. **Whenever you create, change, move or delete a doc, do the same in both folders in the same commit.** If they disagree, English wins. Identifiers, paths and code stay in English in both. English only: `README.md` (root), `CLAUDE.md`, `.claude/`, the short READMEs inside code/design folders, `.github/`, `LICENSE`. Spanish only: `docs/reviews/*.html`.
+- **Bilingual docs**: documentation lives in two mirror folders, `docs/en/` (English, source of truth) and `docs/es/` (neutral Spanish), with the same subfolders and file names. Each file links to its counterpart below its title. **Whenever you create, change, move or delete a doc, do the same in both folders in the same commit.** If they disagree, English wins. Identifiers, paths and code stay in English in both. English only: `README.md` (root), `CHANGELOG.md`, `CLAUDE.md`, `.claude/`, the short READMEs inside code/design folders, `.github/`, `LICENSE`. Spanish only: `docs/reviews/*.html`.
 - **Generic product**: docs and code never depend on a specific customer. Anything that varies is configuration (`docs/en/product/configuration.md`).
 - **Multi-tenant**: every business table has `organization_id`; no data crosses organizations.
 - **Points ledger**: `points_transaction` is insert-only; balance = sum of transactions.
@@ -33,6 +33,7 @@ A licensable loyalty (points club) platform for restaurants, franchises and rest
 - New idea → `notes/`. Undecided → `discovery/open-questions.md`. Decided → `decisions.md`. What the system does → `discovery/requirements.md` (all under `docs/en/` and `docs/es/`).
 - Repeatable flows are skills in `.claude/skills/`: `/new-feature`, `/new-decision`, `/close-session`, `/review-page`, `/brand`. Follow them instead of improvising.
 - After any doc change, run `python scripts/check-docs.py` (CI runs it too).
+- PR titles are Conventional Commits (checked by `pr-title`); they become `CHANGELOG.md`, which is generated at release time and never edited by hand (D-16).
 - Branches, PRs, CI/CD, tests and security: follow `docs/en/engineering/`. Every bug fix comes with a test.
 - Never commit secrets or real customer data.
 - **No AI attribution**: never add `Co-Authored-By: Claude …` to commits nor "Generated with Claude Code" to PRs. Also enforced by `attribution` in `.claude/settings.json`.

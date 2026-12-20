@@ -29,6 +29,7 @@ flowchart LR
 
 | Job | Se ejecuta en | Bloquea el merge |
 |---|---|---|
+| `pr-title` — el título del pull request es un Conventional Commit (`scripts/check-pr-title.py`) | cada PR | sí |
 | `docs` — espejo `docs/en` ↔ `docs/es`, línea de cambio de idioma, links (`scripts/check-docs.py`) | cada PR y push | sí |
 | `frontend` — lint, typecheck, tests unitarios, chequeo de claves i18n, build | cada PR y push | sí |
 | `backend` — build, tests unitarios y de integración | cada PR y push | sí |
