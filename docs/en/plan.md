@@ -15,12 +15,13 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 
 ## Next steps
 
+- [ ] **Next: design system.** Inputs: `docs/en/design/inspiration.md`, D-15 and REQ-60 to REQ-66; the owner provides the remaining interface features. From them, define components, screens and final tokens in `docs/en/design/design-system.md` (replaces the v0 tokens of `brand.md`).
 - [ ] Review `requirements.md` and `open-questions.md` with the product owner.
-- [ ] Answer Q-02 (backend) and Q-03 (hosting).
+- [ ] Answer Q-02 (backend) and Q-03 (hosting) before the build phase. Deployment detail (containers, environments) is designed with the first build stage, which deploys a minimal skeleton to staging; it is not left for the end.
 - [ ] Choose a product name (Q-01).
 - [x] GitHub repository created and pushed (`main`, `develop`).
 - [x] Apply `docs/en/engineering/github-setup.md` ("Now" section).
-- [ ] Add `docs` as a required status check once the workflow has run (`docs/en/engineering/github-setup.md`).
+- [x] Add `docs` as a required status check (`docs/en/engineering/github-setup.md`).
 - [ ] Have a native speaker review the `nb` and `it` columns of `docs/en/glossary.md`.
 
 ## Log
@@ -32,3 +33,5 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - Working name `loyalty-platform`; launch locales en, nb, es, it; engineering policies (`docs/en/engineering/`) and feature doc template.
 - Database decision (D-09), no AI attribution in commits, bilingual docs in `docs/en/` and `docs/es/` (D-10).
 - Mermaid-only diagrams (D-12); repository set up for working sessions: skills, shared settings, docs check in CI, glossary (D-13).
+- Brand guide with v0 tokens and `brand` skill (D-14); design system scheduled as the next step.
+- Interface quality rules (D-15, REQ-60 to REQ-66), motion and breakpoint tokens, inspiration analysis.

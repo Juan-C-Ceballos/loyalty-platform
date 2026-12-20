@@ -16,7 +16,7 @@ Repositorio: https://github.com/Juan-C-Ceballos/loyalty-platform (público, D-08
 - [x] **Actions → General**: permisos de workflow = leer el contenido del repositorio.
 
 ## Después de la primera ejecución del workflow `docs`
-- [ ] Agregar `docs` como status check obligatorio a los dos rulesets, y "require branches to be up to date".
+- [x] Agregar `docs` como status check obligatorio a los dos rulesets, y "require branches to be up to date".
 
 ## Cuando existan los primeros workflows (fase de build)
 - [ ] Agregar los status checks obligatorios (`frontend`, `backend`, `e2e-smoke`) a los dos rulesets, y "require branches to be up to date".

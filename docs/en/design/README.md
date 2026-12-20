@@ -7,4 +7,6 @@
 | Folder | Contents |
 |---|---|
 | [`prototype/`](prototype.md) | Claude Design mock (6 screens) |
-| `brand/` | Logos and colors of example or customer brands |
+| [`brand.md`](brand.md) | Platform brand: two layers (platform and tenant), v0 tokens, accessibility rules |
+| [`inspiration.md`](inspiration.md) | References and visual direction for the design system |
+| `design-system.md` | Pending: next step of the plan |

@@ -34,6 +34,18 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 | REQ-43 | Gestionar usuarios del personal y roles | draft |
 | REQ-44 | Reporte básico: puntos emitidos, canjeados, clientes activos | draft |
 
+## Calidad de la interfaz
+
+| ID | Requerimiento | Estado |
+|---|---|---|
+| REQ-60 | La app es responsiva: mobile first para clientes, tablet y escritorio para el staff (D-15) | agreed |
+| REQ-61 | Sin colores, tamaños ni duraciones escritos a mano: solo tokens de diseño (D-14) | agreed |
+| REQ-62 | Sin texto visible escrito a mano: solo claves de i18n en `en`, `nb`, `es`, `it` (D-03) | agreed |
+| REQ-63 | Transiciones suaves que respetan `prefers-reduced-motion` (D-15) | agreed |
+| REQ-64 | Skeleton loading sin saltos de layout, y estados vacíos y de error (D-15) | agreed |
+| REQ-65 | Accesibilidad WCAG 2.2 AA (D-14) | agreed |
+| REQ-66 | Estilo visual tranquilo, cálido y apetitoso que incentive volver al local (`design/inspiration.md`) | agreed |
+
 ## Fuera del MVP
 
 | ID | Requerimiento | Estado |

@@ -34,6 +34,18 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 | REQ-43 | Manage staff users and roles | draft |
 | REQ-44 | Basic report: points issued, redeemed, active customers | draft |
 
+## Interface quality
+
+| ID | Requirement | Status |
+|---|---|---|
+| REQ-60 | The app is responsive: mobile first for customers, tablet and desktop for staff (D-15) | agreed |
+| REQ-61 | No hard-coded colors, sizes or durations: only design tokens (D-14) | agreed |
+| REQ-62 | No hard-coded user-facing text: only i18n keys in `en`, `nb`, `es`, `it` (D-03) | agreed |
+| REQ-63 | Smooth transitions that respect `prefers-reduced-motion` (D-15) | agreed |
+| REQ-64 | Skeleton loading without layout shift, plus empty and error states (D-15) | agreed |
+| REQ-65 | Accessibility WCAG 2.2 AA (D-14) | agreed |
+| REQ-66 | Calm, warm, appetizing visual style that encourages return visits (`design/inspiration.md`) | agreed |
+
 ## Out of MVP
 
 | ID | Requirement | Status |
