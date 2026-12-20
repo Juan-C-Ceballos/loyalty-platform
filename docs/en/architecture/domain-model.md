@@ -35,13 +35,13 @@ Keeping **Program** separate from **Organization** lets a group share points acr
 | `settings` | Branding and extra rules | Logo, colors, club name (translatable), subdomain, extra rules (e.g. "double points on Tuesdays") |
 
 ## Key rules
-- **Balance = sum of transactions**. There is no balance field that gets overwritten: this gives auditing and expiry for free (it can be cached later, but the ledger is the source of truth).
+- **Balance = sum of transactions**. There is no balance field that gets overwritten: this provides auditing and expiry at no extra cost (it can be cached later, but the ledger is the source of truth).
 - **Origin of every point**: each transaction records the location where it was earned, even if unused at first. Needed for settlement between locations (Q-06).
 - **Multi-tenancy**: every business table has `organization_id` and every dashboard query filters by it. The customer is global, but their memberships and transactions belong to a program.
 - **Translatable content**: text entered by tenants (reward names, club name) is stored per locale (Q-10).
 
 ## The QR code
-A fixed QR code on the table doesn't work (anyone can scan it many times). Instead:
+A fixed QR code on the table does not work (anyone can scan it many times). Instead:
 1. The cashier enters the amount → the backend creates a random `purchase_token`, single-use, expiring within a few minutes.
 2. The customer scans it and signs in; in a single transaction the backend marks the token as used and creates the earn transaction.
 3. Redemption is the other way round: the customer shows their redemption code and the cashier validates it.

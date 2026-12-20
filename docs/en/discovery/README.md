@@ -2,7 +2,7 @@
 
 **English** · [Español](../../es/discovery/README.md)
 
-How we turn ideas into agreed requirements.
+How ideas are turned into agreed requirements.
 
 ```
 idea / note ──> open question (Q-NN) ──> decision (D-NN) ──> requirement (REQ-NN, agreed)

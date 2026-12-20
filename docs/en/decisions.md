@@ -17,7 +17,7 @@ Closed decisions only. Open topics live in [`discovery/open-questions.md`](disco
 2026-12-20. Each organization works in a single currency (e.g. NOK), set at onboarding. No multi-currency: amounts entered at the till are always in that currency, and any conversion for a customer paying in another currency happens outside the app (card/payment terminal).
 
 ### D-05 · Generic product, pilot as a customer
-2026-12-20. Docs and code describe the general product. The pilot customer is just the first organization configured; it is only named in `docs/en/notes/`.
+2026-12-20. Docs and code describe the general product. The pilot customer is merely the first organization configured; it is only named in `docs/en/notes/`.
 
 ### D-06 · Working name `loyalty-platform`
 2026-12-20. Folder and repository name until the product name is chosen (Q-01).
@@ -33,3 +33,6 @@ Closed decisions only. Open topics live in [`discovery/open-questions.md`](disco
 
 ### D-10 · Bilingual documentation (English + Spanish)
 2026-12-20. Refines D-02 for docs: docs live in two mirror folders, `docs/en/` (English, source of truth) and `docs/es/` (Spanish), with the same subfolders and file names, updated together in the same commit. The team works in Spanish; the English version is for customers and future collaborators. Code, identifiers and file names stay in English. English only: root `README.md`, `CLAUDE.md`, the short READMEs in code/design folders, `.github/` templates, `LICENSE`.
+
+### D-11 · Impersonal, formal tone
+2026-12-20. The app and the documentation use an impersonal, formal tone in every language: no casual expressions, no slang, no contractions, and no direct address when an impersonal form works ("Scan the code", "Points credited", "The cashier validates the code"). Where direct address is unavoidable: `en` "you", `es` "usted", `it` "Lei", `nb` "du" (the only standard form in modern Norwegian). Spanish is neutral, not regional. Details in `architecture/i18n.md`.

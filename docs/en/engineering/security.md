@@ -26,4 +26,4 @@ Draft. To review before the first customer goes live.
 
 ## Incidents
 - A personal data breach is reported to the affected restaurant (the controller) without undue delay, so it can notify Datatilsynet within 72 hours (GDPR art. 33).
-- Write each incident down in `docs/en/notes/` with what happened, impact and fix.
+- Record each incident in `docs/en/notes/` with what happened, impact and fix.

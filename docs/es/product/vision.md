@@ -20,4 +20,4 @@ Una plataforma de fidelización de clientes para restaurantes, vendida como **li
 1. **Ganar**: el cajero ingresa el monto → código QR de un solo uso que vence en minutos → el cliente lo escanea → se acreditan los puntos.
 2. **Canjear**: el cliente elige una recompensa → código de canje con vencimiento → el cajero lo valida → se descuentan puntos y stock.
 
-Lo que el sistema tiene que hacer, ítem por ítem: [`../discovery/requirements.md`](../discovery/requirements.md).
+Lo que el sistema debe hacer, ítem por ítem: [`../discovery/requirements.md`](../discovery/requirements.md).

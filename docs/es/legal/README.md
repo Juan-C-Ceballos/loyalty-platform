@@ -2,22 +2,22 @@
 
 [English](../../en/legal/README.md) · **Español**
 
-Borradores para identificar quién es responsable de qué. **No es asesoramiento legal**: un abogado noruego tiene que revisarlos antes de la primera venta.
+Borradores para identificar quién es responsable de qué. **No es asesoramiento legal**: un abogado noruego debe revisarlos antes de la primera venta.
 
-## Documentos que necesitamos
+## Documentos necesarios
 
 | Documento | Entre | Quién lo escribe |
 |---|---|---|
-| Contrato de licencia (términos SaaS) | Nosotros ↔ restaurante | Nosotros |
-| Acuerdo de tratamiento de datos (DPA, art. 28 del GDPR) | Nosotros ↔ restaurante | Nosotros |
-| Términos del programa de fidelización | Restaurante ↔ cliente final | Restaurante, a partir de nuestro template (Q-11) |
-| Política de privacidad | Restaurante ↔ cliente final | Restaurante, a partir de nuestro template |
+| Contrato de licencia (términos SaaS) | Proveedor ↔ restaurante | Proveedor |
+| Acuerdo de tratamiento de datos (DPA, art. 28 del GDPR) | Proveedor ↔ restaurante | Proveedor |
+| Términos del programa de fidelización | Restaurante ↔ cliente final | Restaurante, a partir del template del proveedor (Q-11) |
+| Política de privacidad | Restaurante ↔ cliente final | Restaurante, a partir del template del proveedor |
 
 ## Responsabilidades
 
-| Tema | Nosotros (proveedor) | Restaurante (licenciatario) | Cliente final |
+| Tema | Proveedor | Restaurante (licenciatario) | Cliente final |
 |---|---|---|---|
-| Datos personales | **Encargado del tratamiento**: seguridad, hosting en UE/EEE, aviso de brechas | **Responsable del tratamiento**: base legal, responde pedidos sobre datos | Acepta los términos y la política de privacidad |
+| Datos personales | **Encargado del tratamiento**: seguridad, hosting en UE/EEE, aviso de brechas | **Responsable del tratamiento**: base legal, atiende solicitudes sobre datos | Acepta los términos y la política de privacidad |
 | Disponibilidad de la app | Uptime y soporte según lo acordado en la licencia | — | — |
 | Reglas y valor de los puntos | Aplicar correctamente las reglas configuradas | Definir las reglas, honrar los puntos | Usarlos según los términos |
 | Recompensas (stock, calidad, seguridad alimentaria) | — | Totalmente | — |

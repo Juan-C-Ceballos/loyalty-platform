@@ -18,12 +18,12 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 - [ ] Revisar `requirements.md` y `open-questions.md` con el product owner.
 - [ ] Responder Q-02 (backend) y Q-03 (hosting).
 - [ ] Elegir un nombre de producto (Q-01).
-- [x] Repositorio de GitHub creado y pusheado (`main`, `develop`).
+- [x] Repositorio de GitHub creado y subido (`main`, `develop`).
 - [ ] Aplicar `docs/es/engineering/github-setup.md` (sección "Ahora").
 
 ## Registro
 
-<!-- Lo más reciente primero: ### YYYY-MM-DD · qué pasó -->
+<!-- Lo más reciente primero: ### YYYY-MM-DD · qué ocurrió -->
 
 ### 2026-12-20
 - Estructura del repositorio, inglés en todo, enfoque de i18n, docs de discovery, borradores de configuración y legales.

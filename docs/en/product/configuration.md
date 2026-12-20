@@ -2,7 +2,7 @@
 
 **English** · [Español](../../es/product/configuration.md)
 
-Everything a customer can change without code. Set by the organization admin (or by us at onboarding).
+Everything a customer can change without code. Set by the organization admin (or by the provider at onboarding).
 
 | Parameter | Level | Notes |
 |---|---|---|

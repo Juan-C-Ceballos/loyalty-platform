@@ -13,7 +13,7 @@ Created in the build phase (see `docs/en/plan.md`). Suggested layout, based on t
 src/
   pages/        one screen per route (PascalCase, `Page` suffix)
   components/   reusable components
-  services/     the only layer that talks to the API
+  services/     the only layer that calls the API
   lib/          pure utilities (formatting with Intl, etc.)
   locales/
     en/         common.json, customer.json, dashboard.json, errors.json

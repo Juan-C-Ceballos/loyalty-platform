@@ -2,7 +2,7 @@
 
 **English** · [Español](../../es/engineering/github-setup.md)
 
-Repository: https://github.com/Juan-C-Ceballos/loyalty-platform (public, D-08). Tick each item once done.
+Repository: https://github.com/Juan-C-Ceballos/loyalty-platform (public, D-08). Mark each item once completed.
 
 ## Now
 - [ ] **General**: default branch → `develop`.
@@ -17,4 +17,4 @@ Repository: https://github.com/Juan-C-Ceballos/loyalty-platform (public, D-08). 
 ## When the first workflows exist (build phase)
 - [ ] Add the required status checks (`frontend`, `backend`, `e2e-smoke`) to both rulesets, and "require branches to be up to date".
 - [ ] Code scanning: CodeQL default setup.
-- [ ] **Environments**: `staging` (branch `develop`) and `production` (branch `main`, required reviewer: you). Secrets per environment.
+- [ ] **Environments**: `staging` (branch `develop`) and `production` (branch `main`, required reviewer: the repository owner). Secrets per environment.

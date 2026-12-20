@@ -2,7 +2,7 @@
 
 **English** · [Español](../../es/engineering/README.md)
 
-How we build, test and ship.
+How the product is built, tested and shipped.
 
 | File | Topic |
 |---|---|

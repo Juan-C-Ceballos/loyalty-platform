@@ -2,7 +2,7 @@
 
 [English](../../en/engineering/README.md) · **Español**
 
-Cómo construimos, testeamos y entregamos.
+Cómo se construye, se prueba y se entrega el producto.
 
 | Archivo | Tema |
 |---|---|

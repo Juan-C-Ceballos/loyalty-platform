@@ -2,7 +2,7 @@
 
 **English** · [Español](../../es/design/prototype.md)
 
-`loyalty-club-mock.html` is the original export, a single bundled HTML file (~1.5 MB). Open it in a browser to see the screens. It uses a made-up example group, "Grupo Fuoco".
+`loyalty-club-mock.html` is the original export, a single bundled HTML file (~1.5 MB). Open it in a browser to see the screens. It uses a fictitious example group, "Grupo Fuoco".
 
 > The mock's interface text is in **Spanish** (it was generated before D-02). Use it for layout, flows and components only; the real text lives in the i18n files (`docs/en/architecture/i18n.md`). Regenerate it in English when the design is revised.
 

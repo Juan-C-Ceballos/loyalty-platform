@@ -2,10 +2,10 @@
 
 [English](../../en/engineering/security.md) · **Español**
 
-Borrador. A revisar antes de que salga en vivo el primer cliente.
+Borrador. Debe revisarse antes de la puesta en producción del primer cliente.
 
 ## Clientes (usuarios finales)
-- **Inicio de sesión sin contraseña**: código de un solo uso por email o SMS (Q-08). 6 dígitos, válido 10 minutos, de un solo uso, máximo 5 intentos; después hace falta un código nuevo.
+- **Inicio de sesión sin contraseña**: código de un solo uso por email o SMS (Q-08). 6 dígitos, válido 10 minutos, de un solo uso, máximo 5 intentos; después se requiere un código nuevo.
 - **Rate limiting** en los pedidos de código por email/teléfono y por IP.
 - **Sesiones**: access token de vida corta + refresh token en una cookie `HttpOnly`, `Secure`, `SameSite`. Cerrar sesión revoca el refresh token.
 - **Datos**: solo email o teléfono, nombre (opcional) e idioma preferido. Exportar y borrar la cuenta desde la app (GDPR); el borrado anonimiza al cliente sin tocar el ledger.
@@ -26,4 +26,4 @@ Borrador. A revisar antes de que salga en vivo el primer cliente.
 
 ## Incidentes
 - Una brecha de datos personales se reporta al restaurante afectado (el responsable del tratamiento) sin demora indebida, para que pueda notificar a Datatilsynet dentro de las 72 horas (GDPR art. 33).
-- Anotá cada incidente en `docs/es/notes/` con qué pasó, el impacto y el fix.
+- Cada incidente se registra en `docs/es/notes/` con qué ocurrió, el impacto y el fix.

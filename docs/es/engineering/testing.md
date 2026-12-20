@@ -2,7 +2,7 @@
 
 [English](../../en/engineering/testing.md) · **Español**
 
-| Nivel | Qué cubre | Frontend | Backend | Dónde corre |
+| Nivel | Qué cubre | Frontend | Backend | Dónde se ejecuta |
 |---|---|---|---|---|
 | **Unitario** | Lógica pura: cálculo de puntos, formateo, validación, componentes aislados | Vitest + Testing Library | JUnit 5 + Mockito | cada PR |
 | **Integración** | API + base de datos real: endpoints, transacciones, migraciones, aislamiento de tenants | — | Spring Boot Test + Testcontainers (PostgreSQL) | cada PR |
@@ -20,6 +20,6 @@
   - Ledger: no se pueden acreditar puntos dos veces con el mismo código QR; las transacciones nunca se actualizan ni se borran.
   - Permisos: cada rol solo puede hacer lo que le corresponde.
   - i18n: cada clave existe en `en`, `nb`, `es` e `it`.
-- Los tests E2E corren en al menos dos locales (`en` y `nb`) y en un viewport mobile para la app del cliente.
+- Los tests E2E se ejecutan en al menos dos locales (`en` y `nb`) y en un viewport mobile para la app del cliente.
 - La cobertura se reporta, no se exige; el objetivo es que las reglas de negocio estén 100% cubiertas por tests unitarios.
 - Los datos de test son falsos. Nunca datos de producción.

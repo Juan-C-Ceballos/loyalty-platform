@@ -42,4 +42,4 @@ Only jobs for the changed part run (`paths` filters), except before a release, w
 - **Order**: migrations first, then backend, then frontend.
 - **Rollback**: redeploy the previous tag. Migrations are not rolled back: fix forward with a new one.
 - **Secrets**: only in GitHub environment secrets and the hosting provider. Never in the repo. The database is chosen with `DB_URL`, `DB_USER`, `DB_PASSWORD` (D-09).
-- **No Friday releases** to production unless it's a hotfix.
+- **No Friday releases** to production unless it is a hotfix.

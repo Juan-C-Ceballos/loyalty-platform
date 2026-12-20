@@ -27,7 +27,7 @@ flowchart LR
   G -->|main| J[Aprobación] --> K[Migraciones de DB] --> L[Deploy a producción] --> M[Smoke en producción]
 ```
 
-| Job | Corre en | Bloquea el merge |
+| Job | Se ejecuta en | Bloquea el merge |
 |---|---|---|
 | `frontend` — lint, typecheck, tests unitarios, chequeo de claves i18n, build | cada PR y push | sí |
 | `backend` — build, tests unitarios y de integración | cada PR y push | sí |
@@ -35,11 +35,11 @@ flowchart LR
 | `e2e-regression` — suite de UI completa | después del deploy a staging, nightly, antes de cada release | bloquea el release |
 | `security` — auditoría de dependencias, CodeQL, secret scanning | cada PR + semanal | sí para high/critical |
 
-Solo corren los jobs de la parte que cambió (filtros `paths`), salvo antes de un release, cuando corre todo.
+Solo se ejecutan los jobs de la parte que cambió (filtros `paths`), salvo antes de un release, cuando se ejecuta todo.
 
 ## Reglas de deploy
 - **Migraciones**: versionadas (Flyway si Q-02 es Spring Boot), solo hacia adelante, nunca se editan después del merge, compatibles con la versión anterior de la app (expand → migrate → contract).
 - **Orden**: primero las migraciones, después el backend, después el frontend.
-- **Rollback**: redeployá el tag anterior. Las migraciones no se revierten: se corrige hacia adelante con una nueva.
+- **Rollback**: se vuelve a deployar el tag anterior. Las migraciones no se revierten: se corrige hacia adelante con una nueva.
 - **Secrets**: solo en los secrets de GitHub environment y del proveedor de hosting. Nunca en el repo. La base de datos se elige con `DB_URL`, `DB_USER`, `DB_PASSWORD` (D-09).
-- **Nada de releases los viernes** a producción, salvo que sea un hotfix.
+- **Sin releases los viernes** a producción, salvo que sea un hotfix.

@@ -4,7 +4,7 @@
 
 Web app en React + Vite + TypeScript + Tailwind, traducida con react-i18next (`en`, `nb`, `es`, `it`). Una sola app con dos áreas:
 
-- `/` PWA del cliente (instalable en el celular).
+- `/` PWA del cliente (instalable en el teléfono móvil).
 - `/dashboard` dashboard del local y de la organización.
 
 Se crea en la fase de build (ver `docs/es/plan.md`). Estructura sugerida, basada en el proyecto L&S:
