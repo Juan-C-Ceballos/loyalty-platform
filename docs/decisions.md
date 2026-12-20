@@ -1,0 +1,27 @@
+# Decisions
+
+Closed decisions only. Open topics live in [`discovery/open-questions.md`](discovery/open-questions.md). Numbers are never reused; to revert a decision, add a new one that replaces it.
+
+### D-01 · Monorepo
+2026-12-20. One repository with `frontend/`, `backend/`, `docs/` and `design/`. Can be split later.
+
+### D-02 · English everywhere
+2026-12-20. The product targets Norway first and other markets later: code, database, docs and file names in English. User-facing text always goes through i18n.
+
+### D-03 · Frontend i18n with react-i18next
+2026-12-20. `i18next` + `react-i18next`, JSON files per locale; money and dates with `Intl`. Launch locales: `en` (fallback), `nb`, `es`, `it`, translated feature by feature during development. The most used option for React, and its files are easy to hand to a translator.
+
+### D-04 · One currency per organization
+2026-12-20. Each organization works in a single currency (e.g. NOK), set at onboarding. No multi-currency: amounts entered at the till are always in that currency, and any conversion for a customer paying in another currency happens outside the app (card/payment terminal).
+
+### D-05 · Generic product, pilot as a customer
+2026-12-20. Docs and code describe the general product. The pilot customer is just the first organization configured; it is only named in `docs/notes/`.
+
+### D-06 · Working name `loyalty-platform`
+2026-12-20. Folder and repository name until the product name is chosen (Q-01).
+
+### D-07 · Engineering policies
+2026-12-20. Git flow with `main`/`develop`, Conventional Commits, squash into `develop`, SemVer releases; GitHub Actions with staging on `develop` and production on `main` after manual approval; unit + integration + E2E tests with full regression before every release; one feature doc per feature. Details in `docs/engineering/`.
+
+### D-08 · Public repository, proprietary license
+2026-12-20. The repository is public so GitHub enforces branch rulesets on the free plan. Visible is not open source: `LICENSE` reserves all rights. Never commit secrets, real customer data, prices or contracts: quotes go in `docs/business/quotes/private/` (ignored by git).

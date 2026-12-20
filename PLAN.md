@@ -1,0 +1,26 @@
+# PLAN
+
+## Current phase: Discovery
+
+Goal: agree on the MVP requirements with the product owner. Work happens in [`docs/discovery/`](docs/discovery/README.md).
+
+## Phases
+
+1. **Discovery** ← now. Requirements `agreed`, open questions for the MVP answered.
+2. **MVP definition**. Split the agreed requirements into build stages (one file per stage, created then).
+3. **Build**.
+4. **Pilot** with the first customer.
+
+## Next steps
+
+- [ ] Review `requirements.md` and `open-questions.md` with the product owner.
+- [ ] Answer Q-02 (backend) and Q-03 (hosting).
+- [ ] Choose a name (Q-01) and create the GitHub repository.
+
+## Log
+
+<!-- Most recent first: ### YYYY-MM-DD · what happened -->
+
+### 2026-12-20
+- Repository structure, English everywhere, i18n approach, discovery docs, configuration and legal drafts.
+- Working name `loyalty-platform`; launch locales en, nb, es, it; engineering policies (`docs/engineering/`) and feature doc template.

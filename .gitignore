@@ -1,0 +1,38 @@
+# Secrets: never committed
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Frontend
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.vite/
+
+# Backend (Java / Gradle / Maven)
+target/
+build/
+.gradle/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Sensitive data
+backups/
+*.dump
+docs/business/quotes/private/
+
+# Editor and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+
+# Claude Code: per-machine local configuration
+.claude/settings.local.json
+.claude/launch.json
