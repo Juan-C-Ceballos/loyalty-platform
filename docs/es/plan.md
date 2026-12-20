@@ -19,7 +19,7 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 - [ ] Responder Q-02 (backend) y Q-03 (hosting).
 - [ ] Elegir un nombre de producto (Q-01).
 - [x] Repositorio de GitHub creado y subido (`main`, `develop`).
-- [ ] Aplicar `docs/es/engineering/github-setup.md` (sección "Ahora").
+- [x] Aplicar `docs/es/engineering/github-setup.md` (sección "Ahora").
 
 ## Registro
 

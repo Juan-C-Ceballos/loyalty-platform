@@ -19,7 +19,7 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - [ ] Answer Q-02 (backend) and Q-03 (hosting).
 - [ ] Choose a product name (Q-01).
 - [x] GitHub repository created and pushed (`main`, `develop`).
-- [ ] Apply `docs/en/engineering/github-setup.md` ("Now" section).
+- [x] Apply `docs/en/engineering/github-setup.md` ("Now" section).
 
 ## Log
 
