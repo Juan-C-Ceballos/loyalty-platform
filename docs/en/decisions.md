@@ -36,3 +36,6 @@ Closed decisions only. Open topics live in [`discovery/open-questions.md`](disco
 
 ### D-11 · Impersonal, formal tone
 2026-12-20. The app and the documentation use an impersonal, formal tone in every language: no casual expressions, no slang, no contractions, and no direct address when an impersonal form works ("Scan the code", "Points credited", "The cashier validates the code"). Where direct address is unavoidable: `en` "you", `es` "usted", `it` "Lei", `nb` "du" (the only standard form in modern Norwegian). Spanish is neutral, not regional. Details in `architecture/i18n.md`.
+
+### D-12 · Diagrams only in Mermaid
+2026-12-20. Every diagram (functional or technical) is written in Mermaid inside the Markdown doc it belongs to, in both `docs/en/` and `docs/es/` with translated labels. No other diagram tools or image files for diagrams. Reasons: plain text that can be reviewed in diffs, rendered by GitHub and by the review HTML pages. Large diagrams are split into several small ones.

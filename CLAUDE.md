@@ -16,6 +16,7 @@ A licensable loyalty (points club) platform for restaurants, franchises and rest
 - **Single-use QR codes**, and the customer never sends amounts or points.
 - **GDPR**: only the personal data we need; customers can export and delete it.
 - Keep docs short.
+- **Diagrams only in Mermaid** (D-12), inside the doc they belong to, in both languages. No Excalidraw, draw.io or image files for diagrams.
 - **Impersonal, formal tone** in the app and the docs, in every language (D-11): no casual expressions, slang, contractions or regional forms (no voseo); impersonal constructions instead of addressing the reader.
 
 ## Workflow

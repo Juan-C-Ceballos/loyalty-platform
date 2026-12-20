@@ -36,3 +36,6 @@ Solo decisiones cerradas. Los temas abiertos están en [`discovery/open-question
 
 ### D-11 · Tono impersonal y formal
 2026-12-20. La app y la documentación usan un tono impersonal y formal en todos los idiomas: sin expresiones coloquiales, sin modismos y sin dirigirse al lector cuando una forma impersonal alcanza ("Escanear el código", "Puntos acreditados", "El cajero valida el código"). Cuando es inevitable dirigirse al usuario: `en` "you", `es` "usted", `it` "Lei", `nb` "du" (la única forma estándar en el noruego actual). El español es neutro, no regional. Detalle en `architecture/i18n.md`.
+
+### D-12 · Diagramas solo en Mermaid
+2026-12-20. Todo diagrama (funcional o técnico) se escribe en Mermaid dentro del documento Markdown al que pertenece, en `docs/en/` y `docs/es/` con las etiquetas traducidas. No se usan otras herramientas de diagramas ni archivos de imagen para diagramas. Motivos: es texto que se revisa en los diffs y que GitHub y las páginas HTML de revisión muestran como diagrama. Los diagramas grandes se dividen en varios más chicos.
