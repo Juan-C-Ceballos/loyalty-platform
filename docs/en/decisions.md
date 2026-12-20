@@ -54,3 +54,6 @@ Closed decisions only. Open topics live in [`discovery/open-questions.md`](disco
 - **Smooth motion**: short transitions on `transform` and `opacity`, using the motion tokens; reduced or removed when the user enables `prefers-reduced-motion`.
 - **Skeleton loading** for content that loads from the API, with the same layout as the final content (no layout shift), plus explicit empty and error states.
 - **Calm, warm and appetizing visual style** that invites customers to come back; direction and references in `design/inspiration.md`.
+
+### D-16 · Generated changelog, validated pull request titles
+2026-12-20. Two separate records: the **log** in `plan.md` tracks work sessions (only the last five entries; older ones move to `log-archive.md`), and **`CHANGELOG.md`** tracks product changes per version. The changelog is never written by hand: at each release it is generated with git-cliff (`cliff.toml`) from the squash commits, whose messages are the pull request titles. The required `pr-title` check rejects any pull request whose title is not a Conventional Commit, so the changelog is always well formed. A check that forces editing the changelog in every pull request was rejected: every pull request would conflict on the same lines and the information would be written twice.

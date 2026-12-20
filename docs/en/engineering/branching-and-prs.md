@@ -10,6 +10,7 @@
 | `develop` | Integration, deployed to staging | `main` | `main` (release) |
 | `feature/FEAT-NN-short-name` | A feature | `develop` | `develop` |
 | `fix/short-name` | A bug fix | `develop` | `develop` |
+| `release/vX.Y.Z` | Release preparation: changelog | `develop` | `main` |
 | `hotfix/short-name` | Urgent production fix | `main` | `main` and `develop` |
 | `docs/en/short-name` · `chore/short-name` | Docs only · tooling, deps | `develop` | `develop` |
 
@@ -22,7 +23,7 @@
 Breaking changes: `feat(backend)!: …` plus a `BREAKING CHANGE:` line.
 
 ## Pull requests
-- **Title**: a Conventional Commit (it becomes the squash commit): `feat(frontend): purchase QR screen (FEAT-03)`.
+- **Title**: a Conventional Commit (it becomes the squash commit and a changelog line): `feat(frontend): purchase QR screen (FEAT-03)`. Types: `feat`, `fix`, `docs`, `chore`, `test`, `refactor`, `perf`, `build`, `ci`, `release`; no final period. The required `pr-title` check validates it (`scripts/check-pr-title.py`).
 - **Body**: the template in `.github/pull_request_template.md`.
 - **Size**: one feature or fix; if the diff passes ~400 lines, split it.
 - **Merge**: into `develop` with **squash**; `develop` → `main` with **merge commit**.
@@ -31,4 +32,5 @@ Breaking changes: `feat(backend)!: …` plus a `BREAKING CHANGE:` line.
 ## Releases
 1. PR `develop` → `main` titled `release: vX.Y.Z`.
 2. Version with [SemVer](https://semver.org/): `MAJOR` breaking, `MINOR` features, `PATCH` fixes.
-3. After the merge, tag `vX.Y.Z` on `main`; the changelog is generated from the commits.
+3. Before opening it, on a `release/vX.Y.Z` branch from `develop`, generate the changelog: `npx git-cliff --tag vX.Y.Z -o CHANGELOG.md`, review it and commit it (D-16).
+4. After the merge, tag `vX.Y.Z` on `main`.

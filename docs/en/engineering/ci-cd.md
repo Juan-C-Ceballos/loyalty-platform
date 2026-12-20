@@ -29,6 +29,7 @@ flowchart LR
 
 | Job | Runs on | Blocks merge |
 |---|---|---|
+| `pr-title` — pull request title is a Conventional Commit (`scripts/check-pr-title.py`) | every PR | yes |
 | `docs` — mirror `docs/en` ↔ `docs/es`, language switch lines, links (`scripts/check-docs.py`) | every PR and push | yes |
 | `frontend` — lint, typecheck, unit tests, i18n keys check, build | every PR and push | yes |
 | `backend` — build, unit and integration tests | every PR and push | yes |

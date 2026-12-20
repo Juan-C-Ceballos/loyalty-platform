@@ -22,6 +22,7 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - [x] GitHub repository created and pushed (`main`, `develop`).
 - [x] Apply `docs/en/engineering/github-setup.md` ("Now" section).
 - [x] Add `docs` as a required status check (`docs/en/engineering/github-setup.md`).
+- [ ] Add `pr-title` as a required status check once the workflow has run (`docs/en/engineering/github-setup.md`).
 - [ ] Have a native speaker review the `nb` and `it` columns of `docs/en/glossary.md`.
 
 ## Log
@@ -35,3 +36,4 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - Mermaid-only diagrams (D-12); repository set up for working sessions: skills, shared settings, docs check in CI, glossary (D-13).
 - Brand guide with v0 tokens and `brand` skill (D-14); design system scheduled as the next step.
 - Interface quality rules (D-15, REQ-60 to REQ-66), motion and breakpoint tokens, inspiration analysis.
+- Generated changelog with git-cliff and `pr-title` check (D-16).

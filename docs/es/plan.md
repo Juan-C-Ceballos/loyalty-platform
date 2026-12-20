@@ -22,6 +22,7 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 - [x] Repositorio de GitHub creado y subido (`main`, `develop`).
 - [x] Aplicar `docs/es/engineering/github-setup.md` (sección "Ahora").
 - [x] Agregar `docs` como status check obligatorio (`docs/es/engineering/github-setup.md`).
+- [ ] Agregar `pr-title` como status check obligatorio cuando el workflow se haya ejecutado (`docs/es/engineering/github-setup.md`).
 - [ ] Hacer revisar por un hablante nativo las columnas `nb` e `it` de `docs/es/glossary.md`.
 
 ## Registro
@@ -35,3 +36,4 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 - Diagramas solo en Mermaid (D-12); repositorio preparado para sesiones de trabajo: skills, configuración compartida, verificación de docs en el CI, glosario (D-13).
 - Guía de marca con tokens v0 y skill `brand` (D-14); design system agendado como próximo paso.
 - Reglas de calidad de la interfaz (D-15, REQ-60 a REQ-66), tokens de movimiento y breakpoints, análisis de inspiración.
+- Changelog generado con git-cliff y check `pr-title` (D-16).
