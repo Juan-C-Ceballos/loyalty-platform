@@ -29,6 +29,7 @@ A licensable loyalty (points club) platform for restaurants, franchises and rest
 - **GDPR**: only the personal data we need; customers can export and delete it.
 - Keep docs short.
 - **Interface quality** (D-15): responsive with the brand breakpoints, smooth motion with `prefers-reduced-motion`, skeleton loading, empty and error states.
+- **Navigation** (D-31): collapsible sidebar on every web panel; bottom navigation with central scan button on phones. Customer app takes the active wallet's theme (D-32).
 - **Brand tokens only** (D-14): every HTML page and screen uses the tokens of `docs/en/design/brand.md` (apply the `brand` skill).
 - **Diagrams only in Mermaid** (D-12), inside the doc they belong to, in both languages. No Excalidraw, draw.io or image files for diagrams.
 - **Impersonal, formal tone** in the app and the docs, in every language (D-11): no casual expressions, slang, contractions or regional forms (no voseo); impersonal constructions instead of addressing the reader.

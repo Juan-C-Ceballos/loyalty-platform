@@ -4,11 +4,11 @@
 
 ## Version 2 (current)
 
-`design/prototype/v2/index.html`: a self-contained, clickable HTML prototype that reflects decisions D-14 to D-29. Open it in a browser; it needs no server.
+`design/prototype/v2/index.html`: a self-contained, clickable HTML prototype that reflects decisions D-14 to D-32. Open it in a browser; it needs no server.
 
-- **Views**: customer app (sign-in with code or Google, home with wallet and progress, scan, points credited, rewards, redemption code, activity, profile), till (purchase QR with expiry, redemption validation, today's activity), organization dashboard (theme with contrast check, programs and locations, roles and permissions matrix, reports) and platform backoffice (organizations and plan adjustments).
+- **Views**: customer app in a phone frame (sign-in with code or Google, home with stacked wallets that rotate and switch the app theme, scan, points earned, rewards, redemption code, activity with a color per transaction type, profile) and two web panels with a collapsible sidebar: location and organization panel (till with keypad and customer-facing QR, redemption validation, staff with fixed roles, programs and locations, theme with contrast check, reports) and platform backoffice (organizations and plan adjustments).
 - **Shows**: brand tokens only, the theme of a sample organization over the platform brand, light and dark themes, Spanish and English through an i18n dictionary, skeleton loading, motion that respects reduced motion, status messages with icon and text.
-- **Limits**: fictitious data; the QR codes are illustrative and cannot be scanned. Gaps found in the tokens are recorded in Q-21.
+- **Limits**: fictitious data; the QR codes are illustrative and cannot be scanned.
 
 ## Version 1 (Claude Design mock, historical)
 

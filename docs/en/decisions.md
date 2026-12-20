@@ -107,3 +107,12 @@ Local is never production, and real data never leaves production.
 
 ### D-29 · Keycloak as identity provider, reviewed before production
 2026-12-20. Answers Q-14 for now. Development and the first stages use Keycloak: a container next to PostgreSQL, with its configuration (realm, applications, roles, Google sign-in) versioned in the repository. Before going to production the choice is reviewed: keep Keycloak (and operate it) or move to a managed service, comparing real prices for the expected monthly active users. The design keeps that migration possible (`engineering/security.md`, "Changing the identity provider").
+
+### D-30 · Brand tokens v0.1
+2026-12-20. Answers Q-21. The first palette was rejected. v0.1 adopts warm neutrals (off-white and sand backgrounds), a sage primary and a terracotta secondary for the platform, large radii (`--radius-lg`, `--radius-xl`) and two shadow levels. Each points transaction type gets its own color (earn, redeem, expire, adjust), always together with an icon and a label. Scrollbars are thin and use the primary color. Every pair passes 4.5:1 in both themes. Still provisional until the design system.
+
+### D-31 · Collapsible sidebar navigation
+2026-12-20. Every web panel (till, organization dashboard, platform backoffice) uses a sidebar that collapses to icons; the choice is remembered. The customer app uses a bottom navigation with a central scan button on phones and the same collapsible sidebar from the `md` breakpoint.
+
+### D-32 · Stacked wallets and active wallet theme
+2026-12-20. In the customer app the wallets are stacked cards; switching brings the next one to the front. The theme of the organization that owns the active wallet applies to the whole app: primary and secondary colors, logo and a subtle background tint derived from the primary color.

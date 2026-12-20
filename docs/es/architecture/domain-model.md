@@ -15,7 +15,7 @@ Mantener **Program** separado de **Organization** permite que un grupo comparta 
 
 ## Mapa de entidades
 
-Cómo se lee: `1 : N` significa "uno de la izquierda tiene muchos de la derecha"; `N : N` significa muchos de ambos lados.
+Cómo se lee: cada flecha va desde la entidad que guarda la referencia (la clave foránea) hacia la entidad a la que apunta, igual que en las tablas. `N : 1` significa "muchos de la izquierda pertenecen a uno de la derecha" (por ejemplo, muchas membresías pertenecen a un programa: `membership.program_id`); `N : N` necesita una tabla intermedia.
 
 ```mermaid
 flowchart TD
@@ -27,7 +27,7 @@ flowchart TD
   PRO["Programa<br/>Club de puntos y sus reglas"]
   REW["Recompensa<br/>Artículo que se obtiene con puntos"]
   STA["Usuario del personal<br/>Empleado de la organización"]
-  ROL["Rol<br/>Conjunto de permisos"]
+  ROL["Rol<br/>Administrador, gerente del local o cajero"]
   CUS["Cliente<br/>Persona con una cuenta global"]
   MEM["Membresía (billetera)<br/>Puntos del cliente en un programa"]
   PUR["Consumo<br/>Cuenta registrada en la caja"]
@@ -36,24 +36,23 @@ flowchart TD
   TRX["Movimiento de puntos<br/>Entrada del libro: acumulación, canje, vencimiento, ajuste"]
 
   ADM -. "administra" .-> ORG
-  ORG -- "1 : 1" --> SUB
-  ORG -- "1 : N" --> BRA
-  BRA -- "1 : N" --> LOC
-  ORG -- "1 : N" --> PRO
+  SUB -- "1 : 1" --> ORG
+  BRA -- "N : 1" --> ORG
+  LOC -- "N : 1" --> BRA
+  PRO -- "N : 1" --> ORG
   PRO -- "N : N" --- LOC
-  PRO -- "1 : N" --> REW
-  ORG -- "1 : N" --> STA
-  ORG -- "1 : N" --> ROL
+  REW -- "N : 1" --> PRO
+  STA -- "N : 1" --> ORG
   STA -- "N : N" --- ROL
-  CUS -- "1 : N" --> MEM
-  PRO -- "1 : N" --> MEM
-  LOC -- "1 : N" --> PUR
-  PUR -- "1 : 1" --> TOK
-  MEM -- "1 : N" --> RED
-  REW -- "1 : N" --> RED
-  MEM -- "1 : N" --> TRX
-  PUR -- "1 : 0..1 acumulación" --> TRX
-  RED -- "1 : 1 canje" --> TRX
+  MEM -- "N : 1" --> CUS
+  MEM -- "N : 1" --> PRO
+  PUR -- "N : 1" --> LOC
+  TOK -- "1 : 1" --> PUR
+  RED -- "N : 1" --> MEM
+  RED -- "N : 1" --> REW
+  TRX -- "N : 1" --> MEM
+  TRX -- "0..1 : 1 puntos ganados" --> PUR
+  TRX -- "1 : 1 canje" --> RED
 ```
 
 ## Entidades
@@ -74,7 +73,7 @@ flowchart TD
 | `reward` | Catálogo por local o programa | Costo en puntos, stock, vigencia, categoría (comida, merch); nombre y descripción traducibles |
 | `redemption` | Un pedido de recompensa | Código con vencimiento; lo valida el cajero |
 | `staff_user` | Personal de una organización | Invitado o creado por un admin; inicia sesión a través del proveedor de identidad (D-17) |
-| `role` + `permission` | Los roles son conjuntos de permisos, por organización | Denegado por defecto; al menos un admin por organización (D-18, Q-15, pendiente de modelar) |
+| `role` + `permission` | Roles fijos (administrador, gerente del local, cajero), cada uno con permisos definidos; un usuario puede tener varios (`staff_role`, por local cuando corresponda) | Denegado por defecto; al menos un administrador por organización (D-18, Q-15, pendiente de modelar) |
 | `platform_admin` | Personal del proveedor (super admin) | Fuera de toda organización; backoffice y reportes de la plataforma (D-18) |
 | `identity_link` | Vínculo entre un usuario interno y el subject del proveedor de identidad | Mantiene reemplazable al proveedor (D-29) |
 | `idempotency_key` | Clave, huella del request y respuesta guardada de los requests de escritura | Hace seguros los reintentos (D-21) |

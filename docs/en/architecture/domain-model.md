@@ -15,7 +15,7 @@ Keeping **Program** separate from **Organization** lets a group share points acr
 
 ## Entity map
 
-How to read it: `1 : N` means "one on the left has many on the right"; `N : N` means many on both sides.
+How to read it: each arrow goes from the entity that stores the reference (the foreign key) to the entity it points to, as in the tables. `N : 1` means "many on the left belong to one on the right" (for example, many memberships belong to one program: `membership.program_id`); `N : N` needs a link table.
 
 ```mermaid
 flowchart TD
@@ -27,7 +27,7 @@ flowchart TD
   PRO["Program<br/>Points club and its rules"]
   REW["Reward<br/>Item obtained with points"]
   STA["Staff user<br/>Employee of the organization"]
-  ROL["Role<br/>Set of permissions"]
+  ROL["Role<br/>Admin, location manager or cashier"]
   CUS["Customer<br/>Person with a global account"]
   MEM["Membership (wallet)<br/>Customer points in one program"]
   PUR["Purchase<br/>Bill recorded at the till"]
@@ -36,24 +36,23 @@ flowchart TD
   TRX["Points transaction<br/>Ledger entry: earn, redeem, expire, adjust"]
 
   ADM -. "manages" .-> ORG
-  ORG -- "1 : 1" --> SUB
-  ORG -- "1 : N" --> BRA
-  BRA -- "1 : N" --> LOC
-  ORG -- "1 : N" --> PRO
+  SUB -- "1 : 1" --> ORG
+  BRA -- "N : 1" --> ORG
+  LOC -- "N : 1" --> BRA
+  PRO -- "N : 1" --> ORG
   PRO -- "N : N" --- LOC
-  PRO -- "1 : N" --> REW
-  ORG -- "1 : N" --> STA
-  ORG -- "1 : N" --> ROL
+  REW -- "N : 1" --> PRO
+  STA -- "N : 1" --> ORG
   STA -- "N : N" --- ROL
-  CUS -- "1 : N" --> MEM
-  PRO -- "1 : N" --> MEM
-  LOC -- "1 : N" --> PUR
-  PUR -- "1 : 1" --> TOK
-  MEM -- "1 : N" --> RED
-  REW -- "1 : N" --> RED
-  MEM -- "1 : N" --> TRX
-  PUR -- "1 : 0..1 earn" --> TRX
-  RED -- "1 : 1 redeem" --> TRX
+  MEM -- "N : 1" --> CUS
+  MEM -- "N : 1" --> PRO
+  PUR -- "N : 1" --> LOC
+  TOK -- "1 : 1" --> PUR
+  RED -- "N : 1" --> MEM
+  RED -- "N : 1" --> REW
+  TRX -- "N : 1" --> MEM
+  TRX -- "0..1 : 1 earn" --> PUR
+  TRX -- "1 : 1 redeem" --> RED
 ```
 
 ## Entities
@@ -74,7 +73,7 @@ flowchart TD
 | `reward` | Catalog per location or program | Point cost, stock, validity, category (food, merch); translatable name and description |
 | `redemption` | A reward request | Code with expiry; validated by the cashier |
 | `staff_user` | Staff of an organization | Invited or created by an admin; signs in through the identity provider (D-17) |
-| `role` + `permission` | Roles are sets of permissions, per organization | Denied by default; at least one admin per organization (D-18, Q-15, pending modeling) |
+| `role` + `permission` | Fixed roles (admin, location manager, cashier), each with defined permissions; a user can have several (`staff_role`, per location where it applies) | Denied by default; at least one admin per organization (D-18, Q-15, pending modeling) |
 | `platform_admin` | Provider staff (super admin) | Outside every organization; backoffice and platform reports (D-18) |
 | `identity_link` | Link between an internal user and the identity provider's subject | Keeps the provider replaceable (D-29) |
 | `idempotency_key` | Key, request fingerprint and stored response of write requests | Makes retries safe (D-21) |

@@ -27,3 +27,7 @@ One term per concept, used the same way in docs, code and translations. The code
 | Right to perform one action | `permission` | permission | permiso | tillatelse | permesso |
 | Contract of an organization with the provider | `subscription` | subscription | suscripción | abonnement | abbonamento |
 | Commercial plan of a subscription | `plan` | plan | plan | plan | piano |
+| Ledger entry type: points credited by a purchase | `earn` | points earned | puntos ganados | opptjente poeng | punti guadagnati |
+| Ledger entry type: points used for a reward | `redeem` | redemption | canje | innløsning | riscatto |
+| Ledger entry type: points that reached their expiry | `expire` | expired points | puntos vencidos | utløpte poeng | punti scaduti |
+| Ledger entry type: manual correction | `adjust` | adjustment | ajuste | justering | rettifica |

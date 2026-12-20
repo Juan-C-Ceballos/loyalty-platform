@@ -33,7 +33,7 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 | REQ-42 | Gestionar recompensas (costo en puntos, stock, vigencia, traducciones) | draft |
 | REQ-43 | Invitar o crear usuarios del personal y asignarles roles; una organización siempre conserva al menos un admin (D-18) | draft |
 | REQ-44 | Reportes a nivel de organización y de local: puntos emitidos, canjeados y pendientes, clientes activos | draft |
-| REQ-45 | Configurar los roles y sus permisos (Q-15) | draft |
+| REQ-45 | Asignar a cada usuario del personal uno o más roles fijos (administrador, gerente del local, cajero), por local cuando corresponda (Q-15) | draft |
 | REQ-46 | Asignar locales a programas: los puntos de un programa se usan solo en sus locales (D-25) | draft |
 | REQ-47 | Configurar el tema: habilitar el tema oscuro y definir los colores de la marca (D-24) | draft |
 

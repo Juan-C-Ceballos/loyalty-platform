@@ -33,7 +33,7 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 | REQ-42 | Manage rewards (cost in points, stock, validity, translations) | draft |
 | REQ-43 | Invite or create staff users and assign their roles; an organization always keeps at least one admin (D-18) | draft |
 | REQ-44 | Reports at organization and location level: points issued, redeemed and outstanding, active customers | draft |
-| REQ-45 | Configure roles and their permissions (Q-15) | draft |
+| REQ-45 | Assign to each staff user one or more fixed roles (admin, location manager, cashier), per location where it applies (Q-15) | draft |
 | REQ-46 | Assign locations to programs: the points of a program are used only in its locations (D-25) | draft |
 | REQ-47 | Configure the theme: enable the dark theme and set the brand colors (D-24) | draft |
 

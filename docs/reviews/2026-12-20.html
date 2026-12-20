@@ -5,21 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Revisión 2026-12-20 · loyalty-platform</title>
 <style>
-/* Platform tokens: copied from docs/en/design/brand.md (v0) */
+/* Platform tokens: copied from docs/en/design/brand.md (v0.1) */
 :root {
   /* Colors */
-  --color-primary: #0F766E;      /* tenant-overridable */
+  --color-primary: #4A6741;      /* tenant-overridable */
   --color-on-primary: #FFFFFF;   /* tenant-overridable */
-  --color-secondary: #9A3412;    /* tenant-overridable */
+  --color-secondary: #A8431F;    /* tenant-overridable */
   --color-on-secondary: #FFFFFF; /* tenant-overridable */
-  --color-text: #1F2328;
-  --color-text-muted: #59636E;
-  --color-bg: #FFFFFF;
-  --color-surface: #F6F7F9;
-  --color-border: #D0D7DE;
-  --color-success: #067647;
-  --color-warning: #B54708;
+  --color-text: #2A2420;
+  --color-text-muted: #6B6058;
+  --color-bg: #FFFDFA;
+  --color-surface: #F6F1EA;
+  --color-border: #E2D8CC;
+  --color-success: #1F7A4D;
+  --color-warning: #A15C07;
   --color-danger: #B42318;
+
+  /* Points transaction types (D-30): always shown with an icon and a label too */
+  --color-earn: #1F7A4D;
+  --color-redeem: #6D4AB8;
+  --color-expire: #756A60;
+  --color-adjust: #2F5FA7;
 
   /* Typography */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -29,11 +35,15 @@
   --font-size-xl: 1.75rem;
   --line-height: 1.5;
 
-  /* Spacing (4 px base), radius, focus */
+  /* Spacing (4 px base), radius, elevation, focus */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
   --space-4: 16px; --space-6: 24px; --space-8: 32px;
   --radius: 8px;
-  --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.4);
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --shadow-1: 0 1px 3px rgba(42, 36, 32, 0.08);
+  --shadow-2: 0 8px 24px rgba(42, 36, 32, 0.12);
+  --focus-ring: 0 0 0 3px rgba(74, 103, 65, 0.4);
 
   /* Motion */
   --duration-fast: 150ms;
@@ -43,18 +53,25 @@
 }
 
 [data-theme="dark"] {
-  --color-primary: #5EC4B6;
-  --color-on-primary: #0B1F1C;
-  --color-secondary: #FDBA74;
-  --color-on-secondary: #1F1206;
-  --color-text: #E8EAED;
-  --color-text-muted: #A8B0B9;
-  --color-bg: #14171A;
-  --color-surface: #1E2227;
-  --color-border: #3A414A;
-  --color-success: #4ADE80;
-  --color-warning: #FBBF24;
-  --color-danger: #F87171;
+  --color-primary: #A9C79B;
+  --color-on-primary: #15210F;
+  --color-secondary: #F2A07B;
+  --color-on-secondary: #2B1207;
+  --color-text: #F2ECE4;
+  --color-text-muted: #B8AEA3;
+  --color-bg: #1A1714;
+  --color-surface: #24201C;
+  --color-border: #3D362F;
+  --color-success: #6FD39B;
+  --color-warning: #F2C14E;
+  --color-danger: #F38B7E;
+  --color-earn: #6FD39B;
+  --color-redeem: #B9A2F0;
+  --color-expire: #B8AEA3;
+  --color-adjust: #8FB4EE;
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --focus-ring: 0 0 0 3px rgba(169, 199, 155, 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -163,7 +180,7 @@ select { min-height: calc(var(--space-8) + var(--space-3)); }
   <section class="card">
     <h2>Diagramas</h2>
     <h3>Mapa de entidades</h3>
-    <p class="muted"><code>1 : N</code> significa "uno de la izquierda tiene muchos de la derecha"; <code>N : N</code>, muchos de ambos lados.</p>
+    <p class="muted">Cada flecha va desde la entidad que guarda la referencia (la clave foránea) hacia la entidad a la que apunta. <code>N : 1</code> significa "muchos de la izquierda pertenecen a uno de la derecha"; <code>N : N</code> necesita una tabla intermedia.</p>
     <div class="diagram"><pre class="mermaid">
 flowchart TD
   ADM["Administrador de la plataforma<br/>Personal del proveedor, fuera de las organizaciones"]
@@ -174,7 +191,7 @@ flowchart TD
   PRO["Programa<br/>Club de puntos y sus reglas"]
   REW["Recompensa<br/>Artículo que se obtiene con puntos"]
   STA["Usuario del personal<br/>Empleado de la organización"]
-  ROL["Rol<br/>Conjunto de permisos"]
+  ROL["Rol<br/>Administrador, gerente del local o cajero"]
   CUS["Cliente<br/>Persona con una cuenta global"]
   MEM["Membresía (billetera)<br/>Puntos del cliente en un programa"]
   PUR["Consumo<br/>Cuenta registrada en la caja"]
@@ -183,24 +200,23 @@ flowchart TD
   TRX["Movimiento de puntos<br/>Entrada del libro: acumulación, canje, vencimiento, ajuste"]
 
   ADM -. "administra" .-> ORG
-  ORG -- "1 : 1" --> SUB
-  ORG -- "1 : N" --> BRA
-  BRA -- "1 : N" --> LOC
-  ORG -- "1 : N" --> PRO
+  SUB -- "1 : 1" --> ORG
+  BRA -- "N : 1" --> ORG
+  LOC -- "N : 1" --> BRA
+  PRO -- "N : 1" --> ORG
   PRO -- "N : N" --- LOC
-  PRO -- "1 : N" --> REW
-  ORG -- "1 : N" --> STA
-  ORG -- "1 : N" --> ROL
+  REW -- "N : 1" --> PRO
+  STA -- "N : 1" --> ORG
   STA -- "N : N" --- ROL
-  CUS -- "1 : N" --> MEM
-  PRO -- "1 : N" --> MEM
-  LOC -- "1 : N" --> PUR
-  PUR -- "1 : 1" --> TOK
-  MEM -- "1 : N" --> RED
-  REW -- "1 : N" --> RED
-  MEM -- "1 : N" --> TRX
-  PUR -- "1 : 0..1 acumulación" --> TRX
-  RED -- "1 : 1 canje" --> TRX
+  MEM -- "N : 1" --> CUS
+  MEM -- "N : 1" --> PRO
+  PUR -- "N : 1" --> LOC
+  TOK -- "1 : 1" --> PUR
+  RED -- "N : 1" --> MEM
+  RED -- "N : 1" --> REW
+  TRX -- "N : 1" --> MEM
+  TRX -- "0..1 : 1 puntos ganados" --> PUR
+  TRX -- "1 : 1 canje" --> RED
 </pre></div>
     <h3>Recorrido del cliente</h3>
     <div class="diagram"><pre class="mermaid">
@@ -231,7 +247,7 @@ const questions = [
   { id: "Q-05", text: "¿Cuántos puntos por cada unidad de moneda?", context: "Es el \"tipo de cambio\" entre lo que se gasta y los puntos. Cada organización podrá cambiarlo; se necesita un valor por defecto.", options: "Ejemplos: 1 punto cada 10 NOK (una cuenta de 300 NOK da 30 puntos), 1 punto cada 5 NOK, 1 punto cada 1 NOK." },
   { id: "Q-07", text: "¿Cómo se cobra la licencia?", context: "Lo más predecible es por organización y por cantidad de locales; los clientes generan costos (emails, soporte) y reflejan el valor recibido.", options: "Opciones: precio fijo por organización · precio por local · precio por local con una cantidad de clientes incluida y un extra si se supera." },
   { id: "Q-08", text: "¿Cómo inician sesión los clientes: email, teléfono o ambos?", context: "Además del inicio con Google. Los SMS tienen un costo por mensaje en Noruega; el email no.", options: "Opciones: solo email · solo teléfono · ambos." },
-  { id: "Q-15", text: "¿Qué roles y permisos necesita el personal?", context: "Todo está bloqueado salvo lo que se permite. El prototipo propone Administrador, Gerente del local y Cajero; cada organización podrá crear roles propios.", options: "Indicar qué hace cada puesto en el local (quién genera QR, valida canjes, carga recompensas, ve reportes, gestiona personal)." },
+  { id: "Q-15", text: "¿Qué roles y permisos necesita el personal?", context: "Propuesta: tres roles fijos, cada uno para un área distinta: Administrador, Gerente del local y Cajero. El administrador decide qué roles tiene cada persona (uno o varios). Todo lo demás queda bloqueado.", options: "Confirmar si estos tres roles alcanzan e indicar qué hace cada puesto en el local (quién genera QR, valida canjes, carga recompensas, ve reportes, gestiona personal)." },
   { id: "Q-16", text: "¿Qué planes de suscripción deberían existir?", context: "Por ejemplo, un plan para un solo local, otro para grupos y uno a medida. El administrador de la plataforma podrá ajustar límites a cada organización.", options: "Indicar qué diferenciaría a cada plan: cantidad de locales, de clientes, idiomas, reportes, tema propio." },
   { id: "Q-17", text: "¿Los restaurantes deberían poder enviar emails promocionales a sus clientes?", context: "Por ejemplo, \"martes de puntos dobles\". Requiere que el cliente acepte recibir publicidad (GDPR). Todavía no se había conversado.", options: "Opciones: sí, en el MVP · sí, más adelante · no." },
   { id: "Q-19", text: "¿Se necesitan niveles de cliente?", context: "Niveles como plata u oro, que se alcanzan consumiendo más y dan más beneficios. La propuesta es dejarlos para después del MVP.", options: "Opciones: no por ahora · sí, en el MVP." },
@@ -257,7 +273,7 @@ const requirements = [
     ["REQ-42", "Gestionar recompensas (costo en puntos, stock, vigencia, traducciones)."],
     ["REQ-43", "Invitar o crear usuarios del personal y asignarles roles; siempre queda al menos un administrador."],
     ["REQ-44", "Reportes por organización y por local: puntos emitidos, canjeados y pendientes, clientes activos."],
-    ["REQ-45", "Configurar los roles y sus permisos."],
+    ["REQ-45", "Asignar a cada persona uno o más roles fijos (administrador, gerente del local, cajero), por local cuando corresponda."],
     ["REQ-46", "Asignar locales a programas: los puntos de un programa se usan solo en sus locales."],
     ["REQ-47", "Configurar el tema: habilitar el tema oscuro y definir los colores de la marca."] ] },
   { group: "Plataforma", items: [

@@ -44,4 +44,4 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - Brand guide with v0 tokens and `brand` skill (D-14); design system scheduled as the next step.
 - Interface quality rules (D-15, REQ-60 to REQ-66), motion and breakpoint tokens, inspiration analysis.
 - Generated changelog with git-cliff and `pr-title` check (D-16).
-- Discovery round 2: sign-in, authorization, environments, API contract, idempotency, themes, wallets, factories, scale (D-17 to D-27; Q-04 and Q-09 answered). Backend: Spring Boot (D-28). Pilot volume estimate (`notes/2026-12-20-pilot-volume.md`). Identity provider: Keycloak, reviewed before production (D-29). Entity map, prototype v2 and first review page.
+- Discovery round 2: sign-in, authorization, environments, API contract, idempotency, themes, wallets, factories, scale (D-17 to D-27; Q-04 and Q-09 answered). Backend: Spring Boot (D-28). Pilot volume estimate (`notes/2026-12-20-pilot-volume.md`). Identity provider: Keycloak, reviewed before production (D-29). Entity map, prototype v2 and first review page; feedback round: brand v0.1, sidebar, stacked wallets, fixed roles proposal (D-30 to D-32).

@@ -107,3 +107,12 @@ Local nunca es producción, y los datos reales nunca salen de producción.
 
 ### D-29 · Keycloak como proveedor de identidad, con revisión antes de producción
 2026-12-20. Responde Q-14 por ahora. El desarrollo y las primeras etapas usan Keycloak: un contenedor junto a PostgreSQL, con su configuración (realm, aplicaciones, roles, inicio de sesión con Google) versionada en el repositorio. Antes de pasar a producción se revisa la elección: mantener Keycloak (y operarlo) o pasar a un servicio gestionado, comparando precios reales para los usuarios activos mensuales esperados. El diseño mantiene posible esa migración (`engineering/security.md`, "Cambio de proveedor de identidad").
+
+### D-30 · Tokens de marca v0.1
+2026-12-20. Responde Q-21. La primera paleta fue descartada. La v0.1 adopta neutros cálidos (fondos blanco roto y arena), un principal verde salvia y un secundario terracota para la plataforma, radios grandes (`--radius-lg`, `--radius-xl`) y dos niveles de sombra. Cada tipo de movimiento de puntos tiene su propio color (puntos ganados, canje, vencimiento, ajuste), siempre junto con un ícono y una etiqueta. Las barras de desplazamiento son finas y usan el color principal. Todos los pares superan 4,5:1 en ambos temas. Sigue siendo provisoria hasta el design system.
+
+### D-31 · Navegación con barra lateral compactable
+2026-12-20. Todo panel web (caja, panel de la organización, backoffice de la plataforma) usa una barra lateral que se compacta a íconos; la elección se recuerda. La app del cliente usa navegación inferior con un botón central de escaneo en teléfonos y la misma barra lateral compactable desde el breakpoint `md`.
+
+### D-32 · Billeteras apiladas y tema de la billetera activa
+2026-12-20. En la app del cliente las billeteras son tarjetas apiladas; al cambiar, la siguiente pasa al frente. El tema de la organización dueña de la billetera activa se aplica a toda la app: colores principal y secundario, logo y un tinte sutil de fondo derivado del color principal.

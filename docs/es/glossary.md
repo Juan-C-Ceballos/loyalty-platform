@@ -27,3 +27,7 @@ Un término por concepto, usado de la misma forma en los documentos, el código 
 | Derecho a realizar una acción | `permission` | permission | permiso | tillatelse | permesso |
 | Contrato de una organización con el proveedor | `subscription` | subscription | suscripción | abonnement | abbonamento |
 | Plan comercial de una suscripción | `plan` | plan | plan | plan | piano |
+| Tipo de movimiento: puntos acreditados por un consumo | `earn` | points earned | puntos ganados | opptjente poeng | punti guadagnati |
+| Tipo de movimiento: puntos usados en una recompensa | `redeem` | redemption | canje | innløsning | riscatto |
+| Tipo de movimiento: puntos que alcanzaron su vencimiento | `expire` | expired points | puntos vencidos | utløpte poeng | punti scaduti |
+| Tipo de movimiento: corrección manual | `adjust` | adjustment | ajuste | justering | rettifica |

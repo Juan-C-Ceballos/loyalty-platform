@@ -20,10 +20,10 @@ Status: `open` · `answered → D-NN`. Owner: who has to answer (`product` = pro
 | Q-12 | Must unredeemed points appear as a debt in the restaurant's accounting (deferred revenue), and do they affect VAT in Norway? It defines which reports the platform must offer | legal | open |
 | Q-13 | Legal entity of the provider: individual or company, and in which country? It signs the license agreement and the DPA | legal | open |
 | Q-14 | Identity provider for sign-in (D-17): managed service with EU data residency or self-hosted? Candidates in `engineering/security.md` | tech | answered → D-29 (review before production) |
-| Q-15 | Staff roles and permissions (D-18): predefined roles, permissions of each one and how an organization creates custom roles. **Pending modeling** | product | open |
+| Q-15 | Staff roles and permissions (D-18). Team proposal: three fixed roles with defined permissions (admin, location manager, cashier), each covering a separate area; the admin decides which roles each person has (one or several). Custom roles are not planned. **Pending modeling** with more domain knowledge | product | open |
 | Q-16 | Subscription model: plans, limits (locations, customers), features per plan and custom adjustments by the platform administrator. **Pending modeling** | product | open |
 | Q-17 | Should organizations be able to send promotional emails to their customers? Requires marketing consent (GDPR). Not yet discussed with the product owner | product | open |
 | Q-18 | Transactional email provider (sign-in codes, staff invitations, support), with EU data residency | tech | open |
 | Q-19 | Are customer tiers needed (for example, silver and gold levels with more benefits)? Proposed: not in the MVP (REQ-95) | product | open |
 | Q-20 | Partial data: the pilot location makes about 300 pizzas per day plus other dishes (estimate in `notes/2026-12-20-pilot-volume.md`). Still needed: do those include takeaway and delivery, how many tickets per day, and what share of diners is expected to join the club? It validates the scale (D-27) and the license customer quota (Q-07) | product | open |
-| Q-21 | Design system: tokens missing for large radii, elevation shadows and warm neutral backgrounds (found while building prototype v2, which uses multiples of `--radius` and borders instead) | tech | open |
+| Q-21 | Design system: tokens missing for large radii, elevation shadows and warm neutral backgrounds (found while building prototype v2, which uses multiples of `--radius` and borders instead) | tech | answered → D-30 |
