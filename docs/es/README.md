@@ -23,4 +23,4 @@ Una app de fidelización **licenciable** para restaurantes, franquicias y grupos
 | [`design/`](design/README.md) | Prototipos |
 | [`frontend/`](../../frontend/) · [`backend/`](../../backend/) | Código (desde la fase de construcción) |
 
-**Stack propuesto**: React + Vite + TypeScript + Tailwind + react-i18next; backend pendiente de Q-02 (candidato: Java 21 + Spring Boot 3); PostgreSQL.
+**Stack propuesto**: React + Vite + TypeScript + Tailwind + react-i18next; backend Java + Spring Boot (D-28); PostgreSQL.

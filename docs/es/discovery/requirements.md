@@ -69,3 +69,4 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 | REQ-93 | Delivery / take away | later |
 | REQ-94 | Emails promocionales a los clientes (Q-17) | later |
 | REQ-95 | Niveles de cliente (Q-19) | later |
+| REQ-96 | Traducción automática sugerida de los textos del tenant a los demás idiomas habilitados | later |

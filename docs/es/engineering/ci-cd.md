@@ -43,7 +43,7 @@ flowchart LR
 Solo se ejecutan los jobs de la parte que cambió (filtros `paths`), salvo antes de un release, cuando se ejecuta todo.
 
 ## Reglas de deploy
-- **Migraciones**: versionadas (Flyway si Q-02 es Spring Boot), solo hacia adelante, nunca se editan después del merge, compatibles con la versión anterior de la app (expand → migrate → contract).
+- **Migraciones**: versionadas (Flyway, D-28), solo hacia adelante, nunca se editan después del merge, compatibles con la versión anterior de la app (expand → migrate → contract).
 - **Orden**: primero las migraciones, después el backend, después el frontend.
 - **Rollback**: se vuelve a deployar el tag anterior. Las migraciones no se revierten: se corrige hacia adelante con una nueva.
 - **Secrets**: solo en los secrets de GitHub environment y del proveedor de hosting. Nunca en el repo. La base de datos se elige con `DB_URL`, `DB_USER`, `DB_PASSWORD` (D-09).

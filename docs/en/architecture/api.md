@@ -2,7 +2,7 @@
 
 **English** · [Español](../../es/architecture/api.md)
 
-Rules for the backend API. Technology-specific tools assume Spring Boot (Q-02).
+Rules for the backend API. Technology-specific tools are those of Spring Boot (D-28).
 
 ## Contract (D-20)
 

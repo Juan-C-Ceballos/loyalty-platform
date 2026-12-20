@@ -66,6 +66,6 @@ flowchart LR
 ```
 
 - Frontend: one React app with two areas (customer and dashboard).
-- Backend: REST API described with OpenAPI (technology: Q-02; contract: `api.md`).
+- Backend: REST API described with OpenAPI (Spring Boot, D-28; contract: `api.md`).
 - Sign-in: external identity provider with OpenID Connect (D-17); authorization in the backend (D-18).
 - Database: PostgreSQL 17 with versioned migrations; local in Docker, managed in staging/production (D-09).

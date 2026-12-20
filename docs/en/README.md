@@ -23,4 +23,4 @@ A **licensable** loyalty app for restaurants, franchises and restaurant groups. 
 | [`design/`](design/README.md) | Prototypes |
 | [`frontend/`](../../frontend/) · [`backend/`](../../backend/) | Code (from the build phase) |
 
-**Proposed stack**: React + Vite + TypeScript + Tailwind + react-i18next; backend pending Q-02 (candidate: Java 21 + Spring Boot 3); PostgreSQL.
+**Proposed stack**: React + Vite + TypeScript + Tailwind + react-i18next; backend Java + Spring Boot (D-28); PostgreSQL.

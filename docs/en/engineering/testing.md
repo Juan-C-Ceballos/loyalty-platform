@@ -10,7 +10,7 @@
 | **API contract** | Every endpoint against `openapi.yaml`: status codes and response schemas | — | Postman collection generated from OpenAPI, run with Newman | after deploy to staging, before release |
 | **Regression** | The whole E2E suite + all of the above | | | after deploy to staging, nightly, before release |
 
-(Backend tools assume Spring Boot, Q-02. Vitest is used instead of Jest: same API, but it shares the Vite configuration.)
+(Backend tools are those of Spring Boot, D-28. Vitest is used instead of Jest: same API, but it shares the Vite configuration.)
 
 ## Test data factories (D-26)
 

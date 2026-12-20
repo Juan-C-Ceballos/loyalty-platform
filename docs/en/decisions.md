@@ -101,3 +101,6 @@ Local is never production, and real data never leaves production.
 
 ### D-27 · Scale target
 2026-12-20. The model and architecture are sized for about 50 restaurants of one group: in the order of 100,000 customers and a few million ledger entries per year (assumption to validate with the product owner). Indexes and a cached balance per membership, rebuilt from the ledger, are planned from the start; no sharding or microservices.
+
+### D-28 · Backend with Spring Boot
+2026-12-20. Answers Q-02. The backend uses Java (current LTS version) with Spring Boot: Spring Security as OpenID Connect resource server, Flyway migrations, springdoc-openapi, Bean Validation, JUnit and Testcontainers. Reasons in `architecture/backend.md`.

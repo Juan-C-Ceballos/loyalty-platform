@@ -20,7 +20,8 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - [ ] **Pending modeling**: staff roles and permissions (Q-15) and subscription plans (Q-16), before the build phase.
 - [ ] Create a general email address for the project (tests, support notifications); owner task.
 - [ ] Landing page to present the product (REQ-53).
-- [ ] Answer Q-02 (backend, recommendation in `architecture/backend.md`), Q-03 (hosting) and Q-14 (identity provider) before the build phase. Deployment detail (containers, environments) is designed with the first build stage, which deploys a minimal skeleton to staging; it is not left for the end.
+- [x] Backend: Spring Boot (D-28).
+- [ ] Answer Q-03 (hosting) and Q-14 (identity provider) before the build phase. Deployment detail (containers, environments) is designed with the first build stage, which deploys a minimal skeleton to staging; it is not left for the end.
 - [ ] Choose a product name (Q-01).
 - [x] GitHub repository created and pushed (`main`, `develop`).
 - [x] Apply `docs/en/engineering/github-setup.md` ("Now" section).
@@ -40,4 +41,4 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - Brand guide with v0 tokens and `brand` skill (D-14); design system scheduled as the next step.
 - Interface quality rules (D-15, REQ-60 to REQ-66), motion and breakpoint tokens, inspiration analysis.
 - Generated changelog with git-cliff and `pr-title` check (D-16).
-- Discovery round 2: sign-in, authorization, environments, API contract, idempotency, themes, wallets, factories, scale (D-17 to D-27; Q-04 and Q-09 answered).
+- Discovery round 2: sign-in, authorization, environments, API contract, idempotency, themes, wallets, factories, scale (D-17 to D-27; Q-04 and Q-09 answered). Backend: Spring Boot (D-28).

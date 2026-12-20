@@ -69,3 +69,4 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 | REQ-93 | Delivery / takeaway | later |
 | REQ-94 | Promotional emails to customers (Q-17) | later |
 | REQ-95 | Customer tiers (Q-19) | later |
+| REQ-96 | Suggested machine translation of tenant texts into the other enabled languages | later |

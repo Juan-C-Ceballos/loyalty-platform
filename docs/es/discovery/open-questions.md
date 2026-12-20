@@ -7,7 +7,7 @@ Estado: `open` · `answered → D-NN`. Responsable: quién debe responder (`prod
 | ID | Pregunta | Responsable | Estado |
 |---|---|---|---|
 | Q-01 | ¿Nombre del producto? Debe funcionar en noruego y en inglés | product | open |
-| Q-02 | Tecnología del backend: ¿Spring Boot o NestJS? Comparación y recomendación en `architecture/backend.md` | tech | open |
+| Q-02 | Tecnología del backend: ¿Spring Boot o NestJS? Comparación en `architecture/backend.md` | tech | answered → D-28 |
 | Q-03 | ¿Hosting? Debe estar en la UE/EEE | tech | open |
 | Q-04 | ¿Los puntos vencen? ¿En cuánto tiempo? | product | answered → D-22 |
 | Q-05 | ¿Cuántos puntos por unidad de moneda por defecto (por ejemplo, 1 punto cada 10 NOK)? Es el "tipo de cambio" entre el dinero gastado y los puntos | product | open |
@@ -25,3 +25,4 @@ Estado: `open` · `answered → D-NN`. Responsable: quién debe responder (`prod
 | Q-17 | ¿Las organizaciones deberían poder enviar emails promocionales a sus clientes? Requiere consentimiento de marketing (GDPR). Todavía no se ha conversado con el product owner | product | open |
 | Q-18 | Proveedor de email transaccional (códigos de inicio de sesión, invitaciones del personal, soporte), con residencia de datos en la UE | tech | open |
 | Q-19 | ¿Se necesitan niveles de cliente (por ejemplo, niveles plata y oro con más beneficios)? Propuesta: no en el MVP (REQ-95) | product | open |
+| Q-20 | ¿Cuántos consumos (tickets) por día tiene un local típico y qué proporción de los comensales se espera que se sume al club? Valida la escala objetivo (D-27) y la cuota de clientes de la licencia (Q-07) | product | open |

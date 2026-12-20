@@ -2,7 +2,7 @@
 
 [English](../../en/architecture/api.md) · **Español**
 
-Reglas para la API del backend. Las herramientas específicas de la tecnología asumen Spring Boot (Q-02).
+Reglas para la API del backend. Las herramientas específicas de la tecnología son las de Spring Boot (D-28).
 
 ## Contrato (D-20)
 

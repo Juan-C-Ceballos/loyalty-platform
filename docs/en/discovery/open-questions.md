@@ -7,7 +7,7 @@ Status: `open` · `answered → D-NN`. Owner: who has to answer (`product` = pro
 | ID | Question | Owner | Status |
 |---|---|---|---|
 | Q-01 | Product name? Must work in Norwegian and English | product | open |
-| Q-02 | Backend technology: Spring Boot or NestJS? Comparison and recommendation in `architecture/backend.md` | tech | open |
+| Q-02 | Backend technology: Spring Boot or NestJS? Comparison in `architecture/backend.md` | tech | answered → D-28 |
 | Q-03 | Hosting? Must be in the EU/EEA | tech | open |
 | Q-04 | Do points expire? After how long? | product | answered → D-22 |
 | Q-05 | How many points per currency unit by default (for example, 1 point per 10 NOK)? It is the "exchange rate" between money spent and points | product | open |
@@ -25,3 +25,4 @@ Status: `open` · `answered → D-NN`. Owner: who has to answer (`product` = pro
 | Q-17 | Should organizations be able to send promotional emails to their customers? Requires marketing consent (GDPR). Not yet discussed with the product owner | product | open |
 | Q-18 | Transactional email provider (sign-in codes, staff invitations, support), with EU data residency | tech | open |
 | Q-19 | Are customer tiers needed (for example, silver and gold levels with more benefits)? Proposed: not in the MVP (REQ-95) | product | open |
+| Q-20 | How many purchases (tickets) per day does a typical location have, and what share of diners is expected to join the club? It validates the scale target (D-27) and the customer quota of the license (Q-07) | product | open |
