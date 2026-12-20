@@ -44,6 +44,8 @@ Solo decisiones cerradas. Los temas abiertos están en [`discovery/open-question
 2026-12-20. Las sesiones parten de `CLAUDE.md` y `docs/en/plan.md` y leen solo `docs/en/` como contexto. La configuración compartida está en `.claude/settings.json` (permisos, sin atribución de IA y sin lectura del bundle del prototipo). Los flujos repetibles son skills en `.claude/skills/` (`new-feature`, `new-decision`, `close-session`, `review-page`). `scripts/check-docs.py` verifica el espejo de los documentos y los links, en local y en el job `docs` del CI. `docs/es/glossary.md` fija un término por concepto. Las páginas de revisión para el product owner están en `docs/reviews/`, solo en español.
 
 ### D-14 · Marca en dos capas, solo con tokens
+> Ampliada por D-24 (temas y colores del tenant).
+
 2026-12-20. La plataforma tiene su propia marca (tokens fijos para neutros, estados, tipografía y espaciado) y cada tenant puede reemplazar solo el color principal y el logo en la app del cliente, sujeto a un contraste de 4,5:1. Toda página HTML y toda pantalla usan los tokens de `design/brand.md`, nunca valores escritos a mano. Los tokens v0 son provisorios hasta que se defina el design system.
 
 ### D-15 · Reglas de calidad de la interfaz
@@ -57,3 +59,51 @@ Solo decisiones cerradas. Los temas abiertos están en [`discovery/open-question
 
 ### D-16 · Changelog generado, títulos de pull request validados
 2026-12-20. Dos registros separados: el **registro** de `plan.md` sigue las sesiones de trabajo (solo las últimas cinco entradas; las anteriores pasan a `log-archive.md`), y **`CHANGELOG.md`** sigue los cambios del producto por versión. El changelog nunca se escribe a mano: en cada release se genera con git-cliff (`cliff.toml`) a partir de los commits del squash, cuyos mensajes son los títulos de los pull requests. El check obligatorio `pr-title` rechaza todo pull request cuyo título no sea un Conventional Commit, así el changelog siempre sale bien formado. Se descartó un check que obligue a editar el changelog en cada pull request: todos los pull requests chocarían en las mismas líneas y la información se escribiría dos veces.
+
+### D-17 · Inicio de sesión con un proveedor externo de OpenID Connect
+2026-12-20. El inicio de sesión se delega a un proveedor de identidad que implementa OpenID Connect (un estándar de la industria); la plataforma no guarda contraseñas ni construye el inicio de sesión desde cero. Clientes: código de un solo uso y Google. Personal: email y contraseña con 2FA, o Google. El backend solo valida los tokens del proveedor, por lo que el proveedor puede reemplazarse. Qué proveedor: Q-14.
+
+### D-18 · Autorización denegada por defecto
+2026-12-20. El proveedor de identidad indica quién es el usuario; lo que el usuario puede hacer se guarda en la base de datos de la plataforma. Todo endpoint está denegado salvo que la matriz de permisos lo permita explícitamente para un permiso. Los roles son conjuntos de permisos por organización (roles predefinidos más roles a medida, Q-15). Una organización siempre conserva al menos un admin. El rol de administrador de la plataforma está fuera de toda organización y es el único que actúa entre organizaciones, con 2FA y audit log.
+
+### D-19 · Entornos y sus bases de datos
+2026-12-20. Cuatro entornos, cada uno con su propia base de datos y las mismas migraciones:
+
+| Entorno | Base de datos | Datos |
+|---|---|---|
+| Local | PostgreSQL en Docker en la máquina del desarrollador | Datos falsos de las factories (D-26); se reinician a voluntad |
+| CI | PostgreSQL temporal por ejecución de tests (Testcontainers), descartado al terminar | Los crea cada test |
+| Staging | Hospedado, desplegado desde `develop` | Solo datos falsos |
+| Producción | Hospedado, desplegado desde `main` | Datos reales; solo aquí |
+
+Local nunca es producción, y los datos reales nunca salen de producción.
+
+### D-20 · Contrato de la API con OpenAPI
+2026-12-20. El backend genera una descripción OpenAPI de cada endpoint, versionada como `openapi.yaml`; el CI falla si está desactualizada. Swagger UI se habilita solo en local y staging, detrás de inicio de sesión, y nunca en producción. El mismo archivo genera los tipos del frontend, el cliente de la API y los esquemas de validación, y la colección de Postman con tests de contrato. Detalle en `architecture/api.md`.
+
+### D-21 · Operaciones de escritura idempotentes
+2026-12-20. Toda operación que acredita, canjea o ajusta puntos es idempotente: repetirla (reintento de red, doble toque, timeout) tiene el mismo efecto que realizarla una vez. Mecanismos: un header `Idempotency-Key` guardado junto con la respuesta, restricciones de unicidad (un purchase token se usa una sola vez; un movimiento del ledger por operación de origen) y una única transacción de base de datos. Detalle en `architecture/api.md`.
+
+### D-22 · Vencimiento de puntos configurable por programa
+2026-12-20. Responde Q-04. Cada programa define si los puntos vencen y después de cuántos meses; los programas nuevos toman el valor por defecto de la organización. Como los puntos pertenecen a un programa, un local que necesita reglas distintas usa su propio programa.
+
+### D-23 · No se acreditan puntos sin cuenta
+2026-12-20. Responde Q-09. Los puntos se acreditan solo a un cliente con sesión iniciada que escanea el QR de la compra antes de que venza; las compras no se pueden reclamar después.
+
+### D-24 · Temas claro y oscuro
+2026-12-20. Toda app admite un tema claro y uno oscuro construidos con los mismos tokens (`design/brand.md`). Cada organización decide si sus clientes ven el selector de tema, y define su logo y sus colores principal y secundario; cada color pasa el control de contraste en ambos temas; de lo contrario, la plataforma lo ajusta. Amplía D-14.
+
+### D-25 · Una billetera por programa
+2026-12-20. Un cliente tiene una cuenta global y una membresía (billetera) por programa. Los puntos ganados en un programa solo se pueden usar en los locales de ese programa. Cada organización decide qué locales comparten un programa: un programa para todos (puntos compartidos) o varios (billeteras separadas). Responde en parte Q-06: la liquidación solo es necesaria si alguna vez un programa mezcla dueños.
+
+### D-26 · Data factories para los tests
+2026-12-20. Los tests construyen sus datos con factories: funciones que crean objetos válidos con valores falsos y aceptan reemplazos para cada caso. Las mismas factories sirven para los tests unitarios, de integración y end-to-end, y cargan la base de datos local. Herramientas del frontend: Vitest (compatible con Jest, nativo de Vite), Testing Library y Playwright. La colección de Postman generada a partir de OpenAPI ejecuta tests de contrato con datos de las factories (D-20).
+
+### D-27 · Escala objetivo
+2026-12-20. El modelo y la arquitectura se dimensionan para unos 50 restaurantes de un grupo: del orden de 100.000 clientes y algunos millones de movimientos del ledger por año (supuesto a validar con el product owner). Los índices y un saldo cacheado por membresía, reconstruido a partir del ledger, se prevén desde el inicio; sin sharding ni microservicios.
+
+### D-28 · Backend con Spring Boot
+2026-12-20. Responde Q-02. El backend usa Java (versión LTS vigente) con Spring Boot: Spring Security como resource server de OpenID Connect, migraciones con Flyway, springdoc-openapi, Bean Validation, JUnit y Testcontainers. Motivos en `architecture/backend.md`.
+
+### D-29 · Keycloak como proveedor de identidad, con revisión antes de producción
+2026-12-20. Responde Q-14 por ahora. El desarrollo y las primeras etapas usan Keycloak: un contenedor junto a PostgreSQL, con su configuración (realm, aplicaciones, roles, inicio de sesión con Google) versionada en el repositorio. Antes de pasar a producción se revisa la elección: mantener Keycloak (y operarlo) o pasar a un servicio gestionado, comparando precios reales para los usuarios activos mensuales esperados. El diseño mantiene posible esa migración (`engineering/security.md`, "Cambio de proveedor de identidad").

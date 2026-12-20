@@ -11,7 +11,7 @@ Un término por concepto, usado de la misma forma en los documentos, el código 
 | Restaurante físico | `location` | location | local | restaurant | locale |
 | Club de puntos y sus reglas | `program` | program | programa | program | programma |
 | Cliente final | `customer` | customer | cliente | kunde | cliente |
-| Relación cliente ↔ programa | `membership` | membership | membresía | medlemskap | iscrizione |
+| Relación cliente ↔ programa: la billetera del cliente en un programa | `membership` | membership (wallet) | membresía (billetera) | medlemskap | iscrizione |
 | Compra registrada en la caja | `purchase` | purchase | consumo | kjøp | consumazione |
 | Código QR de un solo uso de una compra | `purchase_token` | purchase code | código de consumo | kjøpskode | codice di acquisto |
 | Movimiento del libro de puntos | `points_transaction` | points transaction | movimiento de puntos | poengtransaksjon | movimento punti |
@@ -22,3 +22,8 @@ Un término por concepto, usado de la misma forma en los documentos, el código 
 | Personal a cargo de un local | `location_manager` | location manager | gerente del local | daglig leder | responsabile del locale |
 | Administrador de la organización | `org_admin` | organization admin | administrador de la organización | organisasjonsadministrator | amministratore dell'organizzazione |
 | Comprobante de una compra | `receipt_number` | receipt | ticket | kvittering | scontrino |
+| Personal del proveedor que gestiona la plataforma | `platform_admin` | platform administrator | administrador de la plataforma | plattformadministrator | amministratore della piattaforma |
+| Conjunto de permisos asignado al personal | `role` | role | rol | rolle | ruolo |
+| Derecho a realizar una acción | `permission` | permission | permiso | tillatelse | permesso |
+| Contrato de una organización con el proveedor | `subscription` | subscription | suscripción | abonnement | abbonamento |
+| Plan comercial de una suscripción | `plan` | plan | plan | plan | piano |

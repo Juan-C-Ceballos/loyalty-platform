@@ -21,3 +21,7 @@ src/
 ```
 
 Pages only consume services, and no component contains user-facing text outside `t()`.
+
+- **API client and validation**: generated from `openapi.yaml` (D-20) into `src/api/`; forms reuse the generated validation schemas, never hand-written copies.
+- **Themes**: light and dark with the brand tokens (D-24).
+- **Tests**: Vitest, Testing Library and Playwright, with data factories in `src/test/factories/` (D-26).

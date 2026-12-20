@@ -8,9 +8,9 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 
 | ID | Requirement | Status |
 |---|---|---|
-| REQ-01 | Customers sign up and sign in with email or phone and a one-time code, without a password | draft |
+| REQ-01 | Customers sign up and sign in with a one-time code (email or phone, Q-08) or with Google, without a password (D-17) | draft |
 | REQ-02 | Customers earn points by scanning a single-use QR code generated for their purchase | draft |
-| REQ-03 | Customers see their balance, tier and transaction history | draft |
+| REQ-03 | Customers see their balance per program, the progress to the next reward and their transaction history | draft |
 | REQ-04 | Customers browse rewards by location and category | draft |
 | REQ-05 | Customers request a reward and get a time-limited redemption code | draft |
 | REQ-06 | Customers choose the app language among those enabled by the organization | draft |
@@ -31,8 +31,20 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 | REQ-40 | Manage brands and locations | draft |
 | REQ-41 | Configure the program: see [`../product/configuration.md`](../product/configuration.md) | draft |
 | REQ-42 | Manage rewards (cost in points, stock, validity, translations) | draft |
-| REQ-43 | Manage staff users and roles | draft |
-| REQ-44 | Basic report: points issued, redeemed, active customers | draft |
+| REQ-43 | Invite or create staff users and assign their roles; an organization always keeps at least one admin (D-18) | draft |
+| REQ-44 | Reports at organization and location level: points issued, redeemed and outstanding, active customers | draft |
+| REQ-45 | Configure roles and their permissions (Q-15) | draft |
+| REQ-46 | Assign locations to programs: the points of a program are used only in its locations (D-25) | draft |
+| REQ-47 | Configure the theme: enable the dark theme and set the brand colors (D-24) | draft |
+
+## Platform administrator
+
+| ID | Requirement | Status |
+|---|---|---|
+| REQ-50 | Backoffice to manage organizations, subscriptions and custom plan adjustments (Q-16) | draft |
+| REQ-51 | Platform-wide reports across organizations | draft |
+| REQ-52 | Transactional emails: sign-in codes, staff invitations, support notifications (Q-18) | draft |
+| REQ-53 | Public landing page that presents the product to restaurants | draft |
 
 ## Interface quality
 
@@ -45,6 +57,7 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 | REQ-64 | Skeleton loading without layout shift, plus empty and error states (D-15) | agreed |
 | REQ-65 | Accessibility WCAG 2.2 AA (D-14) | agreed |
 | REQ-66 | Calm, warm, appetizing visual style that encourages return visits (`design/inspiration.md`) | agreed |
+| REQ-67 | Light and dark themes; the dark theme is offered to customers when the organization enables it (D-24) | agreed |
 
 ## Out of MVP
 
@@ -54,3 +67,6 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 | REQ-91 | Settlement between locations of different owners | later |
 | REQ-92 | Promotions ("double points on Tuesdays") | later |
 | REQ-93 | Delivery / takeaway | later |
+| REQ-94 | Promotional emails to customers (Q-17) | later |
+| REQ-95 | Customer tiers (Q-19) | later |
+| REQ-96 | Suggested machine translation of tenant texts into the other enabled languages | later |

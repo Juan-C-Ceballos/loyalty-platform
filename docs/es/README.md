@@ -12,7 +12,7 @@ Una app de fidelización **licenciable** para restaurantes, franquicias y grupos
 | [`discovery/`](discovery/README.md) | Requerimientos y preguntas abiertas |
 | [`decisions.md`](decisions.md) | Decisiones cerradas |
 | [`product/`](product/) | Visión y configuración |
-| [`architecture/`](architecture/) | Modelo de dominio, i18n, frontend y backend |
+| [`architecture/`](architecture/) | Modelo de dominio, contrato de la API, i18n, frontend y backend |
 | [`features/`](features/README.md) | Un doc por feature |
 | [`engineering/`](engineering/README.md) | Branches, PRs, CI/CD, testing, seguridad |
 | [`legal/`](legal/README.md) | Términos y responsabilidades |
@@ -23,4 +23,4 @@ Una app de fidelización **licenciable** para restaurantes, franquicias y grupos
 | [`design/`](design/README.md) | Prototipos |
 | [`frontend/`](../../frontend/) · [`backend/`](../../backend/) | Código (desde la fase de construcción) |
 
-**Stack propuesto**: React + Vite + TypeScript + Tailwind + react-i18next; backend pendiente de Q-02 (candidato: Java 21 + Spring Boot 3); PostgreSQL.
+**Stack propuesto**: React + Vite + TypeScript + Tailwind + react-i18next; backend Java + Spring Boot (D-28); PostgreSQL.

@@ -44,6 +44,8 @@ Closed decisions only. Open topics live in [`discovery/open-questions.md`](disco
 2026-12-20. Sessions start from `CLAUDE.md` and `docs/en/plan.md` and read only `docs/en/` for context. Shared settings in `.claude/settings.json` (permissions, no AI attribution, the prototype bundle blocked from reading). Repeatable flows are skills in `.claude/skills/` (`new-feature`, `new-decision`, `close-session`, `review-page`). `scripts/check-docs.py` checks the docs mirror and links, locally and in the `docs` CI job. `docs/en/glossary.md` fixes one term per concept. Review pages for the product owner live in `docs/reviews/`, in Spanish only.
 
 ### D-14 · Brand in two layers, tokens only
+> Extended by D-24 (themes and tenant colors).
+
 2026-12-20. The platform has its own brand (fixed tokens for neutrals, states, typography and spacing) and each tenant can override only the primary color and logo in the customer app, subject to a 4.5:1 contrast check. Every HTML page and screen uses the tokens of `design/brand.md`, never hard-coded values. The v0 tokens are provisional until the design system is defined.
 
 ### D-15 · Interface quality rules
@@ -57,3 +59,51 @@ Closed decisions only. Open topics live in [`discovery/open-questions.md`](disco
 
 ### D-16 · Generated changelog, validated pull request titles
 2026-12-20. Two separate records: the **log** in `plan.md` tracks work sessions (only the last five entries; older ones move to `log-archive.md`), and **`CHANGELOG.md`** tracks product changes per version. The changelog is never written by hand: at each release it is generated with git-cliff (`cliff.toml`) from the squash commits, whose messages are the pull request titles. The required `pr-title` check rejects any pull request whose title is not a Conventional Commit, so the changelog is always well formed. A check that forces editing the changelog in every pull request was rejected: every pull request would conflict on the same lines and the information would be written twice.
+
+### D-17 · Sign-in with an external OpenID Connect provider
+2026-12-20. Sign-in is delegated to an identity provider that implements OpenID Connect (an industry standard); the platform does not store passwords or build sign-in from scratch. Customers: one-time code and Google. Staff: email and password with 2FA, or Google. The backend only validates the provider's tokens, so the provider can be replaced. Which provider: Q-14.
+
+### D-18 · Authorization denied by default
+2026-12-20. The identity provider says who the user is; what the user may do lives in the platform database. Every endpoint is denied unless the permission matrix explicitly allows it for a permission. Roles are sets of permissions per organization (predefined roles plus custom ones, Q-15). An organization always keeps at least one admin. The platform administrator role is outside every organization and is the only one that acts across organizations, with 2FA and audit log.
+
+### D-19 · Environments and their databases
+2026-12-20. Four environments, each with its own database and the same migrations:
+
+| Environment | Database | Data |
+|---|---|---|
+| Local | PostgreSQL in Docker on the developer's machine | Fake data from the factories (D-26); reset at will |
+| CI | Temporary PostgreSQL per test run (Testcontainers), discarded afterwards | Created by each test |
+| Staging | Hosted, deployed from `develop` | Fake data only |
+| Production | Hosted, deployed from `main` | Real data; only here |
+
+Local is never production, and real data never leaves production.
+
+### D-20 · API contract with OpenAPI
+2026-12-20. The backend generates an OpenAPI description of every endpoint, committed as `openapi.yaml`; CI fails if it is outdated. Swagger UI is enabled only in local and staging, behind sign-in, and never in production. The same file generates the frontend types, API client and validation schemas, and the Postman collection with contract tests. Details in `architecture/api.md`.
+
+### D-21 · Idempotent write operations
+2026-12-20. Every operation that credits, redeems or adjusts points is idempotent: repeating it (network retry, double tap, timeout) has the same effect as doing it once. Mechanisms: an `Idempotency-Key` header stored with the response, unique constraints (a purchase token is used once; one ledger entry per source operation) and a single database transaction. Details in `architecture/api.md`.
+
+### D-22 · Points expiry configurable per program
+2026-12-20. Answers Q-04. Each program sets whether points expire and after how many months; new programs take the organization's default. Since points belong to a program, a location that needs different rules uses its own program.
+
+### D-23 · No points without an account
+2026-12-20. Answers Q-09. Points are credited only to a signed-in customer who scans the purchase QR before it expires; purchases cannot be claimed later.
+
+### D-24 · Light and dark themes
+2026-12-20. Every app supports a light and a dark theme built with the same tokens (`design/brand.md`). Each organization decides whether its customers see the theme switch, and sets its logo and its primary and secondary colors; every color passes the contrast check in both themes, otherwise the platform adjusts it. Extends D-14.
+
+### D-25 · One wallet per program
+2026-12-20. A customer has one global account and one membership (wallet) per program. Points earned in a program can only be used in that program's locations. Each organization decides which locations share a program: one program for all of them (shared points) or several (separate wallets). Partially answers Q-06: settlement is only needed if a program ever mixes owners.
+
+### D-26 · Test data factories
+2026-12-20. Tests build their data with factories: functions that create valid objects with fake values and accept overrides for each case. The same factories serve unit, integration and end-to-end tests and seed the local database. Frontend tools: Vitest (Jest-compatible, native to Vite), Testing Library and Playwright. The Postman collection generated from OpenAPI runs contract tests with factory data (D-20).
+
+### D-27 · Scale target
+2026-12-20. The model and architecture are sized for about 50 restaurants of one group: in the order of 100,000 customers and a few million ledger entries per year (assumption to validate with the product owner). Indexes and a cached balance per membership, rebuilt from the ledger, are planned from the start; no sharding or microservices.
+
+### D-28 · Backend with Spring Boot
+2026-12-20. Answers Q-02. The backend uses Java (current LTS version) with Spring Boot: Spring Security as OpenID Connect resource server, Flyway migrations, springdoc-openapi, Bean Validation, JUnit and Testcontainers. Reasons in `architecture/backend.md`.
+
+### D-29 · Keycloak as identity provider, reviewed before production
+2026-12-20. Answers Q-14 for now. Development and the first stages use Keycloak: a container next to PostgreSQL, with its configuration (realm, applications, roles, Google sign-in) versioned in the repository. Before going to production the choice is reviewed: keep Keycloak (and operate it) or move to a managed service, comparing real prices for the expected monthly active users. The design keeps that migration possible (`engineering/security.md`, "Changing the identity provider").

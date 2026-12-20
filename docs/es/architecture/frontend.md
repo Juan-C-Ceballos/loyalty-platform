@@ -21,3 +21,7 @@ src/
 ```
 
 Las páginas solo consumen services, y ningún componente tiene texto visible para el usuario fuera de `t()`.
+
+- **Cliente de la API y validación**: se generan a partir de `openapi.yaml` (D-20) en `src/api/`; los formularios reutilizan los esquemas de validación generados, nunca copias escritas a mano.
+- **Temas**: claro y oscuro con los tokens de la marca (D-24).
+- **Tests**: Vitest, Testing Library y Playwright, con data factories en `src/test/factories/` (D-26).

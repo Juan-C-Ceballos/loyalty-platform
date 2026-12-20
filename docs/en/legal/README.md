@@ -4,6 +4,9 @@
 
 Drafts to identify who is responsible for what. **Not legal advice**: a Norwegian lawyer must review them before the first sale.
 
+## Provider
+The provider is whoever owns the platform and sells the license: today, the project owner. Whether it signs as an individual or through a company, and in which country, is pending (Q-13).
+
 ## Required documents
 
 | Document | Between | Who writes it |

@@ -8,7 +8,8 @@ GitHub Actions. Workflows en `.github/workflows/`, que se crean en la fase de bu
 
 | Entorno | Branch | Base de datos | Deploy |
 |---|---|---|---|
-| Local | cualquiera | PostgreSQL 17 en Docker (D-09) | manual |
+| Local | cualquiera | PostgreSQL 17 en Docker (D-09), datos falsos de las factories | manual |
+| CI | cada PR | PostgreSQL temporal por ejecución (Testcontainers), descartado | — |
 | Preview | cada PR (solo frontend) | staging | automático |
 | Staging | `develop` | staging (solo datos falsos) | automático al mergear |
 | Producción | `main` | producción | automático al mergear, **después de aprobación manual** (GitHub environment) |
@@ -35,12 +36,14 @@ flowchart LR
 | `backend` — build, tests unitarios y de integración | cada PR y push | sí |
 | `e2e-smoke` — flujos críticos | cada PR | sí |
 | `e2e-regression` — suite de UI completa | después del deploy a staging, nightly, antes de cada release | bloquea el release |
+| `api-contract` — `openapi.yaml` actualizado y el cliente generado compila (D-20) | cada PR (fase de build) | sí |
+| `api-tests` — tests de contrato de Postman con Newman contra staging (D-20) | después del deploy a staging | bloquea el release |
 | `security` — auditoría de dependencias, CodeQL, secret scanning | cada PR + semanal | sí para high/critical |
 
 Solo se ejecutan los jobs de la parte que cambió (filtros `paths`), salvo antes de un release, cuando se ejecuta todo.
 
 ## Reglas de deploy
-- **Migraciones**: versionadas (Flyway si Q-02 es Spring Boot), solo hacia adelante, nunca se editan después del merge, compatibles con la versión anterior de la app (expand → migrate → contract).
+- **Migraciones**: versionadas (Flyway, D-28), solo hacia adelante, nunca se editan después del merge, compatibles con la versión anterior de la app (expand → migrate → contract).
 - **Orden**: primero las migraciones, después el backend, después el frontend.
 - **Rollback**: se vuelve a deployar el tag anterior. Las migraciones no se revierten: se corrige hacia adelante con una nueva.
 - **Secrets**: solo en los secrets de GitHub environment y del proveedor de hosting. Nunca en el repo. La base de datos se elige con `DB_URL`, `DB_USER`, `DB_PASSWORD` (D-09).
