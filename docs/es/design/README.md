@@ -7,4 +7,5 @@ Fuente de verdad **visual**. En lo funcional, prevalecen `docs/es/product/` y `d
 | Carpeta | Contenido |
 |---|---|
 | [`prototype/`](prototype.md) | Mock de Claude Design (6 pantallas) |
-| `brand/` | Logos y colores de marcas de ejemplo o de clientes |
+| [`brand.md`](brand.md) | Marca de la plataforma: dos capas (plataforma y tenant), tokens v0, reglas de accesibilidad |
+| `design-system.md` | Pendiente: próximo paso del plan |

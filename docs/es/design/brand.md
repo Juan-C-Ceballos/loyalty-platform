@@ -1,0 +1,57 @@
+# Marca
+
+[English](../../en/design/brand.md) · **Español**
+
+Identidad visual de la plataforma. **Provisoria (v0)** hasta que se defina el design system (ver `plan.md`); el nombre y el logo del producto dependen de Q-01. Toda página HTML y toda pantalla usan estos tokens, nunca valores escritos a mano (D-14).
+
+## Dos capas
+
+```mermaid
+flowchart TD
+  P["Marca de la plataforma<br/>tokens fijos: neutros, estados, tipografía, espaciado"] --> D["Panel del staff, páginas de revisión, documentación"]
+  P --> C["App del cliente"]
+  T["Tema del tenant<br/>logo, color principal, nombre del club"] --> C
+```
+
+- **Marca de la plataforma**: la apariencia propia del producto. Se usa tal cual en el panel del staff, las páginas de revisión y la documentación.
+- **Tema del tenant**: cada organización define su logo y su color principal (`docs/es/product/configuration.md`). Solo reemplaza `--color-primary` y `--color-on-primary` en la app del cliente. El resto de los tokens queda fijo, para que cada restaurante tenga una app coherente y accesible.
+- El color principal del tenant se acepta solo si su contraste con `--color-on-primary` llega a 4,5:1; si no, la plataforma calcula una variante más oscura.
+
+## Tokens (v0)
+
+```css
+:root {
+  /* Colors */
+  --color-primary: #0F766E;      /* tenant-overridable */
+  --color-on-primary: #FFFFFF;   /* tenant-overridable */
+  --color-text: #1F2328;
+  --color-text-muted: #59636E;
+  --color-bg: #FFFFFF;
+  --color-surface: #F6F7F9;
+  --color-border: #D0D7DE;
+  --color-success: #067647;
+  --color-warning: #B54708;
+  --color-danger: #B42318;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --line-height: 1.5;
+
+  /* Spacing (4 px base), radius, focus */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
+  --space-4: 16px; --space-6: 24px; --space-8: 32px;
+  --radius: 8px;
+  --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.4);
+}
+```
+
+## Reglas
+- **Accesibilidad**: WCAG 2.2 AA. Contraste de texto de al menos 4,5:1, áreas táctiles de al menos 44 × 44 px, foco visible y nunca el color como única forma de indicar un estado.
+- **Mobile first**: la app del cliente y las páginas de revisión se diseñan para el teléfono y después se amplían.
+- **Tono**: impersonal y formal (D-11).
+- **Íconos**: un único set de íconos de contorno (se elige en el design system); no se usan emojis como íconos.
+- **Diagramas**: Mermaid con su tema por defecto (D-12).

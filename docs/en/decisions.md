@@ -42,3 +42,6 @@ Closed decisions only. Open topics live in [`discovery/open-questions.md`](disco
 
 ### D-13 · Repository set up for working sessions with Claude
 2026-12-20. Sessions start from `CLAUDE.md` and `docs/en/plan.md` and read only `docs/en/` for context. Shared settings in `.claude/settings.json` (permissions, no AI attribution, the prototype bundle blocked from reading). Repeatable flows are skills in `.claude/skills/` (`new-feature`, `new-decision`, `close-session`, `review-page`). `scripts/check-docs.py` checks the docs mirror and links, locally and in the `docs` CI job. `docs/en/glossary.md` fixes one term per concept. Review pages for the product owner live in `docs/reviews/`, in Spanish only.
+
+### D-14 · Brand in two layers, tokens only
+2026-12-20. The platform has its own brand (fixed tokens for neutrals, states, typography and spacing) and each tenant can override only the primary color and logo in the customer app, subject to a 4.5:1 contrast check. Every HTML page and screen uses the tokens of `design/brand.md`, never hard-coded values. The v0 tokens are provisional until the design system is defined.

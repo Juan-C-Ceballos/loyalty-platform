@@ -42,3 +42,6 @@ Solo decisiones cerradas. Los temas abiertos están en [`discovery/open-question
 
 ### D-13 · Repositorio preparado para sesiones de trabajo con Claude
 2026-12-20. Las sesiones parten de `CLAUDE.md` y `docs/en/plan.md` y leen solo `docs/en/` como contexto. La configuración compartida está en `.claude/settings.json` (permisos, sin atribución de IA y sin lectura del bundle del prototipo). Los flujos repetibles son skills en `.claude/skills/` (`new-feature`, `new-decision`, `close-session`, `review-page`). `scripts/check-docs.py` verifica el espejo de los documentos y los links, en local y en el job `docs` del CI. `docs/es/glossary.md` fija un término por concepto. Las páginas de revisión para el product owner están en `docs/reviews/`, solo en español.
+
+### D-14 · Marca en dos capas, solo con tokens
+2026-12-20. La plataforma tiene su propia marca (tokens fijos para neutros, estados, tipografía y espaciado) y cada tenant puede reemplazar solo el color principal y el logo en la app del cliente, sujeto a un contraste de 4,5:1. Toda página HTML y toda pantalla usan los tokens de `design/brand.md`, nunca valores escritos a mano. Los tokens v0 son provisorios hasta que se defina el design system.

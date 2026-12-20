@@ -19,6 +19,7 @@ Output: `docs/reviews/YYYY-MM-DD.html` (Spanish only; the product owner reads Sp
    4. **Requerimientos para aprobar**: each `REQ-NN` to mark as approved or with changes.
    5. **Diagramas**.
 4. Rules for the file:
+   - Styled with the `brand` skill (tokens of `docs/en/design/brand.md`).
    - Self-contained: inline CSS, Mermaid loaded from `https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs`, `<meta charset="utf-8">`, readable on a phone.
    - Impersonal formal tone, neutral Spanish.
    - No secrets, no prices or quotes, no personal data.
