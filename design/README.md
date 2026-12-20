@@ -1,8 +1,6 @@
 # Design
 
-**Visual** source of truth. Functionally, `docs/product/` and `docs/architecture/` take precedence.
+Design files. Documentation: [English](../docs/en/design/README.md) · [Español](../docs/es/design/README.md)
 
-| Folder | Contents |
-|---|---|
-| [`prototype/`](prototype/README.md) | Claude Design mock (6 screens) |
-| `brand/` | Logos and colors of example or customer brands |
+- `prototype/loyalty-club-mock.html` — Claude Design mock.
+- `prototype/tools/unpack.cjs` — unpacks Claude Design exports.

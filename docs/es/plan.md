@@ -1,0 +1,31 @@
+# PLAN
+
+[English](../en/plan.md) · **Español**
+
+## Fase actual: Discovery
+
+Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se hace en [`docs/es/discovery/`](discovery/README.md).
+
+## Fases
+
+1. **Discovery** ← ahora. Requerimientos `agreed`, preguntas abiertas del MVP respondidas.
+2. **Definición del MVP**. Dividir los requerimientos acordados en etapas de construcción (un archivo por etapa, creado en ese momento).
+3. **Construcción**.
+4. **Piloto** con el primer cliente.
+
+## Próximos pasos
+
+- [ ] Revisar `requirements.md` y `open-questions.md` con el product owner.
+- [ ] Responder Q-02 (backend) y Q-03 (hosting).
+- [ ] Elegir un nombre de producto (Q-01).
+- [x] Repositorio de GitHub creado y pusheado (`main`, `develop`).
+- [ ] Aplicar `docs/es/engineering/github-setup.md` (sección "Ahora").
+
+## Registro
+
+<!-- Lo más reciente primero: ### YYYY-MM-DD · qué pasó -->
+
+### 2026-12-20
+- Estructura del repositorio, inglés en todo, enfoque de i18n, docs de discovery, borradores de configuración y legales.
+- Nombre de trabajo `loyalty-platform`; locales de lanzamiento en, nb, es, it; políticas de ingeniería (`docs/es/engineering/`) y template de doc de feature.
+- Decisión de base de datos (D-09), sin atribución de IA en los commits, docs bilingües en `docs/en/` y `docs/es/` (D-10).

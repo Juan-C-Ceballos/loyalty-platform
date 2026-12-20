@@ -22,7 +22,7 @@ build/
 # Sensitive data
 backups/
 *.dump
-docs/business/quotes/private/
+docs/private/
 
 # Editor and OS
 .vscode/*
