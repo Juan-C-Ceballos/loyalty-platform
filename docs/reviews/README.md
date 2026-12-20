@@ -4,4 +4,4 @@ Self-contained HTML pages for the product owner, one per review round (`YYYY-MM-
 
 | Date | Summary |
 |---|---|
-| — | — |
+| [2026-12-20](2026-12-20.html) | First review: summary of decisions D-01 to D-29, 9 questions and 22 requirements for the product owner, entity map and customer journey, link to prototype v2 |

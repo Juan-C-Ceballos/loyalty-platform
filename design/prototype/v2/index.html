@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo v2 · loyalty-platform</title>
+<style>
+/* ===== Platform tokens: copied from docs/en/design/brand.md (v0) ===== */
+:root {
+  /* Colors */
+  --color-primary: #0F766E;      /* tenant-overridable */
+  --color-on-primary: #FFFFFF;   /* tenant-overridable */
+  --color-secondary: #9A3412;    /* tenant-overridable */
+  --color-on-secondary: #FFFFFF; /* tenant-overridable */
+  --color-text: #1F2328;
+  --color-text-muted: #59636E;
+  --color-bg: #FFFFFF;
+  --color-surface: #F6F7F9;
+  --color-border: #D0D7DE;
+  --color-success: #067647;
+  --color-warning: #B54708;
+  --color-danger: #B42318;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --line-height: 1.5;
+
+  /* Spacing (4 px base), radius, focus */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
+  --space-4: 16px; --space-6: 24px; --space-8: 32px;
+  --radius: 8px;
+  --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.4);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="dark"] {
+  --color-primary: #5EC4B6;
+  --color-on-primary: #0B1F1C;
+  --color-secondary: #FDBA74;
+  --color-on-secondary: #1F1206;
+  --color-text: #E8EAED;
+  --color-text-muted: #A8B0B9;
+  --color-bg: #14171A;
+  --color-surface: #1E2227;
+  --color-border: #3A414A;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }
+}
+
+/* ===== Tenant theme of the demo organization: configuration data (D-24), contrast checked ===== */
+.tenant {
+  --color-primary: #A8431F;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #4D5B23;
+  --color-on-secondary: #FFFFFF;
+}
+[data-theme="dark"] .tenant {
+  --color-primary: #F2A07B;
+  --color-on-primary: #2B1207;
+  --color-secondary: #C5D38A;
+  --color-on-secondary: #1A2006;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: var(--font-sans); font-size: var(--font-size-md); line-height: var(--line-height);
+  color: var(--color-text); background: var(--color-surface);
+}
+h1, h2, h3 { margin: 0; line-height: 1.25; }
+h1 { font-size: var(--font-size-xl); }
+h2 { font-size: var(--font-size-lg); }
+h3 { font-size: var(--font-size-md); }
+p { margin: 0; }
+.muted { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.icon { width: calc(var(--space-6) - var(--space-1)); height: calc(var(--space-6) - var(--space-1)); flex: none; }
+.stack { display: flex; flex-direction: column; gap: var(--space-3); }
+.row { display: flex; align-items: center; gap: var(--space-2); }
+.spread { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.hidden { display: none !important; }
+
+/* Controls of the prototype viewer */
+.topbar {
+  position: sticky; top: 0; z-index: 2; background: var(--color-bg); border-bottom: 1px solid var(--color-border);
+  padding: var(--space-3) var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between;
+}
+.views { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.note { padding: var(--space-2) var(--space-4); color: var(--color-text-muted); font-size: var(--font-size-sm); text-align: center; }
+
+/* Buttons and fields */
+.btn {
+  min-height: calc(var(--space-8) + var(--space-3)); padding: 0 var(--space-4);
+  border-radius: calc(var(--radius) * 3); border: 1px solid transparent; cursor: pointer;
+  background: var(--color-primary); color: var(--color-on-primary); font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  transition: transform var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+}
+.btn:active { transform: scale(0.97); }
+.btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--color-text); border-color: var(--color-border); }
+.btn.block { width: 100%; }
+.chip {
+  min-height: calc(var(--space-8) + var(--space-3)); padding: 0 var(--space-4); border-radius: calc(var(--radius) * 3);
+  border: 1px solid var(--color-border); background: var(--color-bg); cursor: pointer; white-space: nowrap;
+}
+.chip[aria-pressed="true"] { background: var(--color-secondary); color: var(--color-on-secondary); border-color: var(--color-secondary); }
+label.field { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--font-size-sm); }
+input[type="text"], input[type="email"], input[type="number"], select {
+  min-height: calc(var(--space-8) + var(--space-3)); padding: 0 var(--space-3);
+  border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); font-size: var(--font-size-md);
+}
+input[type="color"] { width: calc(var(--space-8) + var(--space-3)); height: calc(var(--space-8) + var(--space-3)); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); padding: var(--space-1); }
+input[type="checkbox"] { width: var(--space-6); height: var(--space-6); accent-color: var(--color-primary); }
+.card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: calc(var(--radius) * 2); padding: var(--space-4); }
+
+/* Status messages: icon + text, never color alone */
+.status { display: flex; gap: var(--space-2); align-items: flex-start; padding: var(--space-3); border-radius: var(--radius); border: 1px solid currentColor; font-size: var(--font-size-sm); }
+.status.ok { color: var(--color-success); }
+.status.bad { color: var(--color-danger); }
+.status.wait { color: var(--color-warning); }
+
+/* ===== Stage ===== */
+.stage { display: flex; justify-content: center; padding: var(--space-6) var(--space-4); }
+.view { width: 100%; display: flex; justify-content: center; animation: enter var(--duration-base) var(--ease-out); }
+@keyframes enter { from { opacity: 0; transform: translateY(var(--space-2)); } to { opacity: 1; transform: none; } }
+
+/* Phone frame */
+.phone {
+  width: min(100%, 390px); height: 780px; max-height: calc(100vh - 140px); min-height: 560px;
+  background: var(--color-bg); border: 1px solid var(--color-border); border-radius: calc(var(--radius) * 5);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.screen { flex: 1; overflow-y: auto; padding: var(--space-6) var(--space-4); display: flex; flex-direction: column; gap: var(--space-4); animation: enter var(--duration-base) var(--ease-out); }
+.screen > *, .stack > * { flex-shrink: 0; }
+.appbar { display: flex; align-items: center; gap: var(--space-2); }
+.iconbtn { min-width: calc(var(--space-8) + var(--space-3)); min-height: calc(var(--space-8) + var(--space-3)); border-radius: 50%; border: 1px solid var(--color-border); background: var(--color-bg); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Bottom navigation with raised scan button */
+.bottomnav { display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; border-top: 1px solid var(--color-border); padding: var(--space-2) var(--space-2) var(--space-3); background: var(--color-bg); }
+.navitem { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); min-height: calc(var(--space-8) + var(--space-3)); background: none; border: none; cursor: pointer; color: var(--color-text-muted); font-size: var(--font-size-sm); border-radius: var(--radius); }
+.navitem[aria-current="page"] { color: var(--color-primary); font-weight: 600; }
+.fab { width: calc(var(--space-8) + var(--space-6)); height: calc(var(--space-8) + var(--space-6)); margin: calc(var(--space-6) * -1) auto 0; border-radius: 50%; border: none; cursor: pointer; background: var(--color-primary); color: var(--color-on-primary); display: flex; align-items: center; justify-content: center; }
+
+/* Wallet card */
+.wallet { background: var(--color-primary); color: var(--color-on-primary); border-radius: calc(var(--radius) * 3); padding: var(--space-6) var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
+.balance { font-size: var(--font-size-xl); font-weight: 700; }
+.track { height: var(--space-2); border-radius: var(--radius); background: var(--color-on-primary); opacity: 0.9; overflow: hidden; }
+.fill { height: 100%; background: var(--color-secondary); transform-origin: left; transition: transform var(--duration-slow) var(--ease-out); }
+
+/* Horizontal cards and grids */
+.hscroll { display: flex; gap: var(--space-3); overflow-x: auto; padding-bottom: var(--space-1); }
+.reward { min-width: 140px; display: flex; flex-direction: column; gap: var(--space-2); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: calc(var(--radius) * 2); padding: var(--space-3); cursor: pointer; text-align: left; }
+.thumb { aspect-ratio: 4 / 3; border-radius: calc(var(--radius) * 1.5); background: var(--color-surface); display: flex; align-items: center; justify-content: center; color: var(--color-secondary); }
+.thumb .icon { width: var(--space-8); height: var(--space-8); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.cost { font-weight: 600; }
+.locked { color: var(--color-text-muted); }
+
+/* Lists */
+.list { display: flex; flex-direction: column; }
+.item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+.item:last-child { border-bottom: none; }
+.badge { width: calc(var(--space-8) + var(--space-2)); height: calc(var(--space-8) + var(--space-2)); border-radius: 50%; background: var(--color-surface); display: flex; align-items: center; justify-content: center; flex: none; }
+.amount { margin-left: auto; font-weight: 600; white-space: nowrap; }
+
+/* Skeleton loading (D-15) */
+.sk { background: var(--color-surface); border-radius: var(--radius); animation: pulse calc(var(--duration-slow) * 3) ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* Scan and celebration */
+.viewfinder { aspect-ratio: 1; border-radius: calc(var(--radius) * 3); background: var(--color-surface); border: 1px dashed var(--color-border); display: flex; align-items: center; justify-content: center; color: var(--color-text-muted); }
+.viewfinder .icon { width: calc(var(--space-8) * 2); height: calc(var(--space-8) * 2); }
+.celebrate { width: calc(var(--space-8) * 3); height: calc(var(--space-8) * 3); margin: var(--space-6) auto 0; border-radius: 50%; background: var(--color-secondary); color: var(--color-on-secondary); display: flex; align-items: center; justify-content: center; animation: pop var(--duration-slow) var(--ease-out); }
+.celebrate .icon { width: calc(var(--space-8) * 1.5); height: calc(var(--space-8) * 1.5); }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.qr { width: 100%; max-width: 240px; margin: 0 auto; color: var(--color-text); background: var(--color-bg); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: calc(var(--radius) * 2); }
+.code { font-size: var(--font-size-xl); font-weight: 700; letter-spacing: var(--space-1); text-align: center; }
+.center { text-align: center; }
+
+/* Code input */
+.otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-2); }
+.otp input { text-align: center; padding: 0; font-size: var(--font-size-lg); }
+
+/* Desktop panels */
+.desk { width: min(100%, 1100px); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: calc(var(--radius) * 2); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); }
+.cols { display: grid; grid-template-columns: 1fr; gap: var(--space-6); }
+@media (min-width: 768px) { .cols { grid-template-columns: 1fr 1fr; } }
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-3); }
+table { width: 100%; border-collapse: collapse; font-size: var(--font-size-sm); }
+th, td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); }
+th { color: var(--color-text-muted); font-weight: 600; }
+td.num, th.num { text-align: right; }
+.matrix td, .matrix th { text-align: center; }
+.matrix td:first-child, .matrix th:first-child { text-align: left; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); }
+.kpi .balance { font-size: var(--font-size-xl); }
+.bar { display: grid; grid-template-columns: 120px 1fr 80px; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
+.bar .track { background: var(--color-surface); opacity: 1; height: var(--space-3); }
+.bar .fill { background: var(--color-primary); }
+.preview { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.swatch-row { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <strong data-i18n="proto.title"></strong>
+  <nav class="views" aria-label="Views">
+    <button class="chip" data-view="customer" aria-pressed="true" data-i18n="view.customer"></button>
+    <button class="chip" data-view="cashier" aria-pressed="false" data-i18n="view.cashier"></button>
+    <button class="chip" data-view="admin" aria-pressed="false" data-i18n="view.admin"></button>
+    <button class="chip" data-view="platform" aria-pressed="false" data-i18n="view.platform"></button>
+  </nav>
+  <div class="row">
+    <label class="row"><input type="checkbox" id="darkToggle"><span data-i18n="ctrl.theme"></span></label>
+    <select id="langSelect" aria-label="Language">
+      <option value="es">Español</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+</header>
+<p class="note" data-i18n="proto.note"></p>
+
+<main class="stage">
+
+  <!-- ===================== CUSTOMER APP ===================== -->
+  <section class="view tenant" id="view-customer">
+    <div class="phone">
+
+      <!-- Sign-in -->
+      <div class="screen" data-screen="signin">
+        <div class="celebrate" aria-hidden="true"><svg class="icon" data-icon="gift"></svg></div>
+        <div class="stack center">
+          <h1 data-i18n="program.name"></h1>
+          <p class="muted" data-i18n="signin.lead"></p>
+        </div>
+        <button class="btn ghost block" data-go="code"><svg class="icon" data-icon="google"></svg><span data-i18n="signin.google"></span></button>
+        <label class="field"><span data-i18n="signin.emailLabel"></span><input type="email" value="ana@example.com"></label>
+        <button class="btn block" data-go="code"><svg class="icon" data-icon="mail"></svg><span data-i18n="signin.email"></span></button>
+        <p class="muted center" data-i18n="signin.terms"></p>
+      </div>
+
+      <!-- One-time code -->
+      <div class="screen hidden" data-screen="code">
+        <div class="appbar"><button class="iconbtn" data-go="signin" data-i18n-aria="a11y.back"><svg class="icon" data-icon="back"></svg></button></div>
+        <h1 data-i18n="signin.codeTitle"></h1>
+        <p class="muted" data-i18n="signin.codeLead"></p>
+        <div class="otp" aria-label="Code">
+          <input type="text" inputmode="numeric" maxlength="1" value="4"><input type="text" inputmode="numeric" maxlength="1" value="8">
+          <input type="text" inputmode="numeric" maxlength="1" value="2"><input type="text" inputmode="numeric" maxlength="1" value="9">
+          <input type="text" inputmode="numeric" maxlength="1" value="1"><input type="text" inputmode="numeric" maxlength="1" value="5">
+        </div>
+        <button class="btn block" data-go="home" data-i18n="signin.continue"></button>
+      </div>
+
+      <!-- Home -->
+      <div class="screen hidden" data-screen="home">
+        <div class="spread">
+          <div><p class="muted" data-i18n="home.greetingSmall"></p><h2 data-i18n="home.greeting"></h2></div>
+          <button class="iconbtn" data-go="profile" data-i18n-aria="nav.profile"><svg class="icon" data-icon="user"></svg></button>
+        </div>
+        <div class="hscroll" role="group" data-i18n-aria="profile.wallets">
+          <button class="chip" data-wallet="0" aria-pressed="true">Club Pizzería Demo</button>
+          <button class="chip" data-wallet="1" aria-pressed="false">Club Café Demo</button>
+        </div>
+        <div id="homeSkeleton" class="stack" aria-busy="true">
+          <div class="sk" style="height: calc(var(--space-8) * 5)"></div>
+          <div class="sk" style="height: var(--space-6); width: 50%"></div>
+          <div class="hscroll"><div class="sk" style="min-width: 140px; height: calc(var(--space-8) * 5)"></div><div class="sk" style="min-width: 140px; height: calc(var(--space-8) * 5)"></div></div>
+        </div>
+        <div id="homeContent" class="stack hidden">
+          <div class="wallet">
+            <span data-i18n="home.balance"></span>
+            <div class="row"><span class="balance" id="balance"></span><span data-i18n="home.points"></span></div>
+            <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progressBar"><div class="fill" id="progressFill"></div></div>
+            <span id="nextReward"></span>
+          </div>
+          <div class="spread"><h2 data-i18n="home.available"></h2><button class="btn ghost" data-go="rewards" data-i18n="home.seeAll"></button></div>
+          <div class="hscroll" id="homeRewards"></div>
+          <h2 data-i18n="home.recent"></h2>
+          <div class="list" id="homeHistory"></div>
+        </div>
+      </div>
+
+      <!-- Scan -->
+      <div class="screen hidden" data-screen="scan">
+        <h1 data-i18n="scan.title"></h1>
+        <div class="viewfinder"><svg class="icon" data-icon="scan"></svg></div>
+        <p class="muted" data-i18n="scan.lead"></p>
+        <button class="btn block" id="simulateScan" data-i18n="scan.simulate"></button>
+      </div>
+
+      <!-- Points credited -->
+      <div class="screen hidden" data-screen="credited">
+        <div class="celebrate"><svg class="icon" data-icon="check"></svg></div>
+        <div class="stack center">
+          <h1 id="creditedTitle"></h1>
+          <p class="muted" id="creditedDetail"></p>
+          <p><span data-i18n="credited.newBalance"></span>: <strong id="creditedBalance"></strong></p>
+        </div>
+        <button class="btn block" data-go="home" data-i18n="credited.back"></button>
+      </div>
+
+      <!-- Rewards -->
+      <div class="screen hidden" data-screen="rewards">
+        <h1 data-i18n="nav.rewards"></h1>
+        <div class="hscroll" role="group">
+          <button class="chip" data-cat="all" aria-pressed="true" data-i18n="cat.all"></button>
+          <button class="chip" data-cat="food" aria-pressed="false" data-i18n="cat.food"></button>
+          <button class="chip" data-cat="drinks" aria-pressed="false" data-i18n="cat.drinks"></button>
+          <button class="chip" data-cat="merch" aria-pressed="false" data-i18n="cat.merch"></button>
+        </div>
+        <div class="grid2" id="rewardGrid"></div>
+      </div>
+
+      <!-- Reward detail -->
+      <div class="screen hidden" data-screen="detail">
+        <div class="appbar"><button class="iconbtn" data-go="rewards" data-i18n-aria="a11y.back"><svg class="icon" data-icon="back"></svg></button></div>
+        <div class="thumb" id="detailThumb"></div>
+        <h1 id="detailName"></h1>
+        <p class="cost" id="detailCost"></p>
+        <p class="muted" data-i18n="detail.where"></p>
+        <button class="btn block" id="redeemBtn"></button>
+      </div>
+
+      <!-- Redemption code -->
+      <div class="screen hidden" data-screen="redemption">
+        <div class="appbar"><button class="iconbtn" data-go="home" data-i18n-aria="a11y.back"><svg class="icon" data-icon="back"></svg></button><h2 data-i18n="code.title"></h2></div>
+        <p class="muted" data-i18n="code.lead"></p>
+        <div class="qr" id="redemptionQr"></div>
+        <p class="code">K7P-4QX</p>
+        <div class="status wait"><svg class="icon" data-icon="clock"></svg><span><span data-i18n="code.expires"></span> <strong id="redemptionTimer">10:00</strong></span></div>
+      </div>
+
+      <!-- History -->
+      <div class="screen hidden" data-screen="history">
+        <h1 data-i18n="nav.history"></h1>
+        <div class="list" id="fullHistory"></div>
+      </div>
+
+      <!-- Profile -->
+      <div class="screen hidden" data-screen="profile">
+        <h1 data-i18n="nav.profile"></h1>
+        <div class="row"><div class="badge"><svg class="icon" data-icon="user"></svg></div><div><strong>Ana Hansen</strong><p class="muted">ana@example.com</p></div></div>
+        <h2 data-i18n="profile.wallets"></h2>
+        <div class="list">
+          <div class="item"><svg class="icon" data-icon="wallet"></svg><span>Club Pizzería Demo</span><span class="amount" id="walletBal0"></span></div>
+          <div class="item"><svg class="icon" data-icon="wallet"></svg><span>Club Café Demo</span><span class="amount" id="walletBal1"></span></div>
+        </div>
+        <h2 data-i18n="profile.settings"></h2>
+        <div class="list">
+          <label class="item"><svg class="icon" data-icon="globe"></svg><span data-i18n="profile.language"></span>
+            <select class="amount" id="langSelectApp" aria-label="Language"><option value="es">Español</option><option value="en">English</option></select></label>
+          <label class="item" id="customerThemeRow"><svg class="icon" data-icon="moon"></svg><span><span data-i18n="profile.theme"></span><br><span class="muted" data-i18n="profile.themeHint"></span></span>
+            <input type="checkbox" class="amount" id="darkToggleApp"></label>
+          <button class="item btn ghost block" data-i18n="profile.export"></button>
+          <button class="item btn ghost block" data-i18n="profile.delete"></button>
+          <button class="item btn ghost block" data-go="signin" data-i18n="profile.signout"></button>
+        </div>
+      </div>
+
+      <nav class="bottomnav" id="bottomNav">
+        <button class="navitem" data-go="home"><svg class="icon" data-icon="home"></svg><span data-i18n="nav.home"></span></button>
+        <button class="navitem" data-go="rewards"><svg class="icon" data-icon="gift"></svg><span data-i18n="nav.rewards"></span></button>
+        <div class="stack" style="align-items: center; gap: var(--space-1)">
+          <button class="fab" data-go="scan" data-i18n-aria="nav.scan"><svg class="icon" data-icon="scan"></svg></button>
+          <span class="muted" data-i18n="nav.scan"></span>
+        </div>
+        <button class="navitem" data-go="history"><svg class="icon" data-icon="list"></svg><span data-i18n="nav.history"></span></button>
+        <button class="navitem" data-go="profile"><svg class="icon" data-icon="user"></svg><span data-i18n="nav.profile"></span></button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ===================== CASHIER ===================== -->
+  <section class="view hidden" id="view-cashier">
+    <div class="desk">
+      <h1 data-i18n="cashier.title"></h1>
+      <div class="cols">
+        <div class="card stack">
+          <h2 data-i18n="cashier.newPurchase"></h2>
+          <label class="field"><span data-i18n="cashier.amount"></span><input type="number" id="cashAmount" value="450" min="0"></label>
+          <label class="field"><span data-i18n="cashier.ticket"></span><input type="text" id="cashTicket" value="A-1042"></label>
+          <p class="muted" id="cashPreview"></p>
+          <button class="btn" id="generateQr" data-i18n="cashier.generate"></button>
+          <div id="cashQrBox" class="stack hidden">
+            <div class="qr" id="cashQr"></div>
+            <div class="status wait" id="cashStatus"><svg class="icon" data-icon="clock"></svg><span><span data-i18n="cashier.waiting"></span> · <span data-i18n="cashier.expiresIn"></span> <strong id="cashTimer">05:00</strong></span></div>
+            <button class="btn ghost" id="cashSimulate" data-i18n="cashier.simulate"></button>
+          </div>
+        </div>
+        <div class="card stack">
+          <h2 data-i18n="cashier.validate"></h2>
+          <label class="field"><span data-i18n="cashier.code"></span><input type="text" id="redeemCode" placeholder="K7P-4QX"></label>
+          <p class="muted" data-i18n="cashier.hint"></p>
+          <button class="btn" id="checkCode" data-i18n="cashier.check"></button>
+          <div id="codeResult"></div>
+        </div>
+      </div>
+      <div class="stack">
+        <h2 data-i18n="cashier.today"></h2>
+        <table>
+          <thead><tr><th data-i18n="col.time"></th><th data-i18n="col.type"></th><th data-i18n="col.ticket"></th><th class="num" data-i18n="col.points"></th></tr></thead>
+          <tbody id="cashToday"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ORGANIZATION ADMIN ===================== -->
+  <section class="view hidden" id="view-admin">
+    <div class="desk">
+      <h1 data-i18n="admin.title"></h1>
+      <div class="tabs" role="tablist">
+        <button class="chip" data-tab="theme" aria-pressed="true" data-i18n="tab.theme"></button>
+        <button class="chip" data-tab="programs" aria-pressed="false" data-i18n="tab.programs"></button>
+        <button class="chip" data-tab="roles" aria-pressed="false" data-i18n="tab.roles"></button>
+        <button class="chip" data-tab="reports" aria-pressed="false" data-i18n="tab.reports"></button>
+      </div>
+
+      <div data-panel="theme" class="cols">
+        <div class="stack">
+          <label class="row"><input type="checkbox" id="allowDark" checked><span data-i18n="theme.dark"></span></label>
+          <label class="field"><span data-i18n="theme.primary"></span>
+            <span class="swatch-row"><input type="color" id="pickPrimary" value="#a8431f"><span id="contrastPrimary"></span></span></label>
+          <label class="field"><span data-i18n="theme.secondary"></span>
+            <span class="swatch-row"><input type="color" id="pickSecondary" value="#4d5b23"><span id="contrastSecondary"></span></span></label>
+          <p class="muted" data-i18n="theme.lead"></p>
+        </div>
+        <div class="card stack tenant">
+          <h3 data-i18n="theme.preview"></h3>
+          <div class="wallet"><span data-i18n="home.balance"></span><span class="balance">340</span></div>
+          <div class="preview"><button class="btn" data-i18n="rewards.redeem"></button><button class="chip" aria-pressed="true" data-i18n="cat.food"></button></div>
+        </div>
+      </div>
+
+      <div data-panel="programs" class="stack hidden">
+        <p class="muted" data-i18n="programs.lead"></p>
+        <table class="matrix">
+          <thead><tr><th></th><th>Centro</th><th>Puerto</th><th>Estación</th></tr></thead>
+          <tbody>
+            <tr><td>Club Pizzería Demo</td><td><input type="checkbox" checked aria-label="Centro"></td><td><input type="checkbox" checked aria-label="Puerto"></td><td><input type="checkbox" checked aria-label="Estación"></td></tr>
+            <tr><td>Club Café Demo</td><td><input type="checkbox" aria-label="Centro"></td><td><input type="checkbox" aria-label="Puerto"></td><td><input type="checkbox" checked aria-label="Estación"></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div data-panel="roles" class="stack hidden">
+        <p class="muted" data-i18n="roles.lead"></p>
+        <table class="matrix" id="roleMatrix"></table>
+        <div><button class="btn ghost" data-i18n="roles.new"></button></div>
+      </div>
+
+      <div data-panel="reports" class="stack hidden">
+        <div class="kpis">
+          <div class="card kpi"><p class="muted" data-i18n="kpi.issued"></p><p class="balance" data-num="48210"></p></div>
+          <div class="card kpi"><p class="muted" data-i18n="kpi.redeemed"></p><p class="balance" data-num="31560"></p></div>
+          <div class="card kpi"><p class="muted" data-i18n="kpi.outstanding"></p><p class="balance" data-num="126480"></p></div>
+          <div class="card kpi"><p class="muted" data-i18n="kpi.members"></p><p class="balance" data-num="4870"></p></div>
+        </div>
+        <h2 data-i18n="reports.byLocation"></h2>
+        <div id="locationBars"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PLATFORM BACKOFFICE ===================== -->
+  <section class="view hidden" id="view-platform">
+    <div class="desk">
+      <h1 data-i18n="platform.title"></h1>
+      <div class="cols">
+        <div class="stack">
+          <h2 data-i18n="platform.orgs"></h2>
+          <table>
+            <thead><tr><th data-i18n="col.org"></th><th data-i18n="col.plan"></th><th class="num" data-i18n="col.locations"></th><th class="num" data-i18n="col.members"></th><th data-i18n="col.status"></th></tr></thead>
+            <tbody>
+              <tr><td><button class="btn ghost" data-org="Pizzería Demo">Pizzería Demo</button></td><td>Group</td><td class="num">3</td><td class="num" data-num="4870"></td><td data-i18n="status.active"></td></tr>
+              <tr><td><button class="btn ghost" data-org="Café Ejemplo">Café Ejemplo</button></td><td>Local</td><td class="num">1</td><td class="num" data-num="610"></td><td data-i18n="status.trial"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card stack">
+          <h2><span data-i18n="platform.edit"></span>: <span id="orgName">Pizzería Demo</span></h2>
+          <label class="field"><span data-i18n="col.plan"></span><select><option>Local</option><option selected>Group</option><option>Enterprise</option></select></label>
+          <h3 data-i18n="platform.custom"></h3>
+          <label class="field"><span data-i18n="platform.limitLocations"></span><input type="number" value="5"></label>
+          <label class="field"><span data-i18n="platform.limitMembers"></span><input type="number" value="10000"></label>
+          <button class="btn" id="savePlan" data-i18n="platform.save"></button>
+          <div id="planSaved"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ===== i18n: no hard-coded user-facing text (D-03) ===== */
+const messages = {
+  es: {
+    "proto.title": "Prototipo v2", "proto.note": "Prototipo ilustrativo con datos ficticios; no es la app final. Los colores de la app del cliente son el tema de una organización de ejemplo.",
+    "view.customer": "App del cliente", "view.cashier": "Caja", "view.admin": "Panel de la organización", "view.platform": "Backoffice",
+    "ctrl.theme": "Tema oscuro", "a11y.back": "Volver",
+    "program.name": "Club Pizzería Demo",
+    "signin.lead": "Acumular puntos en cada visita y canjearlos por recompensas.", "signin.google": "Continuar con Google",
+    "signin.emailLabel": "Email", "signin.email": "Recibir un código por email",
+    "signin.terms": "Al continuar se aceptan los términos del programa y la política de privacidad.",
+    "signin.codeTitle": "Ingresar el código", "signin.codeLead": "Se envió un código de 6 dígitos al email indicado.", "signin.continue": "Continuar",
+    "home.greetingSmall": "Buenas tardes,", "home.greeting": "Ana", "home.balance": "Saldo disponible", "home.points": "puntos",
+    "home.next": "Faltan {n} puntos para {reward}", "home.ready": "Hay recompensas disponibles para canjear",
+    "home.available": "Recompensas", "home.seeAll": "Ver todas", "home.recent": "Últimos movimientos",
+    "nav.home": "Inicio", "nav.rewards": "Recompensas", "nav.scan": "Escanear", "nav.history": "Movimientos", "nav.profile": "Perfil",
+    "scan.title": "Escanear el QR del ticket", "scan.lead": "Apuntar la cámara al código que muestra la caja. El código vence a los 5 minutos y se puede usar una sola vez.", "scan.simulate": "Simular escaneo",
+    "credited.title": "+{n} puntos acreditados", "credited.detail": "Consumo de {amount} en el local {location}", "credited.newBalance": "Nuevo saldo", "credited.back": "Volver al inicio",
+    "cat.all": "Todas", "cat.food": "Comida", "cat.drinks": "Bebidas", "cat.merch": "Merchandising",
+    "rewards.missing": "Faltan {n} puntos", "rewards.redeem": "Canjear",
+    "detail.cost": "{n} puntos", "detail.where": "Disponible en los locales Centro, Puerto y Estación.", "detail.confirm": "Canjear por {n} puntos", "detail.notEnough": "Saldo insuficiente",
+    "code.title": "Código de canje", "code.lead": "Mostrar este código en la caja para recibir la recompensa.", "code.expires": "Vence en",
+    "type.earn": "Acumulación", "type.redeem": "Canje", "type.expire": "Vencimiento",
+    "profile.wallets": "Billeteras", "profile.settings": "Ajustes", "profile.language": "Idioma", "profile.theme": "Tema oscuro",
+    "profile.themeHint": "Visible porque la organización habilitó el tema oscuro.", "profile.export": "Exportar los datos personales",
+    "profile.delete": "Eliminar la cuenta", "profile.signout": "Cerrar sesión",
+    "cashier.title": "Caja · Local Centro", "cashier.newPurchase": "Nuevo consumo", "cashier.amount": "Monto (NOK)", "cashier.ticket": "Número de ticket",
+    "cashier.preview": "El cliente recibirá {n} puntos (1 punto cada 10 NOK).", "cashier.generate": "Generar QR", "cashier.waiting": "Esperando el escaneo del cliente",
+    "cashier.expiresIn": "vence en", "cashier.scanned": "Escaneado: {n} puntos acreditados. El QR ya no puede volver a usarse.", "cashier.simulate": "Simular escaneo del cliente",
+    "cashier.validate": "Validar canje", "cashier.code": "Código de canje", "cashier.hint": "Código de ejemplo: K7P-4QX", "cashier.check": "Validar",
+    "cashier.valid": "Código válido: Bebida a elección. Se puede entregar la recompensa.", "cashier.invalid": "Código inválido o vencido.",
+    "cashier.today": "Movimientos de hoy", "col.time": "Hora", "col.type": "Tipo", "col.ticket": "Ticket", "col.points": "Puntos",
+    "admin.title": "Panel de la organización · Pizzería Demo", "tab.theme": "Tema", "tab.programs": "Programas y locales", "tab.roles": "Roles y permisos", "tab.reports": "Reportes",
+    "theme.dark": "Permitir el tema oscuro a los clientes", "theme.primary": "Color principal", "theme.secondary": "Color secundario",
+    "theme.lead": "Cada color se valida en los temas claro y oscuro; si no alcanza el contraste mínimo, la plataforma lo ajusta.",
+    "theme.ok": "Contraste {r}:1 · cumple", "theme.bad": "Contraste {r}:1 · no cumple; se ajustará", "theme.preview": "Vista previa",
+    "programs.lead": "Los puntos de un programa solo se usan en los locales marcados. Cada programa es una billetera distinta para el cliente.",
+    "roles.lead": "Todo está denegado salvo lo que se marque. La organización siempre conserva al menos un administrador.", "roles.new": "Nuevo rol",
+    "role.admin": "Administrador", "role.manager": "Gerente del local", "role.cashier": "Cajero",
+    "perm.purchase": "Generar QR de consumo", "perm.validate": "Validar canjes", "perm.rewards": "Gestionar recompensas",
+    "perm.staff": "Gestionar el personal", "perm.reports": "Ver reportes", "perm.settings": "Configurar la organización",
+    "kpi.issued": "Puntos emitidos (mes)", "kpi.redeemed": "Puntos canjeados (mes)", "kpi.outstanding": "Puntos pendientes", "kpi.members": "Miembros activos",
+    "reports.byLocation": "Puntos emitidos por local (mes)",
+    "platform.title": "Backoffice de la plataforma", "platform.orgs": "Organizaciones", "col.org": "Organización", "col.plan": "Plan",
+    "col.locations": "Locales", "col.members": "Miembros", "col.status": "Estado", "status.active": "Activa", "status.trial": "Prueba",
+    "platform.edit": "Ajustar plan", "platform.custom": "Ajuste a medida", "platform.limitLocations": "Límite de locales",
+    "platform.limitMembers": "Clientes incluidos", "platform.save": "Guardar", "platform.saved": "Cambios guardados."
+  },
+  en: {
+    "proto.title": "Prototype v2", "proto.note": "Illustrative prototype with fictitious data; not the final app. The customer app colors are the theme of a sample organization.",
+    "view.customer": "Customer app", "view.cashier": "Till", "view.admin": "Organization dashboard", "view.platform": "Backoffice",
+    "ctrl.theme": "Dark theme", "a11y.back": "Back",
+    "program.name": "Club Pizzería Demo",
+    "signin.lead": "Earn points on every visit and redeem them for rewards.", "signin.google": "Continue with Google",
+    "signin.emailLabel": "Email", "signin.email": "Receive a code by email",
+    "signin.terms": "By continuing, the program terms and the privacy policy are accepted.",
+    "signin.codeTitle": "Enter the code", "signin.codeLead": "A 6-digit code was sent to the email provided.", "signin.continue": "Continue",
+    "home.greetingSmall": "Good afternoon,", "home.greeting": "Ana", "home.balance": "Available balance", "home.points": "points",
+    "home.next": "{n} points to {reward}", "home.ready": "Rewards are available to redeem",
+    "home.available": "Rewards", "home.seeAll": "See all", "home.recent": "Recent activity",
+    "nav.home": "Home", "nav.rewards": "Rewards", "nav.scan": "Scan", "nav.history": "Activity", "nav.profile": "Profile",
+    "scan.title": "Scan the receipt QR", "scan.lead": "Point the camera at the code shown at the till. The code expires after 5 minutes and can be used once.", "scan.simulate": "Simulate scan",
+    "credited.title": "+{n} points credited", "credited.detail": "Purchase of {amount} at the {location} location", "credited.newBalance": "New balance", "credited.back": "Back to home",
+    "cat.all": "All", "cat.food": "Food", "cat.drinks": "Drinks", "cat.merch": "Merchandise",
+    "rewards.missing": "{n} points missing", "rewards.redeem": "Redeem",
+    "detail.cost": "{n} points", "detail.where": "Available at the Centro, Puerto and Estación locations.", "detail.confirm": "Redeem for {n} points", "detail.notEnough": "Insufficient balance",
+    "code.title": "Redemption code", "code.lead": "Show this code at the till to receive the reward.", "code.expires": "Expires in",
+    "type.earn": "Earned", "type.redeem": "Redeemed", "type.expire": "Expired",
+    "profile.wallets": "Wallets", "profile.settings": "Settings", "profile.language": "Language", "profile.theme": "Dark theme",
+    "profile.themeHint": "Visible because the organization enabled the dark theme.", "profile.export": "Export personal data",
+    "profile.delete": "Delete the account", "profile.signout": "Sign out",
+    "cashier.title": "Till · Centro location", "cashier.newPurchase": "New purchase", "cashier.amount": "Amount (NOK)", "cashier.ticket": "Receipt number",
+    "cashier.preview": "The customer will receive {n} points (1 point per 10 NOK).", "cashier.generate": "Generate QR", "cashier.waiting": "Waiting for the customer to scan",
+    "cashier.expiresIn": "expires in", "cashier.scanned": "Scanned: {n} points credited. The QR cannot be used again.", "cashier.simulate": "Simulate customer scan",
+    "cashier.validate": "Validate redemption", "cashier.code": "Redemption code", "cashier.hint": "Sample code: K7P-4QX", "cashier.check": "Validate",
+    "cashier.valid": "Valid code: drink of choice. The reward can be handed over.", "cashier.invalid": "Invalid or expired code.",
+    "cashier.today": "Today's activity", "col.time": "Time", "col.type": "Type", "col.ticket": "Receipt", "col.points": "Points",
+    "admin.title": "Organization dashboard · Pizzería Demo", "tab.theme": "Theme", "tab.programs": "Programs and locations", "tab.roles": "Roles and permissions", "tab.reports": "Reports",
+    "theme.dark": "Allow the dark theme for customers", "theme.primary": "Primary color", "theme.secondary": "Secondary color",
+    "theme.lead": "Each color is checked in the light and dark themes; if it does not reach the minimum contrast, the platform adjusts it.",
+    "theme.ok": "Contrast {r}:1 · passes", "theme.bad": "Contrast {r}:1 · fails; it will be adjusted", "theme.preview": "Preview",
+    "programs.lead": "Points of a program can only be used in the checked locations. Each program is a separate wallet for the customer.",
+    "roles.lead": "Everything is denied unless checked. The organization always keeps at least one admin.", "roles.new": "New role",
+    "role.admin": "Admin", "role.manager": "Location manager", "role.cashier": "Cashier",
+    "perm.purchase": "Generate purchase QR", "perm.validate": "Validate redemptions", "perm.rewards": "Manage rewards",
+    "perm.staff": "Manage staff", "perm.reports": "View reports", "perm.settings": "Configure the organization",
+    "kpi.issued": "Points issued (month)", "kpi.redeemed": "Points redeemed (month)", "kpi.outstanding": "Outstanding points", "kpi.members": "Active members",
+    "reports.byLocation": "Points issued by location (month)",
+    "platform.title": "Platform backoffice", "platform.orgs": "Organizations", "col.org": "Organization", "col.plan": "Plan",
+    "col.locations": "Locations", "col.members": "Members", "col.status": "Status", "status.active": "Active", "status.trial": "Trial",
+    "platform.edit": "Adjust plan", "platform.custom": "Custom adjustment", "platform.limitLocations": "Location limit",
+    "platform.limitMembers": "Included customers", "platform.save": "Save", "platform.saved": "Changes saved."
+  }
+};
+const rewardNames = {
+  es: { pizza: "Pizza margarita", tiramisu: "Tiramisú", drink: "Bebida a elección", coffee: "Café espresso", cap: "Gorra del club", apron: "Delantal" },
+  en: { pizza: "Margherita pizza", tiramisu: "Tiramisu", drink: "Drink of choice", coffee: "Espresso", cap: "Club cap", apron: "Apron" }
+};
+
+/* ===== Outline icons (no emoji) ===== */
+const icons = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  gift: '<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/>',
+  scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="8" y="8" width="8" height="8" rx="1"/>',
+  list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  google: '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 12h-8"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  check: '<path d="M5 12l5 5 9-10"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  wallet: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M16 13h2M3 10h18"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  moon: '<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/>',
+  pizza: '<path d="M12 3L3 18c6 3 12 3 18 0z"/><circle cx="10" cy="13" r="1"/><circle cx="14" cy="15" r="1"/><circle cx="12" cy="9" r="1"/>',
+  cup: '<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>',
+  bag: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>'
+};
+function iconSvg(name) {
+  return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[name] + '</svg>';
+}
+function paintIcons(root) {
+  root.querySelectorAll("svg[data-icon]").forEach(svg => {
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.75"); svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true"); svg.innerHTML = icons[svg.dataset.icon] || "";
+  });
+}
+
+/* ===== State ===== */
+const state = { lang: "es", screen: "signin", wallet: 0, balances: [340, 120], cat: "all", reward: null, loadedWallets: new Set(), timers: {} };
+const rewards = [
+  { id: "pizza", cat: "food", cost: 400, icon: "pizza" }, { id: "tiramisu", cat: "food", cost: 250, icon: "pizza" },
+  { id: "drink", cat: "drinks", cost: 150, icon: "cup" }, { id: "coffee", cat: "drinks", cost: 100, icon: "cup" },
+  { id: "cap", cat: "merch", cost: 600, icon: "bag" }, { id: "apron", cat: "merch", cost: 900, icon: "bag" }
+];
+const history = [
+  { type: "earn", points: 45, where: "Centro", date: "2026-12-18" },
+  { type: "redeem", points: -150, where: "Puerto", date: "2026-12-12" },
+  { type: "earn", points: 62, where: "Puerto", date: "2026-12-05" },
+  { type: "earn", points: 38, where: "Estación", date: "2026-11-27" },
+  { type: "expire", points: -20, where: "—", date: "2026-11-01" }
+];
+
+const t = (key, vars = {}) => (messages[state.lang][key] || key).replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? "");
+const locale = () => (state.lang === "es" ? "es-ES" : "en-GB");
+const fmtNum = n => new Intl.NumberFormat(locale()).format(n);
+const fmtNok = n => new Intl.NumberFormat(state.lang === "es" ? "es-ES" : "nb-NO", { style: "currency", currency: "NOK", maximumFractionDigits: 0 }).format(n);
+const fmtDate = d => new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short" }).format(new Date(d));
+const $ = sel => document.querySelector(sel);
+const $$ = sel => document.querySelectorAll(sel);
+
+function applyI18n() {
+  document.documentElement.lang = state.lang;
+  $$("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+  $$("[data-num]").forEach(el => { el.textContent = fmtNum(Number(el.dataset.num)); });
+  $("#langSelect").value = state.lang; $("#langSelectApp").value = state.lang;
+  renderCustomer(); renderCashier(); renderRoles(); renderBars(); updateContrast();
+}
+
+/* ===== Customer app ===== */
+function go(screen) {
+  state.screen = screen;
+  $$("#view-customer [data-screen]").forEach(s => s.classList.toggle("hidden", s.dataset.screen !== screen));
+  const withNav = !["signin", "code"].includes(screen);
+  $("#bottomNav").classList.toggle("hidden", !withNav);
+  $$("#bottomNav [data-go]").forEach(b => b.setAttribute("aria-current", b.dataset.go === screen ? "page" : "false"));
+  if (screen === "home") loadHome();
+  if (screen === "redemption") startTimer("redemption", 600, "#redemptionTimer");
+}
+function loadHome() {
+  const key = state.wallet;
+  const skeleton = !state.loadedWallets.has(key);
+  $("#homeSkeleton").classList.toggle("hidden", !skeleton);
+  $("#homeContent").classList.toggle("hidden", skeleton);
+  if (skeleton) setTimeout(() => { state.loadedWallets.add(key); loadHome(); }, 900);
+  renderCustomer();
+}
+function renderCustomer() {
+  const bal = state.balances[state.wallet];
+  $("#balance").textContent = fmtNum(bal);
+  const next = rewards.filter(r => r.cost > bal).sort((a, b) => a.cost - b.cost)[0];
+  const target = next ? next.cost : bal;
+  $("#progressFill").style.transform = "scaleX(" + Math.min(1, bal / target) + ")";
+  $("#progressBar").setAttribute("aria-valuenow", Math.round(Math.min(1, bal / target) * 100));
+  $("#nextReward").textContent = next ? t("home.next", { n: fmtNum(next.cost - bal), reward: rewardNames[state.lang][next.id] }) : t("home.ready");
+  $("#homeRewards").innerHTML = rewards.slice(0, 4).map(rewardCard).join("");
+  $("#rewardGrid").innerHTML = rewards.filter(r => state.cat === "all" || r.cat === state.cat).map(rewardCard).join("");
+  const rows = history.map(h => '<div class="item"><div class="badge">' + iconSvg(h.type === "earn" ? "plus" : h.type === "redeem" ? "gift" : "minus") +
+    '</div><div><strong>' + t("type." + h.type) + '</strong><p class="muted">' + h.where + ' · ' + fmtDate(h.date) + '</p></div><span class="amount">' +
+    (h.points > 0 ? "+" : "") + fmtNum(h.points) + '</span></div>').join("");
+  $("#homeHistory").innerHTML = rows; $("#fullHistory").innerHTML = rows;
+  $("#walletBal0").textContent = fmtNum(state.balances[0]) + " " + t("home.points");
+  $("#walletBal1").textContent = fmtNum(state.balances[1]) + " " + t("home.points");
+  if (state.reward) renderDetail();
+}
+function rewardCard(r) {
+  const bal = state.balances[state.wallet];
+  const missing = r.cost - bal;
+  return '<button class="reward" data-reward="' + r.id + '"><div class="thumb">' + iconSvg(r.icon) + '</div><strong>' + rewardNames[state.lang][r.id] +
+    '</strong><span class="cost">' + t("detail.cost", { n: fmtNum(r.cost) }) + '</span>' +
+    (missing > 0 ? '<span class="muted locked">' + t("rewards.missing", { n: fmtNum(missing) }) + '</span>' : '') + '</button>';
+}
+function renderDetail() {
+  const r = rewards.find(x => x.id === state.reward);
+  const bal = state.balances[state.wallet];
+  $("#detailThumb").innerHTML = iconSvg(r.icon);
+  $("#detailName").textContent = rewardNames[state.lang][r.id];
+  $("#detailCost").textContent = t("detail.cost", { n: fmtNum(r.cost) });
+  const btn = $("#redeemBtn");
+  btn.disabled = r.cost > bal;
+  btn.textContent = r.cost > bal ? t("detail.notEnough") + " · " + t("rewards.missing", { n: fmtNum(r.cost - bal) }) : t("detail.confirm", { n: fmtNum(r.cost) });
+}
+
+/* ===== Pseudo QR (illustrative, not scannable) ===== */
+function qrSvg(seed) {
+  const n = 21; let s = seed; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  let cells = "";
+  const finder = (x, y) => '<rect x="' + x + '" y="' + y + '" width="7" height="7" fill="currentColor"/><rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="var(--color-bg)"/><rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" fill="currentColor"/>';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const inFinder = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
+    if (!inFinder && rnd() > 0.5) cells += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="currentColor"/>';
+  }
+  return '<svg viewBox="0 0 21 21" role="img" aria-label="QR" shape-rendering="crispEdges">' + cells + finder(0, 0) + finder(14, 0) + finder(0, 14) + '</svg>';
+}
+function startTimer(name, seconds, target) {
+  clearInterval(state.timers[name]);
+  let left = seconds;
+  const paint = () => { $(target).textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0"); };
+  paint();
+  state.timers[name] = setInterval(() => { left = Math.max(0, left - 1); paint(); if (!left) clearInterval(state.timers[name]); }, 1000);
+}
+
+/* ===== Cashier ===== */
+const today = [
+  { time: "12:41", type: "earn", ticket: "A-1031", points: 38 }, { time: "13:05", type: "redeem", ticket: "—", points: -150 },
+  { time: "13:22", type: "earn", ticket: "A-1036", points: 71 }
+];
+function renderCashier() {
+  const amount = Number($("#cashAmount").value) || 0;
+  $("#cashPreview").textContent = t("cashier.preview", { n: fmtNum(Math.floor(amount / 10)) });
+  $("#cashToday").innerHTML = today.map(r => '<tr><td>' + r.time + '</td><td>' + t("type." + r.type) + '</td><td>' + r.ticket + '</td><td class="num">' +
+    (r.points > 0 ? "+" : "") + fmtNum(r.points) + '</td></tr>').join("");
+}
+
+/* ===== Organization admin ===== */
+const perms = ["purchase", "validate", "rewards", "staff", "reports", "settings"];
+const roleGrants = { admin: perms, manager: ["purchase", "validate", "rewards", "reports"], cashier: ["purchase", "validate"] };
+function renderRoles() {
+  const roles = Object.keys(roleGrants);
+  $("#roleMatrix").innerHTML = '<thead><tr><th></th>' + roles.map(r => '<th>' + t("role." + r) + '</th>').join("") + '</tr></thead><tbody>' +
+    perms.map(p => '<tr><td>' + t("perm." + p) + '</td>' + roles.map(r => '<td><input type="checkbox" aria-label="' + t("role." + r) + ' · ' + t("perm." + p) + '"' +
+      (roleGrants[r].includes(p) ? " checked" : "") + (r === "admin" ? " disabled" : "") + '></td>').join("") + '</tr>').join("") + '</tbody>';
+}
+function renderBars() {
+  const data = [["Centro", 21400], ["Puerto", 15350], ["Estación", 11460]];
+  const max = Math.max(...data.map(d => d[1]));
+  $("#locationBars").innerHTML = data.map(([name, v]) => '<div class="bar"><span>' + name + '</span><div class="track"><div class="fill" style="transform: scaleX(' +
+    (v / max) + ')"></div></div><span class="amount">' + fmtNum(v) + '</span></div>').join("");
+}
+function luminance(hex) {
+  const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(x => x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+function contrast(a, b) { const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); }
+function updateContrast() {
+  [["#pickPrimary", "#contrastPrimary"], ["#pickSecondary", "#contrastSecondary"]].forEach(([pick, out]) => {
+    const r = contrast($(pick).value, "#ffffff");
+    const ok = r >= 4.5;
+    $(out).innerHTML = '<span class="status ' + (ok ? "ok" : "bad") + '">' + iconSvg(ok ? "check" : "x") +
+      '<span>' + t(ok ? "theme.ok" : "theme.bad", { r: r.toFixed(1).replace(".", state.lang === "es" ? "," : ".") }) + '</span></span>';
+  });
+}
+function applyTenantColors() {
+  if (document.documentElement.dataset.theme === "dark") return; /* the dark variants are derived by the platform */
+  $$(".tenant").forEach(el => { el.style.setProperty("--color-primary", $("#pickPrimary").value); el.style.setProperty("--color-secondary", $("#pickSecondary").value); });
+}
+
+/* ===== Wiring ===== */
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  $("#darkToggle").checked = dark; $("#darkToggleApp").checked = dark;
+  $$(".tenant").forEach(el => { el.style.removeProperty("--color-primary"); el.style.removeProperty("--color-secondary"); });
+  applyTenantColors();
+  $$(".qr").forEach(q => { q.style.color = ""; });
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-go],[data-view],[data-wallet],[data-cat],[data-reward],[data-tab],[data-org]");
+  if (!el) return;
+  if (el.dataset.go) go(el.dataset.go);
+  if (el.dataset.view) {
+    $$("[data-view]").forEach(b => b.setAttribute("aria-pressed", b === el ? "true" : "false"));
+    $$(".view").forEach(v => v.classList.toggle("hidden", v.id !== "view-" + el.dataset.view));
+  }
+  if (el.dataset.wallet) {
+    state.wallet = Number(el.dataset.wallet);
+    $$("[data-wallet]").forEach(b => b.setAttribute("aria-pressed", b === el ? "true" : "false"));
+    loadHome();
+  }
+  if (el.dataset.cat) {
+    state.cat = el.dataset.cat;
+    $$("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b === el ? "true" : "false"));
+    renderCustomer();
+  }
+  if (el.dataset.reward) { state.reward = el.dataset.reward; renderDetail(); go("detail"); }
+  if (el.dataset.tab) {
+    $$("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b === el ? "true" : "false"));
+    $$("[data-panel]").forEach(p => p.classList.toggle("hidden", p.dataset.panel !== el.dataset.tab));
+  }
+  if (el.dataset.org) { $("#orgName").textContent = el.dataset.org; $("#planSaved").innerHTML = ""; }
+});
+$("#simulateScan").addEventListener("click", () => {
+  state.balances[0] += 45; state.wallet = 0;
+  $$("[data-wallet]").forEach(b => b.setAttribute("aria-pressed", b.dataset.wallet === "0" ? "true" : "false"));
+  $("#creditedTitle").textContent = t("credited.title", { n: 45 });
+  $("#creditedDetail").textContent = t("credited.detail", { amount: fmtNok(450), location: "Centro" });
+  $("#creditedBalance").textContent = fmtNum(state.balances[0]) + " " + t("home.points");
+  history.unshift({ type: "earn", points: 45, where: "Centro", date: "2026-12-20" });
+  renderCustomer(); go("credited");
+});
+$("#redeemBtn").addEventListener("click", () => {
+  const r = rewards.find(x => x.id === state.reward);
+  state.balances[state.wallet] -= r.cost;
+  history.unshift({ type: "redeem", points: -r.cost, where: "Centro", date: "2026-12-20" });
+  $("#redemptionQr").innerHTML = qrSvg(7);
+  renderCustomer(); go("redemption");
+});
+$("#cashAmount").addEventListener("input", renderCashier);
+$("#generateQr").addEventListener("click", () => {
+  $("#cashQrBox").classList.remove("hidden");
+  $("#cashQr").innerHTML = qrSvg(Date.now() % 1000);
+  $("#cashStatus").className = "status wait";
+  $("#cashStatus").innerHTML = iconSvg("clock") + '<span><span>' + t("cashier.waiting") + '</span> · <span>' + t("cashier.expiresIn") + '</span> <strong id="cashTimer"></strong></span>';
+  $("#cashSimulate").disabled = false;
+  startTimer("cash", 300, "#cashTimer");
+});
+$("#cashSimulate").addEventListener("click", () => {
+  clearInterval(state.timers.cash);
+  const pts = Math.floor((Number($("#cashAmount").value) || 0) / 10);
+  $("#cashStatus").className = "status ok";
+  $("#cashStatus").innerHTML = iconSvg("check") + '<span>' + t("cashier.scanned", { n: fmtNum(pts) }) + '</span>';
+  $("#cashSimulate").disabled = true;
+  today.push({ time: "13:48", type: "earn", ticket: $("#cashTicket").value, points: pts });
+  renderCashier();
+});
+$("#checkCode").addEventListener("click", () => {
+  const ok = $("#redeemCode").value.trim().toUpperCase().replace(/\s/g, "") === "K7P-4QX";
+  $("#codeResult").innerHTML = '<div class="status ' + (ok ? "ok" : "bad") + '">' + iconSvg(ok ? "check" : "x") + '<span>' + t(ok ? "cashier.valid" : "cashier.invalid") + '</span></div>';
+});
+$("#savePlan").addEventListener("click", () => {
+  $("#planSaved").innerHTML = '<div class="status ok">' + iconSvg("check") + '<span>' + t("platform.saved") + '</span></div>';
+});
+["#pickPrimary", "#pickSecondary"].forEach(s => $(s).addEventListener("input", () => { updateContrast(); applyTenantColors(); }));
+$("#allowDark").addEventListener("change", e => $("#customerThemeRow").classList.toggle("hidden", !e.target.checked));
+$("#darkToggle").addEventListener("change", e => setTheme(e.target.checked));
+$("#darkToggleApp").addEventListener("change", e => setTheme(e.target.checked));
+$("#langSelect").addEventListener("change", e => { state.lang = e.target.value; applyI18n(); });
+$("#langSelectApp").addEventListener("change", e => { state.lang = e.target.value; applyI18n(); });
+
+paintIcons(document);
+setTheme(window.matchMedia("(prefers-color-scheme: dark)").matches);
+applyI18n();
+go("signin");
+</script>
+</body>
+</html>

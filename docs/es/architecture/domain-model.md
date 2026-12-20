@@ -13,6 +13,49 @@ flowchart TD
 
 Mantener **Program** separado de **Organization** permite que un grupo comparta puntos entre todas sus marcas y, más adelante, crear programas con locales de distintos dueños.
 
+## Mapa de entidades
+
+Cómo se lee: `1 : N` significa "uno de la izquierda tiene muchos de la derecha"; `N : N` significa muchos de ambos lados.
+
+```mermaid
+flowchart TD
+  ADM["Administrador de la plataforma<br/>Personal del proveedor, fuera de las organizaciones"]
+  ORG["Organización<br/>Titular de la licencia"]
+  SUB["Suscripción<br/>Plan y límites de la organización"]
+  BRA["Marca<br/>Marca comercial"]
+  LOC["Local<br/>Restaurante físico"]
+  PRO["Programa<br/>Club de puntos y sus reglas"]
+  REW["Recompensa<br/>Artículo que se obtiene con puntos"]
+  STA["Usuario del personal<br/>Empleado de la organización"]
+  ROL["Rol<br/>Conjunto de permisos"]
+  CUS["Cliente<br/>Persona con una cuenta global"]
+  MEM["Membresía (billetera)<br/>Puntos del cliente en un programa"]
+  PUR["Consumo<br/>Cuenta registrada en la caja"]
+  TOK["QR del consumo<br/>Código de un solo uso de un consumo"]
+  RED["Canje<br/>Pedido de una recompensa con un código"]
+  TRX["Movimiento de puntos<br/>Entrada del libro: acumulación, canje, vencimiento, ajuste"]
+
+  ADM -. "administra" .-> ORG
+  ORG -- "1 : 1" --> SUB
+  ORG -- "1 : N" --> BRA
+  BRA -- "1 : N" --> LOC
+  ORG -- "1 : N" --> PRO
+  PRO -- "N : N" --- LOC
+  PRO -- "1 : N" --> REW
+  ORG -- "1 : N" --> STA
+  ORG -- "1 : N" --> ROL
+  STA -- "N : N" --- ROL
+  CUS -- "1 : N" --> MEM
+  PRO -- "1 : N" --> MEM
+  LOC -- "1 : N" --> PUR
+  PUR -- "1 : 1" --> TOK
+  MEM -- "1 : N" --> RED
+  REW -- "1 : N" --> RED
+  MEM -- "1 : N" --> TRX
+  PUR -- "1 : 0..1 acumulación" --> TRX
+  RED -- "1 : 1 canje" --> TRX
+```
+
 ## Entidades
 
 | Entidad (tabla) | Qué es | Notas |

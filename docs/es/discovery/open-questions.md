@@ -26,3 +26,4 @@ Estado: `open` · `answered → D-NN`. Responsable: quién debe responder (`prod
 | Q-18 | Proveedor de email transaccional (códigos de inicio de sesión, invitaciones del personal, soporte), con residencia de datos en la UE | tech | open |
 | Q-19 | ¿Se necesitan niveles de cliente (por ejemplo, niveles plata y oro con más beneficios)? Propuesta: no en el MVP (REQ-95) | product | open |
 | Q-20 | Dato parcial: el local piloto hace unas 300 pizzas por día además de otros platos (estimación en `notes/2026-12-20-pilot-volume.md`). Falta saber: ¿incluyen takeaway y delivery, cuántos tickets por día hay y qué proporción de comensales se espera que se sume al club? Valida la escala (D-27) y la cuota de clientes de la licencia (Q-07) | product | open |
+| Q-21 | Design system: faltan tokens para radios grandes, sombras de elevación y fondos neutros cálidos (detectado al construir el prototipo v2, que usa múltiplos de `--radius` y bordes en su lugar) | tech | open |

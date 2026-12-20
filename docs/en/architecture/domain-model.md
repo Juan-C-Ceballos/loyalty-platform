@@ -13,6 +13,49 @@ flowchart TD
 
 Keeping **Program** separate from **Organization** lets a group share points across all its brands and, later, build programs with locations from different owners.
 
+## Entity map
+
+How to read it: `1 : N` means "one on the left has many on the right"; `N : N` means many on both sides.
+
+```mermaid
+flowchart TD
+  ADM["Platform admin<br/>Provider staff, outside organizations"]
+  ORG["Organization<br/>Holds the license"]
+  SUB["Subscription<br/>Plan and limits of the organization"]
+  BRA["Brand<br/>Commercial brand"]
+  LOC["Location<br/>Physical restaurant"]
+  PRO["Program<br/>Points club and its rules"]
+  REW["Reward<br/>Item obtained with points"]
+  STA["Staff user<br/>Employee of the organization"]
+  ROL["Role<br/>Set of permissions"]
+  CUS["Customer<br/>Person with a global account"]
+  MEM["Membership (wallet)<br/>Customer points in one program"]
+  PUR["Purchase<br/>Bill recorded at the till"]
+  TOK["Purchase QR<br/>Single-use code of a purchase"]
+  RED["Redemption<br/>Reward request with a code"]
+  TRX["Points transaction<br/>Ledger entry: earn, redeem, expire, adjust"]
+
+  ADM -. "manages" .-> ORG
+  ORG -- "1 : 1" --> SUB
+  ORG -- "1 : N" --> BRA
+  BRA -- "1 : N" --> LOC
+  ORG -- "1 : N" --> PRO
+  PRO -- "N : N" --- LOC
+  PRO -- "1 : N" --> REW
+  ORG -- "1 : N" --> STA
+  ORG -- "1 : N" --> ROL
+  STA -- "N : N" --- ROL
+  CUS -- "1 : N" --> MEM
+  PRO -- "1 : N" --> MEM
+  LOC -- "1 : N" --> PUR
+  PUR -- "1 : 1" --> TOK
+  MEM -- "1 : N" --> RED
+  REW -- "1 : N" --> RED
+  MEM -- "1 : N" --> TRX
+  PUR -- "1 : 0..1 earn" --> TRX
+  RED -- "1 : 1 redeem" --> TRX
+```
+
 ## Entities
 
 | Entity (table) | What it is | Notes |

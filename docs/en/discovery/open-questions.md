@@ -26,3 +26,4 @@ Status: `open` · `answered → D-NN`. Owner: who has to answer (`product` = pro
 | Q-18 | Transactional email provider (sign-in codes, staff invitations, support), with EU data residency | tech | open |
 | Q-19 | Are customer tiers needed (for example, silver and gold levels with more benefits)? Proposed: not in the MVP (REQ-95) | product | open |
 | Q-20 | Partial data: the pilot location makes about 300 pizzas per day plus other dishes (estimate in `notes/2026-12-20-pilot-volume.md`). Still needed: do those include takeaway and delivery, how many tickets per day, and what share of diners is expected to join the club? It validates the scale (D-27) and the license customer quota (Q-07) | product | open |
+| Q-21 | Design system: tokens missing for large radii, elevation shadows and warm neutral backgrounds (found while building prototype v2, which uses multiples of `--radius` and borders instead) | tech | open |

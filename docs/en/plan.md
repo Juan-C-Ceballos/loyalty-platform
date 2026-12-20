@@ -16,6 +16,7 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 ## Next steps
 
 - [ ] **Next: design system.** Inputs: `docs/en/design/inspiration.md`, D-15 and REQ-60 to REQ-66; the owner provides the remaining interface features. From them, define components, screens and final tokens in `docs/en/design/design-system.md` (replaces the v0 tokens of `brand.md`).
+- [ ] Send the first review page (`docs/reviews/2026-12-20.html`) and prototype v2 to the product owner; record the answers with `/new-decision`.
 - [ ] Review `requirements.md` and `open-questions.md` with the product owner (new: Q-13 to Q-19, REQ-43 to REQ-53, REQ-67).
 - [ ] **Pending modeling**: staff roles and permissions (Q-15) and subscription plans (Q-16), before the build phase.
 - [ ] Create a general email address for the project (tests, support notifications); owner task.
@@ -43,4 +44,4 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - Brand guide with v0 tokens and `brand` skill (D-14); design system scheduled as the next step.
 - Interface quality rules (D-15, REQ-60 to REQ-66), motion and breakpoint tokens, inspiration analysis.
 - Generated changelog with git-cliff and `pr-title` check (D-16).
-- Discovery round 2: sign-in, authorization, environments, API contract, idempotency, themes, wallets, factories, scale (D-17 to D-27; Q-04 and Q-09 answered). Backend: Spring Boot (D-28). Pilot volume estimate (`notes/2026-12-20-pilot-volume.md`). Identity provider: Keycloak, reviewed before production (D-29).
+- Discovery round 2: sign-in, authorization, environments, API contract, idempotency, themes, wallets, factories, scale (D-17 to D-27; Q-04 and Q-09 answered). Backend: Spring Boot (D-28). Pilot volume estimate (`notes/2026-12-20-pilot-volume.md`). Identity provider: Keycloak, reviewed before production (D-29). Entity map, prototype v2 and first review page.
