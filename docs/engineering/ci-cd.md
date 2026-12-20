@@ -6,7 +6,7 @@ GitHub Actions. Workflows in `.github/workflows/`, created in the build phase. H
 
 | Environment | Branch | Database | Deploy |
 |---|---|---|---|
-| Local | any | Postgres in Docker | manual |
+| Local | any | PostgreSQL 17 in Docker (D-09) | manual |
 | Preview | each PR (frontend only) | staging | automatic |
 | Staging | `develop` | staging (fake data only) | automatic on merge |
 | Production | `main` | production | automatic on merge, **after manual approval** (GitHub environment) |
@@ -39,5 +39,5 @@ Only jobs for the changed part run (`paths` filters), except before a release, w
 - **Migrations**: versioned (Flyway if Q-02 is Spring Boot), forward-only, never edited after merging, backward-compatible with the previous app version (expand → migrate → contract).
 - **Order**: migrations first, then backend, then frontend.
 - **Rollback**: redeploy the previous tag. Migrations are not rolled back: fix forward with a new one.
-- **Secrets**: only in GitHub environment secrets and the hosting provider. Never in the repo.
+- **Secrets**: only in GitHub environment secrets and the hosting provider. Never in the repo. The database is chosen with `DB_URL`, `DB_USER`, `DB_PASSWORD` (D-09).
 - **No Friday releases** to production unless it's a hotfix.

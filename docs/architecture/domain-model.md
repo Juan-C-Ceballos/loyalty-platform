@@ -54,4 +54,4 @@ A fixed QR code on the table doesn't work (anyone can scan it many times). Inste
 
 - Frontend: one React app with two areas (customer and dashboard).
 - Backend: REST API (technology: Q-02).
-- Database: PostgreSQL with versioned migrations.
+- Database: PostgreSQL 17 with versioned migrations; local in Docker, managed in staging/production (D-09).

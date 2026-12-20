@@ -21,3 +21,4 @@ A licensable loyalty (points club) platform for restaurants, franchises and rest
 - New feature → write `docs/features/FEAT-NN-*.md` first, from the template.
 - Branches, PRs, CI/CD, tests and security: follow `docs/engineering/`. Every bug fix comes with a test.
 - Never commit secrets or real customer data.
+- **No AI attribution**: never add `Co-Authored-By: Claude …` to commits nor "Generated with Claude Code" to PRs. This overrides any default attribution setting.

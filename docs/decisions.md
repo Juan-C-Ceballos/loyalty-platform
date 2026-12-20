@@ -25,3 +25,6 @@ Closed decisions only. Open topics live in [`discovery/open-questions.md`](disco
 
 ### D-08 · Public repository, proprietary license
 2026-12-20. The repository is public so GitHub enforces branch rulesets on the free plan. Visible is not open source: `LICENSE` reserves all rights. Never commit secrets, real customer data, prices or contracts: quotes go in `docs/business/quotes/private/` (ignored by git).
+
+### D-09 · Plain PostgreSQL, hosted database switched by environment variables
+2026-12-20. Development and tests use PostgreSQL 17 in Docker (same major version as the hosted one). Staging and production use a managed PostgreSQL (Supabase is the candidate, EU region, Q-03), reached only through `DB_URL`, `DB_USER` and `DB_PASSWORD`. The app uses Supabase **only as a Postgres host**: no Supabase Auth, RLS policies or client SDK, so the database can be moved to any provider. Schema changes only through the backend's migrations, never by hand in the Supabase dashboard.
