@@ -4,7 +4,7 @@
 
 Source: a conversation with Claude where the architecture was outlined and the mock was generated.
 
-- The app was conceived together with my brother, who works at a restaurant that belongs to a group (Mamma Pizza), in Norway.
+- The app was conceived together with my brother, who works at Mamma Pizza in Norway: a restaurant franchise with several locations, which belongs to a larger group (name unknown).
 - It is sold as a license to a restaurant, franchise or group; highly customizable without custom development.
 - A QR code per purchase, a web account for the customer, redemption at the restaurant. No delivery or takeaway.
 - The architecture summary is in `docs/en/architecture/domain-model.md` and the open points are in `docs/en/discovery/open-questions.md`.

@@ -9,7 +9,8 @@ description: Apply the platform brand to anything visual (HTML pages, review pag
 2. Copy the `:root` tokens block as is into the page or component styles. Use only `var(--…)` tokens: no hard-coded colors, font sizes, spacing or radii.
 3. Decide the layer:
    - Staff dashboard, review pages, docs: platform brand only.
-   - Customer app: platform brand plus the tenant theme, which may override only `--color-primary` and `--color-on-primary`.
+   - Customer app: platform brand plus the tenant theme, which may override only `--color-primary`, `--color-secondary` and their `--color-on-*` pairs.
+   - Every screen must work in the light and the dark theme (`[data-theme="dark"]`, D-24).
 4. Check before finishing:
    - Text contrast at least 4.5:1 (also for any tenant color used in examples).
    - Touch targets at least 44 × 44 px, visible focus (`--focus-ring`), states not conveyed by color alone.

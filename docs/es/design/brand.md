@@ -10,12 +10,13 @@ Identidad visual de la plataforma. **Provisoria (v0)** hasta que se defina el de
 flowchart TD
   P["Marca de la plataforma<br/>tokens fijos: neutros, estados, tipografía, espaciado"] --> D["Panel del staff, páginas de revisión, documentación"]
   P --> C["App del cliente"]
-  T["Tema del tenant<br/>logo, color principal, nombre del club"] --> C
+  T["Tema del tenant<br/>logo, colores principal y secundario, tema oscuro activado o no"] --> C
 ```
 
 - **Marca de la plataforma**: la apariencia propia del producto. Se usa tal cual en el panel del staff, las páginas de revisión y la documentación.
-- **Tema del tenant**: cada organización define su logo y su color principal (`docs/es/product/configuration.md`). Solo reemplaza `--color-primary` y `--color-on-primary` en la app del cliente. El resto de los tokens queda fijo, para que cada restaurante tenga una app coherente y accesible.
-- El color principal del tenant se acepta solo si su contraste con `--color-on-primary` llega a 4,5:1; si no, la plataforma calcula una variante más oscura.
+- **Tema del tenant**: cada organización define su logo, sus colores principal y secundario y si los clientes pueden cambiar al tema oscuro (`docs/es/product/configuration.md`, D-24). Solo reemplaza `--color-primary`, `--color-secondary` y sus pares `--color-on-*` en la app del cliente. El resto de los tokens queda fijo, para que cada restaurante tenga una app coherente y accesible.
+- Un color del tenant se acepta solo si su contraste con su par `--color-on-*` llega a 4,5:1 en ambos temas; si no, la plataforma calcula una variante ajustada.
+- **Temas**: claro por defecto; el tema oscuro se aplica con `data-theme="dark"` en el elemento raíz y sigue la preferencia del sistema hasta que el cliente elige.
 
 ## Tokens (v0)
 
@@ -24,6 +25,8 @@ flowchart TD
   /* Colors */
   --color-primary: #0F766E;      /* tenant-overridable */
   --color-on-primary: #FFFFFF;   /* tenant-overridable */
+  --color-secondary: #9A3412;    /* tenant-overridable */
+  --color-on-secondary: #FFFFFF; /* tenant-overridable */
   --color-text: #1F2328;
   --color-text-muted: #59636E;
   --color-bg: #FFFFFF;
@@ -52,6 +55,21 @@ flowchart TD
   --duration-base: 250ms;
   --duration-slow: 400ms;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="dark"] {
+  --color-primary: #5EC4B6;
+  --color-on-primary: #0B1F1C;
+  --color-secondary: #FDBA74;
+  --color-on-secondary: #1F1206;
+  --color-text: #E8EAED;
+  --color-text-muted: #A8B0B9;
+  --color-bg: #14171A;
+  --color-surface: #1E2227;
+  --color-border: #3A414A;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-danger: #F87171;
 }
 
 @media (prefers-reduced-motion: reduce) {

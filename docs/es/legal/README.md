@@ -4,6 +4,9 @@
 
 Borradores para identificar quién es responsable de qué. **No es asesoramiento legal**: un abogado noruego debe revisarlos antes de la primera venta.
 
+## Proveedor
+El proveedor es quien es dueño de la plataforma y vende la licencia: hoy, el dueño del proyecto. Si firma como persona física o a través de una empresa, y en qué país, está pendiente (Q-13).
+
 ## Documentos necesarios
 
 | Documento | Entre | Quién lo escribe |

@@ -8,7 +8,8 @@ GitHub Actions. Workflows in `.github/workflows/`, created in the build phase. H
 
 | Environment | Branch | Database | Deploy |
 |---|---|---|---|
-| Local | any | PostgreSQL 17 in Docker (D-09) | manual |
+| Local | any | PostgreSQL 17 in Docker (D-09), fake data from factories | manual |
+| CI | each PR | Temporary PostgreSQL per run (Testcontainers), discarded | — |
 | Preview | each PR (frontend only) | staging | automatic |
 | Staging | `develop` | staging (fake data only) | automatic on merge |
 | Production | `main` | production | automatic on merge, **after manual approval** (GitHub environment) |
@@ -35,6 +36,8 @@ flowchart LR
 | `backend` — build, unit and integration tests | every PR and push | yes |
 | `e2e-smoke` — critical flows | every PR | yes |
 | `e2e-regression` — full UI suite | after deploy to staging, nightly, before each release | blocks the release |
+| `api-contract` — `openapi.yaml` up to date and generated client compiles (D-20) | every PR (build phase) | yes |
+| `api-tests` — Postman contract tests with Newman against staging (D-20) | after deploy to staging | blocks the release |
 | `security` — dependency audit, CodeQL, secret scanning | every PR + weekly | yes for high/critical |
 
 Only jobs for the changed part run (`paths` filters), except before a release, when everything runs.

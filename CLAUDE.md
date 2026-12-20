@@ -22,6 +22,10 @@ A licensable loyalty (points club) platform for restaurants, franchises and rest
 - **Multi-tenant**: every business table has `organization_id`; no data crosses organizations.
 - **Points ledger**: `points_transaction` is insert-only; balance = sum of transactions.
 - **Single-use QR codes**, and the customer never sends amounts or points.
+- **Idempotent writes** (D-21): every operation that moves points can be retried without effect.
+- **Denied by default** (D-18): every endpoint requires an explicit permission; sign-in through an OpenID Connect provider (D-17).
+- **OpenAPI contract** (D-20): types, client, validation schemas and the Postman collection are generated from `openapi.yaml`, never written twice.
+- **Test data factories** (D-26) in every kind of test.
 - **GDPR**: only the personal data we need; customers can export and delete it.
 - Keep docs short.
 - **Interface quality** (D-15): responsive with the brand breakpoints, smooth motion with `prefers-reduced-motion`, skeleton loading, empty and error states.
