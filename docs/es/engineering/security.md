@@ -31,7 +31,16 @@ OpenID Connect estándar, para que el backend no dependa de un único proveedor 
 | Auth0 / Okta | Gestionado | Muy completo, bien documentado | El costo crece con los usuarios activos mensuales: caro con muchos clientes |
 | Firebase Authentication | Gestionado | Bajo costo, inicio de sesión con Google, links por email | Ata el producto a Google Cloud |
 
-Propuesta: un servicio gestionado con residencia de datos en la UE, para no operar la infraestructura de inicio de sesión; Keycloak si es aceptable operarlo.
+**Decisión (D-29)**: Keycloak para el desarrollo y las primeras etapas; la elección se revisa antes de producción con precios reales.
+
+### Cambio de proveedor de identidad
+El diseño mantiene reemplazable al proveedor:
+- El backend solo valida tokens estándar de OpenID Connect (emisor, audiencia, firma); cambiar de proveedor implica cambiar configuración, no código.
+- Cada usuario tiene un identificador interno en la base de la plataforma, vinculado al subject del proveedor (`identity_link(user_id, provider, subject)`). Los roles, permisos y billeteras dependen del identificador interno, nunca del del proveedor.
+- Los clientes inician sesión sin contraseña (código de un solo uso o Google), así que no hay contraseñas que migrar: en el nuevo proveedor se vuelven a vincular por email verificado o cuenta de Google.
+- Personal con contraseña: se exportan los hashes si el nuevo proveedor puede importar ese algoritmo; si no, se fuerza un cambio de contraseña por email.
+- La configuración de Keycloak vive en el repositorio, así que su equivalente en otro proveedor se puede reconstruir y revisar.
+- Pasos de la migración: configurar el nuevo proveedor, operar ambos en paralelo durante un período corto, vincular a los usuarios existentes en su siguiente inicio de sesión y después cambiar el emisor que acepta el backend.
 
 ## Plataforma
 - Cada request se limita a la organización del usuario en el servidor; el cliente nunca elige el `organization_id`.

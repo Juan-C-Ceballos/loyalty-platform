@@ -19,7 +19,7 @@ Estado: `open` · `answered → D-NN`. Responsable: quién debe responder (`prod
 | Q-11 | ¿Quién escribe los términos para el cliente final: el proveedor (template) o cada restaurante? | legal | open |
 | Q-12 | ¿Los puntos no canjeados deben figurar como una deuda en la contabilidad del restaurante (ingreso diferido) y afectan el IVA en Noruega? Define qué reportes debe ofrecer la plataforma | legal | open |
 | Q-13 | Entidad legal del proveedor: ¿persona física o empresa, y en qué país? Es quien firma el contrato de licencia y el DPA | legal | open |
-| Q-14 | Proveedor de identidad para el inicio de sesión (D-17): ¿servicio gestionado con residencia de datos en la UE o autohospedado? Candidatos en `engineering/security.md` | tech | open |
+| Q-14 | Proveedor de identidad para el inicio de sesión (D-17): ¿servicio gestionado con residencia de datos en la UE o autohospedado? Candidatos en `engineering/security.md` | tech | answered → D-29 (review before production) |
 | Q-15 | Roles y permisos del personal (D-18): roles predefinidos, permisos de cada uno y cómo una organización crea roles a medida. **Pendiente de modelar** | product | open |
 | Q-16 | Modelo de suscripción: planes, límites (locales, clientes), funcionalidades por plan y ajustes a medida por parte del administrador de la plataforma. **Pendiente de modelar** | product | open |
 | Q-17 | ¿Las organizaciones deberían poder enviar emails promocionales a sus clientes? Requiere consentimiento de marketing (GDPR). Todavía no se ha conversado con el product owner | product | open |

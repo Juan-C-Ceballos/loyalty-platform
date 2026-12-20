@@ -33,6 +33,7 @@ Keeping **Program** separate from **Organization** lets a group share points acr
 | `staff_user` | Staff of an organization | Invited or created by an admin; signs in through the identity provider (D-17) |
 | `role` + `permission` | Roles are sets of permissions, per organization | Denied by default; at least one admin per organization (D-18, Q-15, pending modeling) |
 | `platform_admin` | Provider staff (super admin) | Outside every organization; backoffice and platform reports (D-18) |
+| `identity_link` | Link between an internal user and the identity provider's subject | Keeps the provider replaceable (D-29) |
 | `idempotency_key` | Key, request fingerprint and stored response of write requests | Makes retries safe (D-21) |
 | `settings` | Branding and extra rules | Logo, colors, club name (translatable), subdomain, extra rules (e.g. "double points on Tuesdays") |
 

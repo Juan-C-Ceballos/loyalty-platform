@@ -19,7 +19,7 @@ Status: `open` · `answered → D-NN`. Owner: who has to answer (`product` = pro
 | Q-11 | Who writes the end-customer terms: the provider (template) or each restaurant? | legal | open |
 | Q-12 | Must unredeemed points appear as a debt in the restaurant's accounting (deferred revenue), and do they affect VAT in Norway? It defines which reports the platform must offer | legal | open |
 | Q-13 | Legal entity of the provider: individual or company, and in which country? It signs the license agreement and the DPA | legal | open |
-| Q-14 | Identity provider for sign-in (D-17): managed service with EU data residency or self-hosted? Candidates in `engineering/security.md` | tech | open |
+| Q-14 | Identity provider for sign-in (D-17): managed service with EU data residency or self-hosted? Candidates in `engineering/security.md` | tech | answered → D-29 (review before production) |
 | Q-15 | Staff roles and permissions (D-18): predefined roles, permissions of each one and how an organization creates custom roles. **Pending modeling** | product | open |
 | Q-16 | Subscription model: plans, limits (locations, customers), features per plan and custom adjustments by the platform administrator. **Pending modeling** | product | open |
 | Q-17 | Should organizations be able to send promotional emails to their customers? Requires marketing consent (GDPR). Not yet discussed with the product owner | product | open |

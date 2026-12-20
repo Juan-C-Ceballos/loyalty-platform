@@ -104,3 +104,6 @@ Local nunca es producción, y los datos reales nunca salen de producción.
 
 ### D-28 · Backend con Spring Boot
 2026-12-20. Responde Q-02. El backend usa Java (versión LTS vigente) con Spring Boot: Spring Security como resource server de OpenID Connect, migraciones con Flyway, springdoc-openapi, Bean Validation, JUnit y Testcontainers. Motivos en `architecture/backend.md`.
+
+### D-29 · Keycloak como proveedor de identidad, con revisión antes de producción
+2026-12-20. Responde Q-14 por ahora. El desarrollo y las primeras etapas usan Keycloak: un contenedor junto a PostgreSQL, con su configuración (realm, aplicaciones, roles, inicio de sesión con Google) versionada en el repositorio. Antes de pasar a producción se revisa la elección: mantener Keycloak (y operarlo) o pasar a un servicio gestionado, comparando precios reales para los usuarios activos mensuales esperados. El diseño mantiene posible esa migración (`engineering/security.md`, "Cambio de proveedor de identidad").

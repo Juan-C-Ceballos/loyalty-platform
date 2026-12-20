@@ -33,6 +33,7 @@ Mantener **Program** separado de **Organization** permite que un grupo comparta 
 | `staff_user` | Personal de una organización | Invitado o creado por un admin; inicia sesión a través del proveedor de identidad (D-17) |
 | `role` + `permission` | Los roles son conjuntos de permisos, por organización | Denegado por defecto; al menos un admin por organización (D-18, Q-15, pendiente de modelar) |
 | `platform_admin` | Personal del proveedor (super admin) | Fuera de toda organización; backoffice y reportes de la plataforma (D-18) |
+| `identity_link` | Vínculo entre un usuario interno y el subject del proveedor de identidad | Mantiene reemplazable al proveedor (D-29) |
 | `idempotency_key` | Clave, huella del request y respuesta guardada de los requests de escritura | Hace seguros los reintentos (D-21) |
 | `settings` | Branding y reglas extra | Logo, colores, nombre del club (traducible), subdominio, reglas extra (p. ej. "puntos dobles los martes") |
 
