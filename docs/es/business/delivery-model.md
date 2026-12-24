@@ -14,7 +14,7 @@
 | Datos del cliente | Separados por `organization_id` | Físicamente separados | Físicamente separados |
 | Trabajo por cliente nuevo | Bajo | Medio: instalar, monitorear, actualizar | Alto, y crece cada año |
 
-**Recomendación: B, nunca C.** "Template" debe significar el mismo producto instalado varias veces, no una copia que se edita: con copias, cada cliente se convierte en un producto distinto para mantener. Las necesidades específicas se construyen como módulos opcionales que se activan por cliente.
+**Recomendación: B, nunca C.** "Template" debe significar el mismo producto instalado varias veces, no una copia que se edita: con copias, cada cliente se convierte en un producto distinto para mantener. Las necesidades específicas se construyen como módulos opcionales que se activan por cliente ([integraciones](../architecture/integrations.md)).
 
 La infraestructura de un restaurante es pequeña (~700–1.300 miembros, `notes/2026-12-20-pilot-volume.md`). El costo que crece con B es el **tiempo** dedicado a instalar, actualizar y monitorear cada instalación, por lo que debe formar parte del precio.
 

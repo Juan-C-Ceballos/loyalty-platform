@@ -14,7 +14,7 @@
 | Customer data | Separated by `organization_id` | Physically separate | Physically separate |
 | Work per new customer | Low | Medium: install, monitor, update | High, and it grows every year |
 
-**Recommendation: B, never C.** "Template" must mean the same product installed several times, not a copy that is edited: with copies, every customer becomes a different product to maintain. Specific needs are built as optional modules that are switched on per customer.
+**Recommendation: B, never C.** "Template" must mean the same product installed several times, not a copy that is edited: with copies, every customer becomes a different product to maintain. Specific needs are built as optional modules that are switched on per customer ([integrations](../architecture/integrations.md)).
 
 Infrastructure for one restaurant is small (~700–1,300 members, `notes/2026-12-20-pilot-volume.md`). The cost that grows with B is the **time** spent installing, updating and monitoring each installation, so it has to be part of the price.
 

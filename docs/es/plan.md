@@ -18,7 +18,7 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 - [ ] **Próximo: design system.** Insumos: `docs/es/design/inspiration.md`, D-15 y REQ-60 a REQ-66; el propietario del producto entrega el resto de las funcionalidades de interfaz. A partir de ellos se definen componentes, pantallas y tokens finales en `docs/es/design/design-system.md` (reemplaza los tokens v0 de `brand.md`).
 - [x] Primera revisión enviada y respondida (`notes/2026-12-24-first-review-answers.md`).
 - [ ] **Definir el modelo de entrega** (Q-23, `business/delivery-model.md`): afecta billeteras, backoffice, hosting y precio.
-- [ ] Segunda ronda con el product owner: billeteras (Q-28), niveles (Q-25), cuentas de camareros (Q-29), reportes (Q-30), idiomas (Q-31), Vipps (Q-27).
+- [ ] Segunda ronda con el product owner: billeteras (Q-28), niveles (Q-25), reportes (Q-30).
 - [ ] Rediseñar en el prototipo las pantallas del camarero para teléfono (D-38), con los comentarios sobre las billeteras.
 - [ ] En espera: sistema de comandas del piloto (Q-26), hasta consultar a su administrador.
 - [ ] **Pendiente de modelar**: roles y permisos del personal (Q-15) y planes de suscripción (Q-16), antes de la fase de construcción.
@@ -41,7 +41,7 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 
 ### 2026-12-24
 - Primera revisión respondida: rol de camarero, vencimiento a 24 meses, emails promocionales y niveles en el MVP, pantallas del camarero mobile first (D-35 a D-38); 12 requerimientos acordados.
-- Preguntas nuevas Q-23 a Q-31; modelo de entrega por cliente en evaluación.
+- Preguntas nuevas Q-23 a Q-31; modelo de entrega por cliente en evaluación. Q-27, Q-29 y Q-31 respondidas (D-39 a D-41); propuesta de integraciones.
 
 ### 2026-12-20
 - Estructura del repositorio, inglés en todo, enfoque de i18n, docs de discovery, borradores de configuración y legales.

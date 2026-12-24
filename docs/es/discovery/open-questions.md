@@ -32,8 +32,8 @@ Estado: `open` · `answered → D-NN`. Responsable: quién debe responder (`prod
 | Q-24 | Contrato de mantenimiento: qué cubre, cómo se cobra y qué ocurre si el cliente deja de pagar. Opciones en `business/delivery-model.md` | legal | open |
 | Q-25 | Niveles de cliente (REQ-95): cuántos, cómo se sube (puntos, visitas o gasto), en qué período, si un nivel se puede perder y qué beneficios tiene cada uno | product | open |
 | Q-26 | Integración con el sistema de comandas actual del piloto (REQ-90): cuál es, si tiene API y qué permite su administrador. **En espera** hasta que el product owner hable con ese administrador | product | open |
-| Q-27 | Vipps en el piloto (REQ-97): ¿para iniciar sesión, para pagar, o para identificar al cliente y sumar los puntos al pagar? | product | open |
+| Q-27 | Vipps en el piloto (REQ-97): ¿para iniciar sesión, para pagar, o para identificar al cliente y sumar los puntos al pagar? | product | answered → D-39 |
 | Q-28 | El product owner hizo un comentario sobre las múltiples billeteras del prototipo v2; falta recuperar su contenido. Relacionada con Q-23: con una instalación por cliente, las billeteras de distintos clientes no comparten app | product | open |
-| Q-29 | Cuentas de los camareros (REQ-43): ¿una cuenta compartida, o una por camarero vinculada al número que cada uno ya tiene en el sistema de comandas? Se propone una por camarero: el audit log necesita saber quién hizo cada acción (D-18) | product | open |
+| Q-29 | Cuentas de los camareros (REQ-43): ¿una cuenta compartida, o una por camarero vinculada al número que cada uno ya tiene en el sistema de comandas? Se propone una por camarero: el audit log necesita saber quién hizo cada acción (D-18) | product | answered → D-40 |
 | Q-30 | Reportes (REQ-22, REQ-44): con qué frecuencia y por qué canal los recibe el administrador, y de dónde sale el gasto publicitario para calcular el ROAS | product | open |
-| Q-31 | El piloto solo necesita noruego e inglés. ¿El español y el italiano siguen como idiomas de lanzamiento (D-03), o esperan a que un cliente los pida? | product | open |
+| Q-31 | El piloto solo necesita noruego e inglés. ¿El español y el italiano siguen como idiomas de lanzamiento (D-03), o esperan a que un cliente los pida? | product | answered → D-41 |

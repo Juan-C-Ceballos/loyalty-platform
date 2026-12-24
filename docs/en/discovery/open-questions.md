@@ -32,8 +32,8 @@ Status: `open` · `answered → D-NN`. Owner: who has to answer (`product` = pro
 | Q-24 | Maintenance contract: what it covers, how it is charged and what happens if the customer stops paying. Options in `business/delivery-model.md` | legal | open |
 | Q-25 | Customer tiers (REQ-95): how many, how a customer moves up (points, visits or spending), over what period, whether a tier can be lost, and which benefits each one has | product | open |
 | Q-26 | Integration with the pilot's current order system (REQ-90): which system it is, whether it has an API and what its administrator allows. **On hold** until the product owner speaks with that administrator | product | open |
-| Q-27 | Vipps at the pilot (REQ-97): to sign in, to pay, or to identify the customer and add the points when paying? | product | open |
+| Q-27 | Vipps at the pilot (REQ-97): to sign in, to pay, or to identify the customer and add the points when paying? | product | answered → D-39 |
 | Q-28 | The product owner commented on the multiple wallets of prototype v2; the content of the comment must be recovered. Related to Q-23: with one installation per customer, wallets of different customers do not share an app | product | open |
-| Q-29 | Waiter accounts (REQ-43): one shared account, or one per waiter linked to the number each already has in the order system? One per waiter is proposed: the audit log needs to know who did what (D-18) | product | open |
+| Q-29 | Waiter accounts (REQ-43): one shared account, or one per waiter linked to the number each already has in the order system? One per waiter is proposed: the audit log needs to know who did what (D-18) | product | answered → D-40 |
 | Q-30 | Reports (REQ-22, REQ-44): how often and by which channel the admin receives them, and where the advertising spend for ROAS comes from | product | open |
-| Q-31 | The pilot only needs Norwegian and English. Do Spanish and Italian stay as launch languages (D-03), or wait until a customer asks for them? | product | open |
+| Q-31 | The pilot only needs Norwegian and English. Do Spanish and Italian stay as launch languages (D-03), or wait until a customer asks for them? | product | answered → D-41 |

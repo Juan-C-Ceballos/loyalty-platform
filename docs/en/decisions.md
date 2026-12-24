@@ -134,3 +134,12 @@ Local is never production, and real data never leaves production.
 
 ### D-38 · Waiter screens are mobile first
 2026-12-24. At the pilot, the waiter does everything on a single mobile device. The screens to add points and validate redemptions are designed for a phone first. Extends D-15 and D-31, which placed them on a tablet or desktop panel; managers and admins keep the web panel.
+
+### D-39 · Vipps to add points when paying
+2026-12-24. Answers Q-27. The purpose of the Vipps integration is to add the points when the customer pays, not to sign in. It stays out of the MVP: it depends on the integration with the order system (Q-26). Findings in `architecture/integrations.md`.
+
+### D-40 · One account per waiter
+2026-12-24. Answers Q-29. Each waiter has their own account, so every action is attributed to a person in the audit log. The account can store the number the waiter has in the order system.
+
+### D-41 · The four launch languages are kept
+2026-12-24. Answers Q-31. Confirms D-03: `en`, `nb`, `es` and `it` from the start. Each organization enables the ones it needs; the pilot enables Norwegian and English.

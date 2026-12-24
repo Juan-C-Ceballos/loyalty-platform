@@ -32,7 +32,7 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 | REQ-40 | Gestionar marcas y locales, con asesoramiento del proveedor durante la puesta en marcha | draft |
 | REQ-41 | Configurar el programa, con asesoramiento del proveedor durante la puesta en marcha: ver [`../product/configuration.md`](../product/configuration.md) | draft |
 | REQ-42 | Gestionar recompensas (costo en puntos, stock, vigencia, traducciones) | agreed |
-| REQ-43 | Invitar o crear usuarios del personal y asignarles roles; una organización siempre conserva al menos un admin (D-18). Los camareros se vinculan con su número en el sistema de comandas (Q-29) | draft |
+| REQ-43 | Invitar o crear usuarios del personal y asignarles roles; una organización siempre conserva al menos un admin (D-18). Cada camarero tiene su propia cuenta, que puede guardar su número en el sistema de comandas (D-40) | draft |
 | REQ-44 | Reportes a nivel de organización y de local: puntos emitidos, canjeados y pendientes, clientes activos, costo de las recompensas, nuevos clientes frecuentes, tiempo promedio hasta el canje y ROAS (Q-30) | draft |
 | REQ-45 | Asignar a cada usuario del personal uno o más roles fijos (administrador, gerente del local, camarero), por local cuando corresponda (D-35, Q-15) | draft |
 | REQ-46 | Asignar locales a programas: los puntos de un programa se usan solo en sus locales (D-25) | agreed |
@@ -70,4 +70,4 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 | REQ-92 | Promociones ("puntos dobles los martes") | later |
 | REQ-93 | Delivery / take away | later |
 | REQ-96 | Traducción automática sugerida de los textos del tenant a los demás idiomas habilitados | later |
-| REQ-97 | Integración con Vipps (Q-27) | later |
+| REQ-97 | Sumar los puntos cuando el cliente paga con Vipps (D-39); depende de REQ-90 | later |

@@ -12,7 +12,7 @@ A **licensable** loyalty app for restaurants, franchises and restaurant groups. 
 | [`discovery/`](discovery/README.md) | Requirements and open questions |
 | [`decisions.md`](decisions.md) | Closed decisions |
 | [`product/`](product/) | Vision and configuration |
-| [`architecture/`](architecture/) | Domain model, API contract, i18n, frontend and backend |
+| [`architecture/`](architecture/) | Domain model, API contract, integrations, i18n, frontend and backend |
 | [`features/`](features/README.md) | One doc per feature |
 | [`engineering/`](engineering/README.md) | Branches, PRs, CI/CD, testing, security |
 | [`legal/`](legal/README.md) | Terms and responsibilities |

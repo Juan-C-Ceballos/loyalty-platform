@@ -18,7 +18,7 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - [ ] **Next: design system.** Inputs: `docs/en/design/inspiration.md`, D-15 and REQ-60 to REQ-66; the owner provides the remaining interface features. From them, define components, screens and final tokens in `docs/en/design/design-system.md` (replaces the v0 tokens of `brand.md`).
 - [x] First review sent and answered (`notes/2026-12-24-first-review-answers.md`).
 - [ ] **Decide the delivery model** (Q-23, `business/delivery-model.md`): it affects wallets, backoffice, hosting and price.
-- [ ] Second round with the product owner: wallets (Q-28), tiers (Q-25), waiter accounts (Q-29), reports (Q-30), languages (Q-31), Vipps (Q-27).
+- [ ] Second round with the product owner: wallets (Q-28), tiers (Q-25), reports (Q-30).
 - [ ] Redesign the waiter screens for a phone in the prototype (D-38), with the feedback on wallets.
 - [ ] On hold: order system of the pilot (Q-26), until its administrator is consulted.
 - [ ] **Pending modeling**: staff roles and permissions (Q-15) and subscription plans (Q-16), before the build phase.
@@ -41,7 +41,7 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 
 ### 2026-12-24
 - First review answered: waiter role, 24-month expiry, promotional emails and tiers in the MVP, mobile-first waiter screens (D-35 to D-38); 12 requirements agreed.
-- New questions Q-23 to Q-31; delivery model per customer under review.
+- New questions Q-23 to Q-31; delivery model per customer under review. Q-27, Q-29 and Q-31 answered (D-39 to D-41); integrations proposal.
 
 ### 2026-12-20
 - Repository structure, English everywhere, i18n approach, discovery docs, configuration and legal drafts.

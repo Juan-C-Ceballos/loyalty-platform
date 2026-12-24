@@ -134,3 +134,12 @@ Local nunca es producción, y los datos reales nunca salen de producción.
 
 ### D-38 · Pantallas del camarero, mobile first
 2026-12-24. En el piloto, el camarero hace todo en un único dispositivo móvil. Las pantallas para sumar puntos y validar canjes se diseñan primero para teléfono. Amplía D-15 y D-31, que las ubicaban en un panel para tablet o escritorio; gerentes y administradores conservan el panel web.
+
+### D-39 · Vipps para sumar puntos al pagar
+2026-12-24. Responde Q-27. El propósito de la integración con Vipps es sumar los puntos cuando el cliente paga, no iniciar sesión. Queda fuera del MVP: depende de la integración con el sistema de comandas (Q-26). Hallazgos en `architecture/integrations.md`.
+
+### D-40 · Una cuenta por camarero
+2026-12-24. Responde Q-29. Cada camarero tiene su propia cuenta, así cada acción queda atribuida a una persona en el audit log. La cuenta puede guardar el número que el camarero tiene en el sistema de comandas.
+
+### D-41 · Se mantienen los cuatro idiomas de lanzamiento
+2026-12-24. Responde Q-31. Confirma D-03: `en`, `nb`, `es` e `it` desde el inicio. Cada organización habilita los que necesita; el piloto habilita noruego e inglés.

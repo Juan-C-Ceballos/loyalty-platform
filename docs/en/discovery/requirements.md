@@ -32,7 +32,7 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 | REQ-40 | Manage brands and locations, with assistance from the provider during the initial setup | draft |
 | REQ-41 | Configure the program, with assistance from the provider during the initial setup: see [`../product/configuration.md`](../product/configuration.md) | draft |
 | REQ-42 | Manage rewards (cost in points, stock, validity, translations) | agreed |
-| REQ-43 | Invite or create staff users and assign their roles; an organization always keeps at least one admin (D-18). Waiters are linked to their number in the order system (Q-29) | draft |
+| REQ-43 | Invite or create staff users and assign their roles; an organization always keeps at least one admin (D-18). Each waiter has their own account, which can store their number in the order system (D-40) | draft |
 | REQ-44 | Reports at organization and location level: points issued, redeemed and outstanding, active customers, cost of the rewards, new frequent customers, average time to redemption and ROAS (Q-30) | draft |
 | REQ-45 | Assign to each staff user one or more fixed roles (admin, location manager, waiter), per location where it applies (D-35, Q-15) | draft |
 | REQ-46 | Assign locations to programs: the points of a program are used only in its locations (D-25) | agreed |
@@ -70,4 +70,4 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 | REQ-92 | Promotions ("double points on Tuesdays") | later |
 | REQ-93 | Delivery / takeaway | later |
 | REQ-96 | Suggested machine translation of tenant texts into the other enabled languages | later |
-| REQ-97 | Vipps integration (Q-27) | later |
+| REQ-97 | Add the points when the customer pays with Vipps (D-39); depends on REQ-90 | later |
