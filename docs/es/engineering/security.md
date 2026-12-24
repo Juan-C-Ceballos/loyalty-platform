@@ -12,7 +12,7 @@ Borrador. Debe revisarse antes de la puesta en producción del primer cliente.
 
 ## Staff
 - Email + contraseña (mínimo 12 caracteres, verificada contra contraseñas filtradas conocidas) o Google, y **2FA obligatorio para los admins de organización**.
-- **Denegado por defecto** (D-18): todo endpoint requiere un permiso explícito; los roles son conjuntos de permisos configurados por organización (Q-15). Una organización siempre conserva al menos un admin. Un cajero solo ve su local.
+- **Denegado por defecto** (D-18): todo endpoint requiere un permiso explícito; los roles son conjuntos de permisos configurados por organización (Q-15). Una organización siempre conserva al menos un admin. Un camarero solo ve su local.
 - Las cuentas las crea un admin; no hay registro público para el staff.
 - Bloqueo después de varios inicios de sesión fallidos; las sesiones del staff expiran por inactividad.
 

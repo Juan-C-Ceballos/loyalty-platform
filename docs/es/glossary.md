@@ -18,7 +18,7 @@ Un término por concepto, usado de la misma forma en los documentos, el código 
 | Artículo que se obtiene con puntos | `reward` | reward | recompensa | belønning | premio |
 | Pedido de una recompensa | `redemption` | redemption | canje | innløsning | riscatto |
 | Nivel alcanzado por un cliente | `tier` | tier | nivel | nivå | livello |
-| Personal que registra las compras | `cashier` | cashier | cajero | kasserer | cassiere |
+| Personal que atiende al cliente, suma puntos y valida canjes | `waiter` | waiter | camarero | servitør | cameriere |
 | Personal a cargo de un local | `location_manager` | location manager | gerente del local | daglig leder | responsabile del locale |
 | Administrador de la organización | `org_admin` | organization admin | administrador de la organización | organisasjonsadministrator | amministratore dell'organizzazione |
 | Comprobante de una compra | `receipt_number` | receipt | ticket | kvittering | scontrino |

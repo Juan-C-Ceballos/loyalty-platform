@@ -20,3 +20,16 @@ Conclusiones:
 - La cantidad de miembros puede llegar a varios cientos de miles: los índices y el saldo cacheado por billetera hacen falta desde el inicio.
 - El pico de carga es bajo para una sola instancia del backend y una base PostgreSQL; no se necesita infraestructura especial.
 - Pendiente (Q-20): si las 300 pizzas incluyen takeaway y delivery (fuera de alcance, REQ-93), la cantidad real de tickets por día y la proporción esperada de comensales que se suman al club.
+
+## Actualización 2026-12-24
+
+El product owner dio cifras reales: **100–115 comensales por día en invierno y 180–200 en verano**. Las 300 pizzas incluyen delivery y take away, que están fuera de alcance. Se sumaría entre el **5 % (moderado) y el 10 % (optimista)** de los comensales. Estos datos reemplazan la tabla anterior:
+
+| Paso | Supuesto | Resultado |
+|---|---|---|
+| Comensales por día, promedio anual | Medio año en cada nivel | ~150 |
+| Consumos por día | 2,5 comensales por ticket | ~60 |
+| Miembros, un local | ~4 visitas por año → ~13.500 comensales distintos; se suma entre el 5 y el 10 % | ~700–1.300 |
+| Miembros, 50 locales de este tamaño | — | ~34.000–67.000 |
+
+La primera estimación era varias veces más alta que la realidad. El objetivo de D-27 sigue cubriendo este volumen con margen.

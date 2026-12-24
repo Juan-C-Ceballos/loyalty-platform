@@ -27,7 +27,7 @@ flowchart TD
   PRO["Program<br/>Points club and its rules"]
   REW["Reward<br/>Item obtained with points"]
   STA["Staff user<br/>Employee of the organization"]
-  ROL["Role<br/>Admin, location manager or cashier"]
+  ROL["Role<br/>Admin, location manager or waiter"]
   CUS["Customer<br/>Person with a global account"]
   MEM["Membership (wallet)<br/>Customer points in one program"]
   PUR["Purchase<br/>Bill recorded at the till"]
@@ -67,13 +67,13 @@ flowchart TD
 | `program_location` | Locations participating in a program | |
 | `customer` | The person, **global** account | Signs in with email or phone + one-time code; preferred locale |
 | `membership` | Customer ↔ Program: the customer's **wallet** in that program | One person can have several wallets; points are used only in the program's locations (D-25) |
-| `purchase` | Recorded by the location | Amount, receipt number, cashier, location |
+| `purchase` | Recorded by the location | Amount, receipt number, waiter, location |
 | `purchase_token` | The QR code of a purchase | Unique, single-use, expires within minutes |
 | `points_transaction` | Ledger, **insert-only** | Type: earn, redeem, expire, adjust. Records the originating location |
 | `reward` | Catalog per location or program | Point cost, stock, validity, category (food, merch); translatable name and description |
-| `redemption` | A reward request | Code with expiry; validated by the cashier |
+| `redemption` | A reward request | Code with expiry; validated by the waiter |
 | `staff_user` | Staff of an organization | Invited or created by an admin; signs in through the identity provider (D-17) |
-| `role` + `permission` | Fixed roles (admin, location manager, cashier), each with defined permissions; a user can have several (`staff_role`, per location where it applies) | Denied by default; at least one admin per organization (D-18, Q-15, pending modeling) |
+| `role` + `permission` | Fixed roles (admin, location manager, waiter), each with defined permissions; a user can have several (`staff_role`, per location where it applies) | Denied by default; at least one admin per organization (D-18, Q-15, pending modeling) |
 | `platform_admin` | Provider staff (super admin) | Outside every organization; backoffice and platform reports (D-18) |
 | `identity_link` | Link between an internal user and the identity provider's subject | Keeps the provider replaceable (D-29) |
 | `idempotency_key` | Key, request fingerprint and stored response of write requests | Makes retries safe (D-21) |
@@ -90,9 +90,9 @@ flowchart TD
 
 ## The QR code
 A fixed QR code on the table does not work (anyone can scan it many times). Instead:
-1. The cashier enters the amount → the backend creates a random `purchase_token`, single-use, expiring within a few minutes.
+1. The waiter enters the amount → the backend creates a random `purchase_token`, single-use, expiring within a few minutes.
 2. The customer scans it and signs in; in a single database transaction the backend marks the token as used and adds a ledger entry of type `earn` (the points credited). Scanning it again does nothing: the token is already used (D-21).
-3. Redemption is the other way round: the customer shows their redemption code and the cashier validates it.
+3. Redemption is the other way round: the customer shows their redemption code and the waiter validates it.
 
 ## High-level architecture
 

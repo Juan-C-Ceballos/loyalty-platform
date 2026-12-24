@@ -16,8 +16,11 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 ## Next steps
 
 - [ ] **Next: design system.** Inputs: `docs/en/design/inspiration.md`, D-15 and REQ-60 to REQ-66; the owner provides the remaining interface features. From them, define components, screens and final tokens in `docs/en/design/design-system.md` (replaces the v0 tokens of `brand.md`).
-- [ ] Send the first review page (`docs/reviews/2026-12-20.html`) and prototype v2 to the product owner; record the answers with `/new-decision`.
-- [ ] Review `requirements.md` and `open-questions.md` with the product owner (new: Q-13 to Q-19, REQ-43 to REQ-53, REQ-67).
+- [x] First review sent and answered (`notes/2026-12-24-first-review-answers.md`).
+- [ ] **Decide the delivery model** (Q-23, `business/delivery-model.md`): it affects wallets, backoffice, hosting and price.
+- [ ] Second round with the product owner: wallets (Q-28), tiers (Q-25), waiter accounts (Q-29), reports (Q-30), languages (Q-31), Vipps (Q-27).
+- [ ] Redesign the waiter screens for a phone in the prototype (D-38), with the feedback on wallets.
+- [ ] On hold: order system of the pilot (Q-26), until its administrator is consulted.
 - [ ] **Pending modeling**: staff roles and permissions (Q-15) and subscription plans (Q-16), before the build phase.
 - [ ] Create a general email address for the project (tests, support notifications); owner task.
 - [ ] Landing page to present the product (REQ-53).
@@ -29,12 +32,16 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - [x] GitHub repository created and pushed (`main`, `develop`).
 - [x] Apply `docs/en/engineering/github-setup.md` ("Now" section).
 - [x] Add `docs` as a required status check (`docs/en/engineering/github-setup.md`).
-- [ ] Add `pr-title` as a required status check once the workflow has run (`docs/en/engineering/github-setup.md`).
+- [x] Add `pr-title` as a required status check once the workflow has run (`docs/en/engineering/github-setup.md`).
 - [ ] Have a native speaker review the `nb` and `it` columns of `docs/en/glossary.md`.
 
 ## Log
 
 <!-- Most recent first: ### YYYY-MM-DD · what happened -->
+
+### 2026-12-24
+- First review answered: waiter role, 24-month expiry, promotional emails and tiers in the MVP, mobile-first waiter screens (D-35 to D-38); 12 requirements agreed.
+- New questions Q-23 to Q-31; delivery model per customer under review.
 
 ### 2026-12-20
 - Repository structure, English everywhere, i18n approach, discovery docs, configuration and legal drafts.

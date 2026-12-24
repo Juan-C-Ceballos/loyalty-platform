@@ -4,7 +4,7 @@
 
 - **Status**: draft
 - **Requirements**: REQ-…
-- **Roles**: customer / cashier / location manager / org admin
+- **Roles**: customer / waiter / location manager / org admin
 
 ## Goal
 One or two sentences: who needs it and why.

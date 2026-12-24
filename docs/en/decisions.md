@@ -122,3 +122,15 @@ Local is never production, and real data never leaves production.
 
 ### D-34 · Customer sign-in by email, no SMS
 2026-12-20. Answers Q-08. Customers sign in with a one-time code sent by email, or with Google. No SMS: it adds a cost per message and a phone number is not needed. The phone is not collected.
+
+### D-35 · Staff roles: admin, location manager and waiter
+2026-12-24. The product owner confirms that three roles are enough, and that the person who deals with the customer is the **waiter**. `waiter` replaces `cashier` everywhere. The exact permissions of each role stay open (Q-15).
+
+### D-36 · Default points expiry: 24 months
+2026-12-24. Answers Q-22. New programs start with a 24-month expiry; the product owner also considers 18. Each program can change it (D-22).
+
+### D-37 · Promotional emails and customer tiers in the MVP
+2026-12-24. Answers Q-17 and Q-19: the product owner wants both from the start. Promotional emails go only to customers who gave marketing consent, and every email allows unsubscribing (GDPR). The rules of the tiers are open (Q-25). Automatic promotions such as double points stay out of the MVP (REQ-92).
+
+### D-38 · Waiter screens are mobile first
+2026-12-24. At the pilot, the waiter does everything on a single mobile device. The screens to add points and validate redemptions are designed for a phone first. Extends D-15 and D-31, which placed them on a tablet or desktop panel; managers and admins keep the web panel.

@@ -122,3 +122,15 @@ Local nunca es producción, y los datos reales nunca salen de producción.
 
 ### D-34 · Ingreso de clientes por email, sin SMS
 2026-12-20. Responde Q-08. Los clientes ingresan con un código de un solo uso enviado por email, o con Google. Sin SMS: agrega un costo por mensaje y el número de teléfono no es necesario. El teléfono no se recolecta.
+
+### D-35 · Roles del personal: administrador, gerente del local y camarero
+2026-12-24. El product owner confirma que tres roles alcanzan y que quien trata con el cliente es el **camarero**. `waiter` reemplaza a `cashier` en todas partes. Los permisos exactos de cada rol siguen abiertos (Q-15).
+
+### D-36 · Vencimiento por defecto de los puntos: 24 meses
+2026-12-24. Responde Q-22. Los programas nuevos comienzan con un vencimiento de 24 meses; el product owner también considera 18. Cada programa puede cambiarlo (D-22).
+
+### D-37 · Emails promocionales y niveles de cliente en el MVP
+2026-12-24. Responde Q-17 y Q-19: el product owner quiere ambos desde el inicio. Los emails promocionales se envían solo a clientes que dieron su consentimiento de marketing, y todo email permite darse de baja (GDPR). Las reglas de los niveles están abiertas (Q-25). Las promociones automáticas, como los puntos dobles, siguen fuera del MVP (REQ-92).
+
+### D-38 · Pantallas del camarero, mobile first
+2026-12-24. En el piloto, el camarero hace todo en un único dispositivo móvil. Las pantallas para sumar puntos y validar canjes se diseñan primero para teléfono. Amplía D-15 y D-31, que las ubicaban en un panel para tablet o escritorio; gerentes y administradores conservan el panel web.

@@ -16,8 +16,11 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 ## Próximos pasos
 
 - [ ] **Próximo: design system.** Insumos: `docs/es/design/inspiration.md`, D-15 y REQ-60 a REQ-66; el propietario del producto entrega el resto de las funcionalidades de interfaz. A partir de ellos se definen componentes, pantallas y tokens finales en `docs/es/design/design-system.md` (reemplaza los tokens v0 de `brand.md`).
-- [ ] Enviar la primera página de revisión (`docs/reviews/2026-12-20.html`) y el prototipo v2 al product owner; registrar las respuestas con `/new-decision`.
-- [ ] Revisar `requirements.md` y `open-questions.md` con el product owner (nuevo: Q-13 a Q-19, REQ-43 a REQ-53, REQ-67).
+- [x] Primera revisión enviada y respondida (`notes/2026-12-24-first-review-answers.md`).
+- [ ] **Definir el modelo de entrega** (Q-23, `business/delivery-model.md`): afecta billeteras, backoffice, hosting y precio.
+- [ ] Segunda ronda con el product owner: billeteras (Q-28), niveles (Q-25), cuentas de camareros (Q-29), reportes (Q-30), idiomas (Q-31), Vipps (Q-27).
+- [ ] Rediseñar en el prototipo las pantallas del camarero para teléfono (D-38), con los comentarios sobre las billeteras.
+- [ ] En espera: sistema de comandas del piloto (Q-26), hasta consultar a su administrador.
 - [ ] **Pendiente de modelar**: roles y permisos del personal (Q-15) y planes de suscripción (Q-16), antes de la fase de construcción.
 - [ ] Crear una dirección de email general para el proyecto (tests, notificaciones de soporte); tarea del propietario.
 - [ ] Landing page para presentar el producto (REQ-53).
@@ -29,12 +32,16 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 - [x] Repositorio de GitHub creado y subido (`main`, `develop`).
 - [x] Aplicar `docs/es/engineering/github-setup.md` (sección "Ahora").
 - [x] Agregar `docs` como status check obligatorio (`docs/es/engineering/github-setup.md`).
-- [ ] Agregar `pr-title` como status check obligatorio cuando el workflow se haya ejecutado (`docs/es/engineering/github-setup.md`).
+- [x] Agregar `pr-title` como status check obligatorio cuando el workflow se haya ejecutado (`docs/es/engineering/github-setup.md`).
 - [ ] Hacer revisar por un hablante nativo las columnas `nb` e `it` de `docs/es/glossary.md`.
 
 ## Registro
 
 <!-- Lo más reciente primero: ### YYYY-MM-DD · qué ocurrió -->
+
+### 2026-12-24
+- Primera revisión respondida: rol de camarero, vencimiento a 24 meses, emails promocionales y niveles en el MVP, pantallas del camarero mobile first (D-35 a D-38); 12 requerimientos acordados.
+- Preguntas nuevas Q-23 a Q-31; modelo de entrega por cliente en evaluación.
 
 ### 2026-12-20
 - Estructura del repositorio, inglés en todo, enfoque de i18n, docs de discovery, borradores de configuración y legales.

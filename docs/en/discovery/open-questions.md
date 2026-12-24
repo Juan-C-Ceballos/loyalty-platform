@@ -20,11 +20,20 @@ Status: `open` · `answered → D-NN`. Owner: who has to answer (`product` = pro
 | Q-12 | Must unredeemed points appear as a debt in the restaurant's accounting (deferred revenue), and do they affect VAT in Norway? It defines which reports the platform must offer | legal | open |
 | Q-13 | Legal entity of the provider: individual or company, and in which country? It signs the license agreement and the DPA | legal | open |
 | Q-14 | Identity provider for sign-in (D-17): managed service with EU data residency or self-hosted? Candidates in `engineering/security.md` | tech | answered → D-29 (review before production) |
-| Q-15 | Staff roles and permissions (D-18). Team proposal: three fixed roles with defined permissions (admin, location manager, cashier), each covering a separate area; the admin decides which roles each person has (one or several). Custom roles are not planned. **Pending modeling** with more domain knowledge | product | open |
+| Q-15 | Permissions of each staff role (D-18, D-35). The three roles are confirmed: admin, location manager and waiter; a person can have several. **Pending modeling**: what each role can do | product | open |
 | Q-16 | Subscription model: plans, limits (locations, customers), features per plan and custom adjustments by the platform administrator. **Pending modeling** | product | open |
-| Q-17 | Should organizations be able to send promotional emails to their customers? Requires marketing consent (GDPR). Not yet discussed with the product owner | product | open |
+| Q-17 | Should organizations be able to send promotional emails to their customers? Requires marketing consent (GDPR) | product | answered → D-37 |
 | Q-18 | Transactional email provider (sign-in codes, staff invitations, support), with EU data residency | tech | open |
-| Q-19 | Are customer tiers needed (for example, silver and gold levels with more benefits)? Proposed: not in the MVP (REQ-95) | product | open |
-| Q-20 | Partial data: the pilot location makes about 300 pizzas per day plus other dishes (estimate in `notes/2026-12-20-pilot-volume.md`). Still needed: do those include takeaway and delivery, how many tickets per day, and what share of diners is expected to join the club? It validates the scale (D-27) and the license customer quota (Q-07) | product | open |
+| Q-19 | Are customer tiers needed (for example, silver and gold levels with more benefits)? | product | answered → D-37 |
+| Q-20 | Volume of the pilot location: 100–115 diners per day in winter and 180–200 in summer; 5–10% expected to join. Estimate in `notes/2026-12-20-pilot-volume.md` | product | answered (2026-12-24) |
 | Q-21 | Design system: tokens missing for large radii, elevation shadows and warm neutral backgrounds (found while building prototype v2, which uses multiples of `--radius` and borders instead) | tech | answered → D-30 |
-| Q-22 | Default points expiry for new programs: after how many months, or never? Each program can change it (D-22) | product | open |
+| Q-22 | Default points expiry for new programs: after how many months, or never? Each program can change it (D-22) | product | answered → D-36 |
+| Q-23 | Delivery model: one shared platform, or one installation per customer on infrastructure the customer pays for? Comparison, recommendation and affected decisions in `business/delivery-model.md`. **Blocks** Q-03, Q-07 and Q-16 | product | open |
+| Q-24 | Maintenance contract: what it covers, how it is charged and what happens if the customer stops paying. Options in `business/delivery-model.md` | legal | open |
+| Q-25 | Customer tiers (REQ-95): how many, how a customer moves up (points, visits or spending), over what period, whether a tier can be lost, and which benefits each one has | product | open |
+| Q-26 | Integration with the pilot's current order system (REQ-90): which system it is, whether it has an API and what its administrator allows. **On hold** until the product owner speaks with that administrator | product | open |
+| Q-27 | Vipps at the pilot (REQ-97): to sign in, to pay, or to identify the customer and add the points when paying? | product | open |
+| Q-28 | The product owner commented on the multiple wallets of prototype v2; the content of the comment must be recovered. Related to Q-23: with one installation per customer, wallets of different customers do not share an app | product | open |
+| Q-29 | Waiter accounts (REQ-43): one shared account, or one per waiter linked to the number each already has in the order system? One per waiter is proposed: the audit log needs to know who did what (D-18) | product | open |
+| Q-30 | Reports (REQ-22, REQ-44): how often and by which channel the admin receives them, and where the advertising spend for ROAS comes from | product | open |
+| Q-31 | The pilot only needs Norwegian and English. Do Spanish and Italian stay as launch languages (D-03), or wait until a customer asks for them? | product | open |

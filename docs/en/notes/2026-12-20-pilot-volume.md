@@ -20,3 +20,16 @@ Conclusions:
 - The number of members can reach several hundred thousand: indexes and the cached balance per wallet are needed from the start.
 - The peak load is small for a single backend instance and one PostgreSQL database; no special infrastructure is needed.
 - Pending (Q-20): whether the 300 pizzas include takeaway and delivery (out of scope, REQ-93), the real number of tickets per day and the expected share of diners joining the club.
+
+## Update 2026-12-24
+
+The product owner gave real figures: **100–115 diners per day in winter and 180–200 in summer**. The 300 pizzas include delivery and takeaway, which are out of scope. Between **5% (moderate) and 10% (optimistic)** of the diners would join. These replace the table above:
+
+| Step | Assumption | Result |
+|---|---|---|
+| Diners per day, yearly average | Half the year at each level | ~150 |
+| Purchases per day | 2.5 diners per ticket | ~60 |
+| Members, one location | ~4 visits a year → ~13,500 distinct diners; 5–10% join | ~700–1,300 |
+| Members, 50 locations of this size | — | ~34,000–67,000 |
+
+The first estimate was several times too high. The D-27 target still covers this volume with margin.

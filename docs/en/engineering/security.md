@@ -12,7 +12,7 @@ Draft. To review before the first customer goes live.
 
 ## Staff
 - Email + password (min. 12 characters, checked against known leaked passwords) or Google, and **2FA mandatory for organization admins**.
-- **Denied by default** (D-18): every endpoint requires an explicit permission; roles are sets of permissions configured per organization (Q-15). An organization always keeps at least one admin. A cashier only sees their location.
+- **Denied by default** (D-18): every endpoint requires an explicit permission; roles are sets of permissions configured per organization (Q-15). An organization always keeps at least one admin. A waiter only sees their location.
 - Accounts are created by an admin; no public sign-up for staff.
 - Lockout after repeated failed sign-ins; staff sessions expire after inactivity.
 

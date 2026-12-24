@@ -4,4 +4,4 @@ Self-contained HTML pages for the product owner, one per review round (`YYYY-MM-
 
 | Date | Summary |
 |---|---|
-| [2026-12-20](2026-12-20.html) | First review, functional only: customer journey, how it works at the location, 5 questions, 17 features to confirm, glossary |
+| [2026-12-20](2026-12-20.html) | First review, functional only: customer journey, how it works at the location, 5 questions, 17 features to confirm, glossary. **Answered 2026-12-24**: [answers](../en/notes/2026-12-24-first-review-answers.md) |
