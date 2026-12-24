@@ -27,6 +27,20 @@ El mensaje común es siempre el mismo: local, número de ticket, monto, moneda, 
 | Su sistema puede llamar a una API | Envía el mensaje a la API de integración | Bajo para el proveedor; lo hace el otro sistema |
 | Usa un sistema nuevo con API | Se escribe un adaptador nuevo, que luego se reutiliza con otros clientes | Se cotiza aparte |
 
+## De un cliente a los demás
+Un adaptador se escribe una vez y viaja con el producto en todas las instalaciones, desactivado. Cada instalación activa los que necesita mediante su configuración:
+
+```yaml
+# Instalación del cliente 1
+integrations:
+  order-system-a: { enabled: true, locations: [centro, puerto] }
+# Instalación del cliente 2: misma versión del producto, nada activado
+integrations: {}
+```
+
+- El cliente que lo necesita primero paga su desarrollo; el contrato indica que el adaptador es propiedad del proveedor y puede ofrecerse a otros.
+- Excepción: si el sistema externo exige confidencialidad, su adaptador se guarda en un repositorio privado y se instala solo donde está autorizado.
+
 ## Reglas
 - Los adaptadores viven en el mismo código, están desactivados por defecto y se activan por local, con sus credenciales en variables de entorno.
 - Un adaptador solo traduce. Los puntos, los niveles y el vencimiento los calcula siempre el núcleo.
@@ -44,5 +58,6 @@ Objetivo: sumar los puntos cuando el cliente paga con Vipps. Según la documenta
 
 Consecuencias:
 - Vipps depende de la integración con el sistema de comandas del piloto (Q-26); no es un atajo para evitarla.
-- Vincular un pago con un miembro probablemente requiera el número de teléfono, que hoy no se recolecta (D-34). Sería opcional y con consentimiento.
+- El flujo de Vipps vincula un pago con un miembro por el número de teléfono. El equipo prefiere no identificar cuentas por teléfono; a lo sumo sería un dato opcional, y no se recolecta hasta que tenga un uso definido (D-34, GDPR).
+- Alternativa sin teléfono: al cerrar la mesa, el sistema de comandas envía el consumo y el cliente escanea su código QR, sea cual sea el medio de pago. Requiere un escaneo, pero también funciona con tarjeta y efectivo.
 - A confirmar con Vipps: disponibilidad del flujo de fidelización en Noruega y condiciones para un proveedor externo.

@@ -27,6 +27,20 @@ The common message is always the same: location, receipt number, amount, currenc
 | Its system can call an API | It sends the message to the integration API | Low for the provider; done by the other system |
 | Uses a new system with an API | A new adapter is written; it is then reused with other customers | Quoted separately |
 
+## From one customer to the rest
+An adapter is written once and ships with the product in every installation, switched off. Each installation enables the ones it needs through its configuration:
+
+```yaml
+# Installation of customer 1
+integrations:
+  order-system-a: { enabled: true, locations: [centro, puerto] }
+# Installation of customer 2: same version of the product, nothing enabled
+integrations: {}
+```
+
+- The customer who needs it first pays for its development; the contract states that the adapter belongs to the provider and can be offered to others.
+- Exception: if the external system requires confidentiality, its adapter is kept in a private repository and installed only where it is authorized.
+
 ## Rules
 - Adapters live in the same code base, are off by default and are enabled per location, with their credentials in environment variables.
 - An adapter only translates. Points, tiers and expiry are always calculated by the core.
@@ -44,5 +58,6 @@ Goal: add the points when the customer pays with Vipps. From the public document
 
 Consequences:
 - Vipps depends on the integration with the order system of the pilot (Q-26); it is not a shortcut around it.
-- Linking a payment to a member probably needs the phone number, which is not collected today (D-34). It would be optional and require consent.
+- The Vipps flow links a payment to a member by phone number. The team prefers not to identify accounts by phone; at most it would be an optional field, and it is not collected until it has a defined use (D-34, GDPR).
+- Alternative without a phone number: when the table is closed, the order system sends the purchase and the customer scans its QR code, whatever the payment method. It requires a scan, but it also works for cards and cash.
 - To confirm with Vipps: availability of the loyalty flow in Norway and conditions for a third-party provider.
