@@ -13,11 +13,11 @@ A customer loyalty platform for restaurants, sold as a **license**. End customer
 ## Principles
 - **License, not custom development**: everything that varies is configuration ([`configuration.md`](configuration.md)).
 - **Multi-market**: Norway first (Norwegian/English, NOK, GDPR), more languages and currencies without code changes.
-- **Dine-in only**, no POS integration in the MVP: the cashier enters the amount.
+- **Dine-in only**, no POS integration in the MVP: the waiter enters the amount.
 - **Web only**: installable PWA, no app stores.
 
 ## Main flows
-1. **Earn**: cashier enters the amount → single-use QR code that expires in minutes → customer scans it → points credited.
-2. **Redeem**: customer picks a reward → time-limited redemption code → cashier validates it → points and stock deducted.
+1. **Earn**: waiter enters the amount → single-use QR code that expires in minutes → customer scans it → points credited.
+2. **Redeem**: customer picks a reward → time-limited redemption code → waiter validates it → points and stock deducted.
 
 What the system must do, item by item: [`../discovery/requirements.md`](../discovery/requirements.md).

@@ -19,7 +19,7 @@ Repository: https://github.com/Juan-C-Ceballos/loyalty-platform (public, D-08). 
 - [x] Add `docs` as a required status check to both rulesets, and "require branches to be up to date".
 
 ## After the first run of the `pr-title` workflow
-- [ ] Add `pr-title` as a required status check to both rulesets.
+- [x] Add `pr-title` as a required status check to both rulesets.
 
 ## When the first workflows exist (build phase)
 - [ ] Add the required status checks (`frontend`, `backend`, `e2e-smoke`) to both rulesets, and "require branches to be up to date".

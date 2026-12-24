@@ -107,3 +107,39 @@ Local is never production, and real data never leaves production.
 
 ### D-29 · Keycloak as identity provider, reviewed before production
 2026-12-20. Answers Q-14 for now. Development and the first stages use Keycloak: a container next to PostgreSQL, with its configuration (realm, applications, roles, Google sign-in) versioned in the repository. Before going to production the choice is reviewed: keep Keycloak (and operate it) or move to a managed service, comparing real prices for the expected monthly active users. The design keeps that migration possible (`engineering/security.md`, "Changing the identity provider").
+
+### D-30 · Brand tokens v0.1
+2026-12-20. Answers Q-21. The first palette was rejected. v0.1 adopts warm neutrals (off-white and sand backgrounds), a sage primary and a terracotta secondary for the platform, large radii (`--radius-lg`, `--radius-xl`) and two shadow levels. Each points transaction type gets its own color (earn, redeem, expire, adjust), always together with an icon and a label. Scrollbars are thin and use the primary color. Every pair passes 4.5:1 in both themes. Still provisional until the design system.
+
+### D-31 · Collapsible sidebar navigation
+2026-12-20. Every web panel (till, organization dashboard, platform backoffice) uses a sidebar that collapses to icons; the choice is remembered. The customer app uses a bottom navigation with a central scan button on phones and the same collapsible sidebar from the `md` breakpoint.
+
+### D-32 · Stacked wallets and active wallet theme
+2026-12-20. In the customer app the wallets are stacked cards; switching brings the next one to the front. The theme of the organization that owns the active wallet applies to the whole app: primary and secondary colors, logo and a subtle background tint derived from the primary color.
+
+### D-33 · Default earning rate: 1 point per 10 currency units
+2026-12-20. Answers Q-05. New programs earn 1 point for every 10 units of the organization's currency (1 point per 10 NOK in Norway). Each organization can change it per program.
+
+### D-34 · Customer sign-in by email, no SMS
+2026-12-20. Answers Q-08. Customers sign in with a one-time code sent by email, or with Google. No SMS: it adds a cost per message and a phone number is not needed. The phone is not collected.
+
+### D-35 · Staff roles: admin, location manager and waiter
+2026-12-24. The product owner confirms that three roles are enough, and that the person who deals with the customer is the **waiter**. `waiter` replaces `cashier` everywhere. The exact permissions of each role stay open (Q-15).
+
+### D-36 · Default points expiry: 24 months
+2026-12-24. Answers Q-22. New programs start with a 24-month expiry; the product owner also considers 18. Each program can change it (D-22).
+
+### D-37 · Promotional emails and customer tiers in the MVP
+2026-12-24. Answers Q-17 and Q-19: the product owner wants both from the start. Promotional emails go only to customers who gave marketing consent, and every email allows unsubscribing (GDPR). The rules of the tiers are open (Q-25). Automatic promotions such as double points stay out of the MVP (REQ-92).
+
+### D-38 · Waiter screens are mobile first
+2026-12-24. At the pilot, the waiter does everything on a single mobile device. The screens to add points and validate redemptions are designed for a phone first. Extends D-15 and D-31, which placed them on a tablet or desktop panel; managers and admins keep the web panel.
+
+### D-39 · Vipps to add points when paying
+2026-12-24. Answers Q-27. The purpose of the Vipps integration is to add the points when the customer pays, not to sign in. It stays out of the MVP: it depends on the integration with the order system (Q-26). Findings in `architecture/integrations.md`.
+
+### D-40 · One account per waiter
+2026-12-24. Answers Q-29. Each waiter has their own account, so every action is attributed to a person in the audit log. The account can store the number the waiter has in the order system.
+
+### D-41 · The four launch languages are kept
+2026-12-24. Answers Q-31. Confirms D-03: `en`, `nb`, `es` and `it` from the start. Each organization enables the ones it needs; the pilot enables Norwegian and English.

@@ -1,6 +1,16 @@
-# Prototipo (Claude Design)
+# Prototipo
 
 [English](../../en/design/prototype.md) · **Español**
+
+## Versión 2 (vigente)
+
+`design/prototype/v2/index.html`: un prototipo HTML autocontenido y navegable que refleja las decisiones D-14 a D-32. Se abre en un navegador; no necesita servidor.
+
+- **Vistas**: app del cliente en un marco de teléfono (ingreso con código o Google, inicio con billeteras apiladas que rotan y cambian el tema de la app, escaneo, puntos ganados, recompensas, código de canje, movimientos con un color por tipo, perfil) y dos paneles web con barra lateral compactable: panel del local y la organización (caja con teclado numérico y QR para el cliente, validación de canjes, personal con roles fijos, programas y locales, tema con control de contraste, reportes) y backoffice de la plataforma (organizaciones y ajustes de planes).
+- **Muestra**: solo tokens de la marca, el tema de una organización de ejemplo sobre la marca de la plataforma, temas claro y oscuro, español e inglés mediante un diccionario de i18n, skeleton loading, animaciones que respetan el movimiento reducido y mensajes de estado con ícono y texto.
+- **Límites**: datos ficticios; los códigos QR son ilustrativos y no se pueden escanear.
+
+## Versión 1 (mock de Claude Design, histórico)
 
 `loyalty-club-mock.html` es el export original, un único archivo HTML empaquetado (~1.5 MB). Se abre en un navegador para ver las pantallas. Usa un grupo de ejemplo inventado, "Grupo Fuoco".
 

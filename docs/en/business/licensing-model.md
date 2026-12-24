@@ -12,7 +12,7 @@ Draft to analyze how the product is sold. Open question Q-07. Prices in the orga
 | By active customers | Aligned with the value delivered | Hard for the restaurant to forecast |
 
 ## Why customers can be part of the price
-The number of customers is hard to estimate in advance, but it drives the provider's variable costs (emails and SMS, storage, support) and reflects the value the restaurant receives. A common approach combines both: a fixed monthly price per location with a quota of active customers included, and an extra block when the quota is exceeded. The subscription model is pending (Q-16).
+The number of customers is hard to estimate in advance, but it drives the provider's variable costs (emails, storage, support) and reflects the value the restaurant receives. A common approach combines both: a fixed monthly price per location with a quota of active customers included, and an extra block when the quota is exceeded. The subscription model is pending (Q-16).
 
 ## What could differentiate the plans
 - Number of locations / brands.
@@ -23,6 +23,6 @@ The number of customers is hard to estimate in advance, but it drives the provid
 
 ## Costs to cover
 - Hosting and database (EU/EEA region).
-- Sending sign-in codes (email / SMS).
+- Sending sign-in codes by email (D-34).
 - Support.
 - Translation of new languages.

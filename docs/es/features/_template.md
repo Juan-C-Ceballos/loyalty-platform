@@ -4,7 +4,7 @@
 
 - **Estado**: draft
 - **Requerimientos**: REQ-…
-- **Roles**: cliente / cajero / encargado de local / admin de organización
+- **Roles**: cliente / camarero / encargado de local / admin de organización
 
 ## Objetivo
 Una o dos oraciones: quién lo necesita y por qué.

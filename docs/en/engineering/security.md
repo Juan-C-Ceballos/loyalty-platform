@@ -5,14 +5,14 @@
 Draft. To review before the first customer goes live.
 
 ## Customers (end users)
-- **Passwordless sign-in** through the identity provider (D-17): one-time code by email or SMS (Q-08), or Google. 6 digits, valid 10 minutes, single use, max 5 attempts, then a new code is needed.
-- **Rate limiting** on code requests per email/phone and per IP.
+- **Passwordless sign-in** through the identity provider (D-17): one-time code by email (D-34), or Google. 6 digits, valid 10 minutes, single use, max 5 attempts, then a new code is needed.
+- **Rate limiting** on code requests per email and per IP.
 - **Sessions**: short-lived access token + refresh token in an `HttpOnly`, `Secure`, `SameSite` cookie. Sign out revokes the refresh token.
-- **Data**: only email or phone, name (optional) and preferred language. Export and delete account from the app (GDPR); deletion anonymizes the customer without touching the ledger.
+- **Data**: only email, name (optional) and preferred language; no phone number (D-34). Export and delete account from the app (GDPR); deletion anonymizes the customer without touching the ledger.
 
 ## Staff
 - Email + password (min. 12 characters, checked against known leaked passwords) or Google, and **2FA mandatory for organization admins**.
-- **Denied by default** (D-18): every endpoint requires an explicit permission; roles are sets of permissions configured per organization (Q-15). An organization always keeps at least one admin. A cashier only sees their location.
+- **Denied by default** (D-18): every endpoint requires an explicit permission; roles are sets of permissions configured per organization (Q-15). An organization always keeps at least one admin. A waiter only sees their location.
 - Accounts are created by an admin; no public sign-up for staff.
 - Lockout after repeated failed sign-ins; staff sessions expire after inactivity.
 

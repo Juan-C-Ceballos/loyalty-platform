@@ -16,7 +16,11 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 ## Next steps
 
 - [ ] **Next: design system.** Inputs: `docs/en/design/inspiration.md`, D-15 and REQ-60 to REQ-66; the owner provides the remaining interface features. From them, define components, screens and final tokens in `docs/en/design/design-system.md` (replaces the v0 tokens of `brand.md`).
-- [ ] Review `requirements.md` and `open-questions.md` with the product owner (new: Q-13 to Q-19, REQ-43 to REQ-53, REQ-67).
+- [x] First review sent and answered (`notes/2026-12-24-first-review-answers.md`).
+- [ ] **Decide the delivery model** (Q-23, `business/delivery-model.md`): it affects wallets, backoffice, hosting and price.
+- [ ] Second round with the product owner: wallets (Q-28), tiers (Q-25), reports (Q-30).
+- [ ] Redesign the waiter screens for a phone in the prototype (D-38), with the feedback on wallets.
+- [ ] On hold: order system of the pilot (Q-26), until its administrator is consulted.
 - [ ] **Pending modeling**: staff roles and permissions (Q-15) and subscription plans (Q-16), before the build phase.
 - [ ] Create a general email address for the project (tests, support notifications); owner task.
 - [ ] Landing page to present the product (REQ-53).
@@ -24,16 +28,20 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - [x] Identity provider: Keycloak for now (D-29).
 - [ ] **Before production**: review the identity provider with real prices (keep Keycloak or migrate, D-29).
 - [ ] Answer Q-03 (hosting) before the build phase. Deployment detail (containers, environments) is designed with the first build stage, which deploys a minimal skeleton to staging; it is not left for the end.
-- [ ] Choose a product name (Q-01).
+- [ ] Choose a product name (Q-01, deferred).
 - [x] GitHub repository created and pushed (`main`, `develop`).
 - [x] Apply `docs/en/engineering/github-setup.md` ("Now" section).
 - [x] Add `docs` as a required status check (`docs/en/engineering/github-setup.md`).
-- [ ] Add `pr-title` as a required status check once the workflow has run (`docs/en/engineering/github-setup.md`).
+- [x] Add `pr-title` as a required status check once the workflow has run (`docs/en/engineering/github-setup.md`).
 - [ ] Have a native speaker review the `nb` and `it` columns of `docs/en/glossary.md`.
 
 ## Log
 
 <!-- Most recent first: ### YYYY-MM-DD · what happened -->
+
+### 2026-12-24
+- First review answered: waiter role, 24-month expiry, promotional emails and tiers in the MVP, mobile-first waiter screens (D-35 to D-38); 12 requirements agreed.
+- New questions Q-23 to Q-31; delivery model per customer under review. Q-27, Q-29 and Q-31 answered (D-39 to D-41); integrations proposal.
 
 ### 2026-12-20
 - Repository structure, English everywhere, i18n approach, discovery docs, configuration and legal drafts.
@@ -43,4 +51,4 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - Brand guide with v0 tokens and `brand` skill (D-14); design system scheduled as the next step.
 - Interface quality rules (D-15, REQ-60 to REQ-66), motion and breakpoint tokens, inspiration analysis.
 - Generated changelog with git-cliff and `pr-title` check (D-16).
-- Discovery round 2: sign-in, authorization, environments, API contract, idempotency, themes, wallets, factories, scale (D-17 to D-27; Q-04 and Q-09 answered). Backend: Spring Boot (D-28). Pilot volume estimate (`notes/2026-12-20-pilot-volume.md`). Identity provider: Keycloak, reviewed before production (D-29).
+- Discovery round 2: sign-in, authorization, environments, API contract, idempotency, themes, wallets, factories, scale (D-17 to D-27; Q-04 and Q-09 answered). Backend: Spring Boot (D-28). Pilot volume estimate (`notes/2026-12-20-pilot-volume.md`). Identity provider: Keycloak, reviewed before production (D-29). Entity map, prototype v2 and first review page; feedback round: brand v0.1, sidebar, stacked wallets, fixed roles proposal (D-30 to D-32). Answers: 1 point per 10 (D-33), email sign-in without SMS (D-34); Q-01 and Q-07 deferred.

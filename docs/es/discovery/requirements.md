@@ -8,34 +8,36 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 
 | ID | Requerimiento | Estado |
 |---|---|---|
-| REQ-01 | Los clientes se registran e inician sesión con un código de un solo uso (email o teléfono, Q-08) o con Google, sin contraseña (D-17) | draft |
-| REQ-02 | Los clientes ganan puntos escaneando un código QR de un solo uso generado para su compra | draft |
-| REQ-03 | Los clientes ven su saldo por programa, el avance hacia la próxima recompensa y su historial de transacciones | draft |
-| REQ-04 | Los clientes navegan las recompensas por local y categoría | draft |
-| REQ-05 | Los clientes piden una recompensa y reciben un código de canje con vencimiento | draft |
-| REQ-06 | Los clientes eligen el idioma de la app entre los habilitados por la organización | draft |
-| REQ-07 | Los clientes pueden exportar y borrar sus datos | draft |
+| REQ-01 | Los clientes se registran e inician sesión con un código de un solo uso enviado por email o con Google, sin contraseña (D-17, D-34) | agreed |
+| REQ-02 | Los clientes ganan puntos escaneando un código QR de un solo uso generado para su compra | agreed |
+| REQ-03 | Los clientes ven su saldo por programa, el avance hacia la próxima recompensa y su historial de transacciones | agreed |
+| REQ-04 | Los clientes navegan las recompensas por local y categoría | agreed |
+| REQ-05 | Los clientes piden una recompensa y reciben un código de canje con vencimiento | agreed |
+| REQ-06 | Los clientes eligen el idioma de la app entre los habilitados por la organización (el piloto habilita noruego e inglés) | agreed |
+| REQ-07 | Los clientes pueden exportar y borrar sus datos | agreed |
+| REQ-95 | Los clientes tienen un nivel con sus propios beneficios (D-37, Q-25) | draft |
 
 ## Personal
 
 | ID | Requerimiento | Estado |
 |---|---|---|
-| REQ-20 | El cajero ingresa el monto y el número de ticket y obtiene un código QR de compra | draft |
-| REQ-21 | El cajero valida códigos de canje | draft |
-| REQ-22 | El cajero ve las transacciones del día de su local | draft |
+| REQ-20 | El camarero obtiene el código QR de compra desde un teléfono. El product owner pide que el monto llegue del sistema de comandas al cerrar la mesa (Q-26); sin esa integración, el camarero ingresa el monto y el número de ticket | draft |
+| REQ-21 | El camarero valida códigos de canje | agreed |
+| REQ-22 | El camarero ve las transacciones del día de su local, y el administrador recibe reportes frecuentes (Q-30) | draft |
 
 ## Admin de la organización
 
 | ID | Requerimiento | Estado |
 |---|---|---|
-| REQ-40 | Gestionar marcas y locales | draft |
-| REQ-41 | Configurar el programa: ver [`../product/configuration.md`](../product/configuration.md) | draft |
-| REQ-42 | Gestionar recompensas (costo en puntos, stock, vigencia, traducciones) | draft |
-| REQ-43 | Invitar o crear usuarios del personal y asignarles roles; una organización siempre conserva al menos un admin (D-18) | draft |
-| REQ-44 | Reportes a nivel de organización y de local: puntos emitidos, canjeados y pendientes, clientes activos | draft |
-| REQ-45 | Configurar los roles y sus permisos (Q-15) | draft |
-| REQ-46 | Asignar locales a programas: los puntos de un programa se usan solo en sus locales (D-25) | draft |
-| REQ-47 | Configurar el tema: habilitar el tema oscuro y definir los colores de la marca (D-24) | draft |
+| REQ-40 | Gestionar marcas y locales, con asesoramiento del proveedor durante la puesta en marcha | draft |
+| REQ-41 | Configurar el programa, con asesoramiento del proveedor durante la puesta en marcha: ver [`../product/configuration.md`](../product/configuration.md) | draft |
+| REQ-42 | Gestionar recompensas (costo en puntos, stock, vigencia, traducciones) | agreed |
+| REQ-43 | Invitar o crear usuarios del personal y asignarles roles; una organización siempre conserva al menos un admin (D-18). Cada camarero tiene su propia cuenta, que puede guardar su número en el sistema de comandas (D-40) | draft |
+| REQ-44 | Reportes a nivel de organización y de local: puntos emitidos, canjeados y pendientes, clientes activos, costo de las recompensas, nuevos clientes frecuentes, tiempo promedio hasta el canje y ROAS (Q-30) | draft |
+| REQ-45 | Asignar a cada usuario del personal uno o más roles fijos (administrador, gerente del local, camarero), por local cuando corresponda (D-35, Q-15) | draft |
+| REQ-46 | Asignar locales a programas: los puntos de un programa se usan solo en sus locales (D-25) | agreed |
+| REQ-47 | Configurar el tema: habilitar el tema oscuro y definir los colores de la marca (D-24) | agreed |
+| REQ-94 | Enviar emails promocionales a los clientes que dieron su consentimiento de marketing, con opción de baja en cada email (D-37) | agreed |
 
 ## Administrador de la plataforma
 
@@ -50,7 +52,7 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 
 | ID | Requerimiento | Estado |
 |---|---|---|
-| REQ-60 | La app es responsiva: mobile first para clientes, tablet y escritorio para el staff (D-15) | agreed |
+| REQ-60 | La app es responsiva: mobile first para clientes y camareros, tablet y escritorio para gerentes y administradores (D-15, D-38) | agreed |
 | REQ-61 | Sin colores, tamaños ni duraciones escritos a mano: solo tokens de diseño (D-14) | agreed |
 | REQ-62 | Sin texto visible escrito a mano: solo claves de i18n en `en`, `nb`, `es`, `it` (D-03) | agreed |
 | REQ-63 | Transiciones suaves que respetan `prefers-reduced-motion` (D-15) | agreed |
@@ -63,10 +65,9 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 
 | ID | Requerimiento | Estado |
 |---|---|---|
-| REQ-90 | Integración con el POS | later |
+| REQ-90 | Integración con el sistema de comandas o POS; para el piloto, ver Q-26 | later |
 | REQ-91 | Liquidación entre locales de distintos dueños | later |
 | REQ-92 | Promociones ("puntos dobles los martes") | later |
 | REQ-93 | Delivery / take away | later |
-| REQ-94 | Emails promocionales a los clientes (Q-17) | later |
-| REQ-95 | Niveles de cliente (Q-19) | later |
 | REQ-96 | Traducción automática sugerida de los textos del tenant a los demás idiomas habilitados | later |
+| REQ-97 | Sumar los puntos cuando el cliente paga con Vipps (D-39); depende de REQ-90 | later |

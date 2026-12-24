@@ -2,7 +2,7 @@
 
 **English** · [Español](../../es/design/brand.md)
 
-Visual identity of the platform. **Provisional (v0)** until the design system is defined (see `plan.md`); the product name and logo depend on Q-01. Every HTML page and every screen uses these tokens, never hard-coded values (D-14).
+Visual identity of the platform. **Provisional (v0.1, D-30: warm neutrals, large radii, shadows and transaction colors)** until the design system is defined (see `plan.md`); the product name and logo depend on Q-01. Every HTML page and every screen uses these tokens, never hard-coded values (D-14).
 
 ## Two layers
 
@@ -16,25 +16,32 @@ flowchart TD
 - **Platform brand**: the product's own look. Used as is in the staff dashboard, review pages and documentation.
 - **Tenant theme**: each organization sets its logo, its primary and secondary colors and whether customers can switch to the dark theme (`docs/en/product/configuration.md`, D-24). It only overrides `--color-primary`, `--color-secondary` and their `--color-on-*` pairs in the customer app. The rest of the tokens stay fixed, so every restaurant gets a consistent, accessible app.
 - A tenant color is accepted only if its contrast with its `--color-on-*` pair reaches 4.5:1 in both themes; otherwise the platform computes an adjusted variant.
+- **Active wallet theme** (D-32): in the customer app, the theme of the organization that owns the active wallet applies; the background takes a subtle tint of its primary color (`color-mix`), so switching wallets visibly changes the app.
 - **Themes**: light by default; the dark theme is applied with `data-theme="dark"` on the root element and follows the system preference until the customer chooses.
 
-## Tokens (v0)
+## Tokens (v0.1)
 
 ```css
 :root {
   /* Colors */
-  --color-primary: #0F766E;      /* tenant-overridable */
+  --color-primary: #4A6741;      /* tenant-overridable */
   --color-on-primary: #FFFFFF;   /* tenant-overridable */
-  --color-secondary: #9A3412;    /* tenant-overridable */
+  --color-secondary: #A8431F;    /* tenant-overridable */
   --color-on-secondary: #FFFFFF; /* tenant-overridable */
-  --color-text: #1F2328;
-  --color-text-muted: #59636E;
-  --color-bg: #FFFFFF;
-  --color-surface: #F6F7F9;
-  --color-border: #D0D7DE;
-  --color-success: #067647;
-  --color-warning: #B54708;
+  --color-text: #2A2420;
+  --color-text-muted: #6B6058;
+  --color-bg: #FFFDFA;
+  --color-surface: #F6F1EA;
+  --color-border: #E2D8CC;
+  --color-success: #1F7A4D;
+  --color-warning: #A15C07;
   --color-danger: #B42318;
+
+  /* Points transaction types (D-30): always shown with an icon and a label too */
+  --color-earn: #1F7A4D;
+  --color-redeem: #6D4AB8;
+  --color-expire: #756A60;
+  --color-adjust: #2F5FA7;
 
   /* Typography */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -44,11 +51,15 @@ flowchart TD
   --font-size-xl: 1.75rem;
   --line-height: 1.5;
 
-  /* Spacing (4 px base), radius, focus */
+  /* Spacing (4 px base), radius, elevation, focus */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
   --space-4: 16px; --space-6: 24px; --space-8: 32px;
   --radius: 8px;
-  --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.4);
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --shadow-1: 0 1px 3px rgba(42, 36, 32, 0.08);
+  --shadow-2: 0 8px 24px rgba(42, 36, 32, 0.12);
+  --focus-ring: 0 0 0 3px rgba(74, 103, 65, 0.4);
 
   /* Motion */
   --duration-fast: 150ms;
@@ -58,18 +69,25 @@ flowchart TD
 }
 
 [data-theme="dark"] {
-  --color-primary: #5EC4B6;
-  --color-on-primary: #0B1F1C;
-  --color-secondary: #FDBA74;
-  --color-on-secondary: #1F1206;
-  --color-text: #E8EAED;
-  --color-text-muted: #A8B0B9;
-  --color-bg: #14171A;
-  --color-surface: #1E2227;
-  --color-border: #3A414A;
-  --color-success: #4ADE80;
-  --color-warning: #FBBF24;
-  --color-danger: #F87171;
+  --color-primary: #A9C79B;
+  --color-on-primary: #15210F;
+  --color-secondary: #F2A07B;
+  --color-on-secondary: #2B1207;
+  --color-text: #F2ECE4;
+  --color-text-muted: #B8AEA3;
+  --color-bg: #1A1714;
+  --color-surface: #24201C;
+  --color-border: #3D362F;
+  --color-success: #6FD39B;
+  --color-warning: #F2C14E;
+  --color-danger: #F38B7E;
+  --color-earn: #6FD39B;
+  --color-redeem: #B9A2F0;
+  --color-expire: #B8AEA3;
+  --color-adjust: #8FB4EE;
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --focus-ring: 0 0 0 3px rgba(169, 199, 155, 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -96,3 +114,7 @@ Mobile first: base styles target phones and these minimum widths add layout. CSS
 - **Loading**: skeletons with the final layout, never a blank screen or a lone spinner (D-15).
 - **Icons**: one outline icon set (chosen in the design system); no emoji as icons.
 - **Diagrams**: Mermaid with its default theme (D-12).
+- **Points transactions**: each type has its own color, icon and label (earn, redeem, expire, adjust); tinted backgrounds are derived with `color-mix`, never new hex values (D-30).
+- **Scrollbars**: thin, using `--color-primary` on a transparent track, so they follow the organization's theme (D-30).
+- **Navigation** (D-31): every web panel uses a collapsible sidebar (full labels or icons only, the choice is remembered); the customer app uses a bottom navigation with a central scan button on phones and the collapsible sidebar from `md`.
+- **Wallets** (D-32): shown as stacked cards; the active one is in front and the others peek behind it; switching moves the next card forward with a short transition.

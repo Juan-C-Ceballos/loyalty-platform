@@ -107,3 +107,39 @@ Local nunca es producción, y los datos reales nunca salen de producción.
 
 ### D-29 · Keycloak como proveedor de identidad, con revisión antes de producción
 2026-12-20. Responde Q-14 por ahora. El desarrollo y las primeras etapas usan Keycloak: un contenedor junto a PostgreSQL, con su configuración (realm, aplicaciones, roles, inicio de sesión con Google) versionada en el repositorio. Antes de pasar a producción se revisa la elección: mantener Keycloak (y operarlo) o pasar a un servicio gestionado, comparando precios reales para los usuarios activos mensuales esperados. El diseño mantiene posible esa migración (`engineering/security.md`, "Cambio de proveedor de identidad").
+
+### D-30 · Tokens de marca v0.1
+2026-12-20. Responde Q-21. La primera paleta fue descartada. La v0.1 adopta neutros cálidos (fondos blanco roto y arena), un principal verde salvia y un secundario terracota para la plataforma, radios grandes (`--radius-lg`, `--radius-xl`) y dos niveles de sombra. Cada tipo de movimiento de puntos tiene su propio color (puntos ganados, canje, vencimiento, ajuste), siempre junto con un ícono y una etiqueta. Las barras de desplazamiento son finas y usan el color principal. Todos los pares superan 4,5:1 en ambos temas. Sigue siendo provisoria hasta el design system.
+
+### D-31 · Navegación con barra lateral compactable
+2026-12-20. Todo panel web (caja, panel de la organización, backoffice de la plataforma) usa una barra lateral que se compacta a íconos; la elección se recuerda. La app del cliente usa navegación inferior con un botón central de escaneo en teléfonos y la misma barra lateral compactable desde el breakpoint `md`.
+
+### D-32 · Billeteras apiladas y tema de la billetera activa
+2026-12-20. En la app del cliente las billeteras son tarjetas apiladas; al cambiar, la siguiente pasa al frente. El tema de la organización dueña de la billetera activa se aplica a toda la app: colores principal y secundario, logo y un tinte sutil de fondo derivado del color principal.
+
+### D-33 · Tasa de acumulación por defecto: 1 punto cada 10 unidades de moneda
+2026-12-20. Responde Q-05. Los programas nuevos otorgan 1 punto cada 10 unidades de la moneda de la organización (1 punto cada 10 NOK en Noruega). Cada organización puede cambiarla por programa.
+
+### D-34 · Ingreso de clientes por email, sin SMS
+2026-12-20. Responde Q-08. Los clientes ingresan con un código de un solo uso enviado por email, o con Google. Sin SMS: agrega un costo por mensaje y el número de teléfono no es necesario. El teléfono no se recolecta.
+
+### D-35 · Roles del personal: administrador, gerente del local y camarero
+2026-12-24. El product owner confirma que tres roles alcanzan y que quien trata con el cliente es el **camarero**. `waiter` reemplaza a `cashier` en todas partes. Los permisos exactos de cada rol siguen abiertos (Q-15).
+
+### D-36 · Vencimiento por defecto de los puntos: 24 meses
+2026-12-24. Responde Q-22. Los programas nuevos comienzan con un vencimiento de 24 meses; el product owner también considera 18. Cada programa puede cambiarlo (D-22).
+
+### D-37 · Emails promocionales y niveles de cliente en el MVP
+2026-12-24. Responde Q-17 y Q-19: el product owner quiere ambos desde el inicio. Los emails promocionales se envían solo a clientes que dieron su consentimiento de marketing, y todo email permite darse de baja (GDPR). Las reglas de los niveles están abiertas (Q-25). Las promociones automáticas, como los puntos dobles, siguen fuera del MVP (REQ-92).
+
+### D-38 · Pantallas del camarero, mobile first
+2026-12-24. En el piloto, el camarero hace todo en un único dispositivo móvil. Las pantallas para sumar puntos y validar canjes se diseñan primero para teléfono. Amplía D-15 y D-31, que las ubicaban en un panel para tablet o escritorio; gerentes y administradores conservan el panel web.
+
+### D-39 · Vipps para sumar puntos al pagar
+2026-12-24. Responde Q-27. El propósito de la integración con Vipps es sumar los puntos cuando el cliente paga, no iniciar sesión. Queda fuera del MVP: depende de la integración con el sistema de comandas (Q-26). Hallazgos en `architecture/integrations.md`.
+
+### D-40 · Una cuenta por camarero
+2026-12-24. Responde Q-29. Cada camarero tiene su propia cuenta, así cada acción queda atribuida a una persona en el audit log. La cuenta puede guardar el número que el camarero tiene en el sistema de comandas.
+
+### D-41 · Se mantienen los cuatro idiomas de lanzamiento
+2026-12-24. Responde Q-31. Confirma D-03: `en`, `nb`, `es` e `it` desde el inicio. Cada organización habilita los que necesita; el piloto habilita noruego e inglés.
