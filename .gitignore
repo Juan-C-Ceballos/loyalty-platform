@@ -35,4 +35,5 @@ Thumbs.db
 
 # Claude Code: per-machine local configuration
 .claude/settings.local.json
+CLAUDE.local.md
 .claude/launch.json

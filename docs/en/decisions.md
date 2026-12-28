@@ -218,3 +218,6 @@ A customer who scans or claims a purchase of a program not joined yet is asked t
 
 ### D-59 · Only the admin creates locations and programs
 2026-12-28. Answers part of Q-15. The organization admin creates and edits locations and programs from the panel, without approval from the provider. The location manager and the waiter cannot. A program without locations is not shown to customers. When a location moves to another program, the points already issued stay in the previous one. Whether a subscription plan limits the number of locations is still open (Q-16).
+
+### D-60 · Collaborator roles in the repository
+2026-12-28. Each copy of the repository has a role. `product` is for people who define the product and do not write code: Claude talks without git terms, handles saving and sending for review, and can change only documentation and prototypes. `developer` has full access. The role is stored on each computer, never in the repository. The permissions prevent accidents; the barrier is the pull request on GitHub, merged by the owner (`engineering/collaborator-roles.md`).

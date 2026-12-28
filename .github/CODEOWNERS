@@ -1,0 +1,10 @@
+# Paths whose changes ask the repository owner for a review. Docs and design do not.
+# The approval is mandatory only if "Require review from Code Owners" is on (optional): docs/en/engineering/github-setup.md
+/frontend/ @Juan-C-Ceballos
+/backend/  @Juan-C-Ceballos
+/infra/    @Juan-C-Ceballos
+/scripts/  @Juan-C-Ceballos
+/.github/  @Juan-C-Ceballos
+/.claude/  @Juan-C-Ceballos
+/CLAUDE.md @Juan-C-Ceballos
+/.gitignore @Juan-C-Ceballos

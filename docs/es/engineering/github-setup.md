@@ -21,6 +21,13 @@ Repositorio: https://github.com/Juan-C-Ceballos/loyalty-platform (público, D-08
 ## Después de la primera ejecución del workflow `pr-title`
 - [x] Agregar `pr-title` como status check obligatorio a los dos rulesets.
 
+## Cuando se suma una segunda persona (D-60)
+- [ ] **Collaborators**: invitar a la persona. En un repositorio personal, todos los colaboradores pueden escribir.
+
+Opcional, a decidir cuando empiece la fase de build (antes no hay código del producto que proteger). Hasta entonces, por acuerdo, el dueño mergea todos los pull requests:
+- [ ] Rulesets `develop` y `main`: activar **Require review from Code Owners** (`.github/CODEOWNERS`). La documentación y los prototipos no necesitan esa aprobación.
+- [ ] En los mismos rulesets, agregar **Repository admin** a la bypass list, en modo **For pull requests only**. GitHub no permite aprobar un pull request propio, así que sin esto el dueño no podría mergear su propio código.
+
 ## Cuando existan los primeros workflows (fase de build)
 - [ ] Agregar los status checks obligatorios (`frontend`, `backend`, `e2e-smoke`) a los dos rulesets, y "require branches to be up to date".
 - [ ] Code scanning: configuración por defecto de CodeQL.

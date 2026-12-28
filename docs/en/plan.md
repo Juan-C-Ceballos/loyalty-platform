@@ -43,6 +43,7 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - Clickable prototypes v3: customer, waiter and panel (`design/prototype.md`).
 - Rounding up, one customer per purchase and claiming later with a code (D-42 to D-44; D-23 replaced).
 - Customer code, rewards per location, goals of the first version, survey as a module, alcohol excluded and product stock out of scope (D-45 to D-51). Points stay and rewards can be discounts, applied by the restaurant (D-52, D-53). The customer confirms the purchase (D-54). No claim limit; a report instead (D-55). Each reward is redeemed separately (D-56). Products are promoted with a reward on offer (D-57). Customers join a program in the app before earning (D-58). Only the admin creates locations and programs (D-59).
+- Collaborator roles in the repository, `product` and `developer`, with the `set-role` and `save-work` skills (D-60). Not yet tested in a real session.
 - Ideas recorded as notes and open questions (Q-32 to Q-44): cashback, customer code, confirmation and survey, rewards per location, categories and goals, other industries, membership at the pilot. Research on miles programs.
 
 ### 2026-12-24

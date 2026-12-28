@@ -11,4 +11,5 @@ Cómo se construye, se prueba y se entrega el producto.
 | [`testing.md`](testing.md) | Tests unitarios, de integración, de UI y regresión |
 | [`security.md`](security.md) | Política de seguridad de usuarios |
 | [`github-setup.md`](github-setup.md) | Checklist de configuración del repositorio |
+| [`collaborator-roles.md`](collaborator-roles.md) | Roles de producto y desarrollo, y primeros pasos para quienes no programan |
 | [`../features/`](../features/README.md) | Qué documentar para cada feature |
