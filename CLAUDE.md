@@ -2,6 +2,9 @@
 
 A licensable loyalty (points program) platform for restaurants, franchises and restaurant groups. First market: Norway.
 
+## Who is working
+Each copy of the repository has a role, `product` or `developer`, set in `CLAUDE.local.md` (not in git; `docs/en/engineering/collaborator-roles.md`). **If no role is loaded, ask before changing any file and run the `set-role` skill.** With the role `product`, `.claude/roles/product.md` applies: plain language, no code changes.
+
 ## Start of every session
 1. Read `docs/en/plan.md` (current phase and next steps). Then read only the docs the task needs; `docs/en/README.md` is the index.
 2. In discovery, work from `docs/en/discovery/`. Don't write application code until the MVP requirements are `agreed`.
@@ -36,7 +39,7 @@ A licensable loyalty (points program) platform for restaurants, franchises and r
 
 ## Workflow
 - New idea → `notes/`. Undecided → `discovery/open-questions.md`. Decided → `decisions.md`. What the system does → `discovery/requirements.md` (all under `docs/en/` and `docs/es/`).
-- Repeatable flows are skills in `.claude/skills/`: `/new-feature`, `/new-decision`, `/close-session`, `/review-page`, `/brand`. Follow them instead of improvising.
+- Repeatable flows are skills in `.claude/skills/`: `/new-feature`, `/new-decision`, `/close-session`, `/review-page`, `/brand`, `/set-role`, `/save-work`. Follow them instead of improvising.
 - After any doc change, run `python scripts/check-docs.py` (CI runs it too).
 - PR titles are Conventional Commits (checked by `pr-title`); they become `CHANGELOG.md`, which is generated at release time and never edited by hand (D-16).
 - Branches, PRs, CI/CD, tests and security: follow `docs/en/engineering/`. Every bug fix comes with a test.

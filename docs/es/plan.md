@@ -43,6 +43,7 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 - Prototipos navegables v3: cliente, camarero y panel (`design/prototype.md`).
 - Redondeo hacia arriba, un solo cliente por compra y reclamo posterior con un código (D-42 a D-44; D-23 reemplazada).
 - Código del cliente, recompensas por local, objetivos de la primera versión, encuesta como módulo, alcohol excluido y stock de productos fuera de alcance (D-45 a D-51). Se mantienen los puntos y las recompensas pueden ser descuentos, que aplica el restaurante (D-52, D-53). El cliente confirma la compra (D-54). Sin límite de reclamos; en su lugar, un reporte (D-55). Cada recompensa se canjea por separado (D-56). Los productos se promocionan con una recompensa en oferta (D-57). El cliente se une a un programa en la app antes de sumar (D-58). Solo el administrador crea locales y programas (D-59).
+- Roles de los colaboradores en el repositorio, `product` y `developer`, con las skills `set-role` y `save-work` (D-60). Todavía sin probar en una sesión real.
 - Ideas registradas como notas y preguntas abiertas (Q-32 a Q-44): cashback, código del cliente, confirmación y encuesta, recompensas por local, categorías y objetivos, otros rubros, sistema de socios del piloto. Investigación sobre programas de millas.
 
 ### 2026-12-24

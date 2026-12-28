@@ -218,3 +218,6 @@ A quien escanea o reclama una compra de un programa al que todavía no se unió 
 
 ### D-59 · Solo el administrador crea locales y programas
 2026-12-28. Responde parte de Q-15. El administrador de la organización crea y edita locales y programas desde el panel, sin aprobación del proveedor. El gerente del local y el camarero no pueden hacerlo. Un programa sin locales no se muestra a los clientes. Cuando un local pasa a otro programa, los puntos ya otorgados quedan en el anterior. Sigue abierto si un plan de suscripción limita la cantidad de locales (Q-16).
+
+### D-60 · Roles de los colaboradores en el repositorio
+2026-12-28. Cada copia del repositorio tiene un rol. `product` es para quienes definen el producto y no programan: Claude habla sin términos de git, se ocupa de guardar y enviar a revisión, y solo puede modificar documentación y prototipos. `developer` tiene acceso completo. El rol se guarda en cada computadora, nunca en el repositorio. Los permisos evitan accidentes; la barrera es el pull request en GitHub, que mergea el dueño (`engineering/collaborator-roles.md`).

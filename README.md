@@ -11,4 +11,6 @@ A licensable loyalty platform for restaurants, franchises and restaurant groups.
 | `frontend/` | Web app (from the build phase) |
 | `backend/` | API (from the build phase) |
 
+To collaborate without writing code: [first steps](docs/en/engineering/collaborator-roles.md) · [primeros pasos](docs/es/engineering/collaborator-roles.md).
+
 All rights reserved, see [LICENSE](LICENSE).
