@@ -2,6 +2,8 @@
 
 [English](../../en/notes/2026-12-28-loyalty-programs-research.md) · **Español**
 
+> Decidido después: D-49.
+
 Revisado el 2026-12-28. Las páginas oficiales de Flying Blue, LATAM Pass y Spenn rechazaron la lectura automática: sus datos provienen de extractos de búsqueda y sitios especializados, y deben confirmarse antes de citarse.
 
 ## Cómo funcionan

@@ -16,7 +16,8 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 | REQ-06 | Customers choose the app language among those enabled by the organization (the pilot enables Norwegian and English) | agreed |
 | REQ-07 | Customers can export and delete their data | agreed |
 | REQ-08 | Customers claim a purchase later by entering its code, within the period set by the program (D-44) | draft |
-| REQ-95 | Customers have a tier with its own benefits (D-37, Q-25) | draft |
+| REQ-09 | Customers can answer a short satisfaction survey after each purchase that earns points, if the organization switches it on; configurable questions and frequency (D-48) | draft |
+| REQ-11 | Customers review the purchase (location, amount, points, account) and confirm it before receiving the points, or reject it (D-54) | draft |
 
 ## Staff
 
@@ -25,6 +26,8 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 | REQ-20 | The waiter gets a purchase QR code from a phone. The product owner asks for the amount to come from the order system when the table is closed (Q-26); without that integration, the waiter enters amount and receipt number | draft |
 | REQ-21 | The waiter validates redemption codes | agreed |
 | REQ-22 | The waiter sees today's transactions for their location, and the admin receives frequent reports (Q-30) | draft |
+| REQ-23 | The waiter credits points by scanning or typing the code of the customer (D-45) | draft |
+| REQ-24 | When validating a discount reward, the waiter sees the percentage and what it applies to, and applies it by hand in the order system (D-52) | draft |
 
 ## Organization admin
 
@@ -38,6 +41,9 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 | REQ-45 | Assign to each staff user one or more fixed roles (admin, location manager, waiter), per location where it applies (D-35, Q-15) | draft |
 | REQ-46 | Assign locations to programs: the points of a program are used only in its locations (D-25) | agreed |
 | REQ-47 | Configure the theme: enable the dark theme and set the brand colors (D-24) | agreed |
+| REQ-48 | The admin and the location manager create rewards of one location, with optional stock per location; reports show points earned at one location and spent at another (D-46) | draft |
+| REQ-49 | Put a reward on offer between two dates: fewer points and first in the list, for one product or a category (D-57) | draft |
+| REQ-54 | The location manager sees a report of the accounts with many purchases claimed later (D-55) | draft |
 | REQ-94 | Send promotional emails to customers who gave marketing consent, with unsubscribe in every email (D-37) | agreed |
 
 ## Platform administrator
@@ -70,5 +76,7 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 | REQ-91 | Settlement between locations of different owners | later |
 | REQ-92 | Promotions ("double points on Tuesdays") | later |
 | REQ-93 | Delivery / takeaway | later |
+| REQ-10 | Customers receive a benefit for returning within a period; second version (D-47, Q-42) | later |
+| REQ-95 | Customers have a tier with its own benefits; second version (D-47, Q-25) | later |
 | REQ-96 | Suggested machine translation of tenant texts into the other enabled languages | later |
 | REQ-97 | Add the points when the customer pays with Vipps (D-39); depends on REQ-90 | later |

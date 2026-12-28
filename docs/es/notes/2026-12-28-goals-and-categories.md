@@ -2,6 +2,8 @@
 
 [English](../../en/notes/2026-12-28-goals-and-categories.md) · **Español**
 
+> Decidido después: D-47, D-50, D-51.
+
 Ideas del responsable del proyecto con una propuesta, **a revisar**. El punto de partida es siempre la misma pregunta: ¿qué quiere lograr el negocio?
 
 ## Del objetivo a la regla

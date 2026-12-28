@@ -16,7 +16,8 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 | REQ-06 | Los clientes eligen el idioma de la app entre los habilitados por la organización (el piloto habilita noruego e inglés) | agreed |
 | REQ-07 | Los clientes pueden exportar y borrar sus datos | agreed |
 | REQ-08 | Los clientes reclaman una compra después ingresando su código, dentro del plazo que define el programa (D-44) | draft |
-| REQ-95 | Los clientes tienen un nivel con sus propios beneficios (D-37, Q-25) | draft |
+| REQ-09 | Los clientes pueden responder una encuesta breve de satisfacción después de cada compra que suma puntos, si la organización la activa; preguntas y frecuencia configurables (D-48) | draft |
+| REQ-11 | Los clientes revisan la compra (local, monto, puntos, cuenta) y la confirman antes de recibir los puntos, o la rechazan (D-54) | draft |
 
 ## Personal
 
@@ -25,6 +26,8 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 | REQ-20 | El camarero obtiene el código QR de compra desde un teléfono. El product owner pide que el monto llegue del sistema de comandas al cerrar la mesa (Q-26); sin esa integración, el camarero ingresa el monto y el número de ticket | draft |
 | REQ-21 | El camarero valida códigos de canje | agreed |
 | REQ-22 | El camarero ve las transacciones del día de su local, y el administrador recibe reportes frecuentes (Q-30) | draft |
+| REQ-23 | El camarero acredita puntos escaneando o escribiendo el código del cliente (D-45) | draft |
+| REQ-24 | Al validar una recompensa de descuento, el camarero ve el porcentaje y sobre qué se aplica, y lo aplica a mano en el sistema de comandas (D-52) | draft |
 
 ## Admin de la organización
 
@@ -38,6 +41,9 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 | REQ-45 | Asignar a cada usuario del personal uno o más roles fijos (administrador, gerente del local, camarero), por local cuando corresponda (D-35, Q-15) | draft |
 | REQ-46 | Asignar locales a programas: los puntos de un programa se usan solo en sus locales (D-25) | agreed |
 | REQ-47 | Configurar el tema: habilitar el tema oscuro y definir los colores de la marca (D-24) | agreed |
+| REQ-48 | El administrador y el gerente del local crean recompensas de un local, con stock opcional por local; los reportes muestran los puntos ganados en un local y gastados en otro (D-46) | draft |
+| REQ-49 | Poner una recompensa en oferta entre dos fechas: menos puntos y primera en la lista, para un producto o una categoría (D-57) | draft |
+| REQ-54 | El gerente del local ve un reporte de las cuentas con muchas compras reclamadas después (D-55) | draft |
 | REQ-94 | Enviar emails promocionales a los clientes que dieron su consentimiento de marketing, con opción de baja en cada email (D-37) | agreed |
 
 ## Administrador de la plataforma
@@ -70,5 +76,7 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 | REQ-91 | Liquidación entre locales de distintos dueños | later |
 | REQ-92 | Promociones ("puntos dobles los martes") | later |
 | REQ-93 | Delivery / take away | later |
+| REQ-10 | Los clientes reciben un beneficio por volver dentro de un plazo; segunda versión (D-47, Q-42) | later |
+| REQ-95 | Los clientes tienen un nivel con sus propios beneficios; segunda versión (D-47, Q-25) | later |
 | REQ-96 | Traducción automática sugerida de los textos del tenant a los demás idiomas habilitados | later |
 | REQ-97 | Sumar los puntos cuando el cliente paga con Vipps (D-39); depende de REQ-90 | later |

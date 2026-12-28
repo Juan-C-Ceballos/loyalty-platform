@@ -2,6 +2,8 @@
 
 [English](../../en/notes/2026-12-28-rewards-per-location.md) · **Español**
 
+> Decidido después: D-46.
+
 Idea del responsable del proyecto, **a revisar**: cada local puede tener sus propias recompensas, aunque varios locales compartan la misma billetera.
 
 - El saldo se comparte entre los locales del programa (D-25); el catálogo no necesariamente.

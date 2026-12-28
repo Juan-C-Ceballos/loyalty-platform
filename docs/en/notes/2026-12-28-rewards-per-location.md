@@ -2,6 +2,8 @@
 
 **English** · [Español](../../es/notes/2026-12-28-rewards-per-location.md)
 
+> Decided afterwards: D-46.
+
 Idea of the project owner, **to review**: each location can have its own rewards, even when several locations share the same wallet.
 
 - The balance is shared between the locations of the program (D-25); the catalog is not necessarily shared.

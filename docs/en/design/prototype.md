@@ -25,7 +25,7 @@
 | Customer · Rewards | Customer PWA | By location, Food/Merch filter; unreachable rewards show how many points are missing |
 | Customer · Redemption code | Customer PWA | QR and code to show the cashier, with expiry |
 | Dashboard · Till | Location dashboard | Enter amount and receipt, generate a single-use QR, validate redemptions, today's transactions |
-| Dashboard · Branding | Organization dashboard | Club name, logo, primary color with live preview, points rules, expiry, tiers, promotions |
+| Dashboard · Branding | Organization dashboard | Program name, logo, primary color with live preview, points rules, expiry, tiers, promotions |
 
 ## Unpacking
 

@@ -2,6 +2,8 @@
 
 [English](../../en/notes/2026-12-28-cashback-idea.md) · **Español**
 
+> Decidido después: se mantienen los puntos (D-52); D-50.
+
 Idea del responsable del proyecto, **a revisar**. Nada de lo que sigue está decidido.
 
 - Siempre cashback, nunca puntos: el cliente recupera un porcentaje de la compra.

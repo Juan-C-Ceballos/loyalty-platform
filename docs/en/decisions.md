@@ -134,6 +134,8 @@ Local is never production, and real data never leaves production.
 ### D-37 · Promotional emails and customer tiers in the MVP
 2026-12-24. Answers Q-17 and Q-19: the product owner wants both from the start. Promotional emails go only to customers who gave marketing consent, and every email allows unsubscribing (GDPR). The rules of the tiers are open (Q-25). Automatic promotions such as double points stay out of the MVP (REQ-92).
 
+**Tiers move to the second version: see D-47.**
+
 ### D-38 · Waiter screens are mobile first
 2026-12-24. At the pilot, the waiter does everything on a single mobile device. The screens to add points and validate redemptions are designed for a phone first. Extends D-15 and D-31, which placed them on a tablet or desktop panel; managers and admins keep the web panel.
 
@@ -156,8 +158,55 @@ Local is never production, and real data never leaves production.
 2026-12-28. Replaces D-23 and answers Q-09 again. At busy times the customer should not have to scan or sign up at the table: they can take the code of the purchase and enter it later on the website. Points are still credited only to a signed-in customer.
 
 - The code is random and single-use. The receipt number is not enough: it is usually sequential and can be guessed.
-- The period to claim is set per program; 14 days by default.
-- Each account has a limit of claims (the value is open, Q-32).
+- The period to claim is set per program; 1 month by default.
+- There is no limit of claims per account; a report shows the accounts with many claims (D-55).
 - The points expire counting from the purchase, not from the claim.
 
 Preprinted cards with a code were considered and rejected.
+
+### D-45 · The waiter can credit points with the customer's code
+2026-12-28. Answers Q-34. Second way to earn, next to the QR code of the purchase: the customer shows an identification code (QR and text), the waiter scans or types it, enters amount and receipt, and the points are credited at once. The code only serves to earn, never to redeem. The waiter sees which customer it belongs to, and the customer gets a notice.
+
+### D-46 · Rewards per location with a shared wallet
+2026-12-28. Answers Q-36. A location can have its own rewards even when it shares the wallet with others; they are redeemed only there. The organization admin and the location manager can create them. Stock is counted per location: the same cap can be available in one and sold out in another. Reports show points earned at one location and spent at another.
+
+### D-47 · Goals of the first version; tiers in the second
+2026-12-28. Answers Q-37. The first version aims at two goals: that the customer returns, and promoting products or product categories. Tiers move to the second version, designed from the real behaviour of the customers; this changes the part of D-37 that placed them in the MVP. The product owner agreed with the change. In the first version the customer returns for the points and rewards themselves; an extra benefit for returning within a period also waits for the second version (Q-42). How a product is promoted: D-57.
+
+### D-48 · The survey is an optional module
+2026-12-28. Answers part of Q-35. The satisfaction survey can be switched on or off by each organization. By default it appears after every purchase that earns points, because it asks about that specific service; the frequency is configurable. The points never depend on answering.
+
+Each organization writes its own questions, as many as it needs. For each question it chooses whether it has a scale from 1 to 5 and whether it has a text field, optional or required.
+
+Each organization also chooses whether the answers are anonymous or show the customer. The customer sees which one applies before answering.
+
+### D-49 · Alcohol is excluded
+2026-12-28. Answers Q-38. Alcohol earns no points and is not offered as a reward. Without integration with the order system, the waiter enters the amount without alcohol. The platform cannot detect alcohol in an amount, so complying is the responsibility of the restaurant, and the license contract must say so. It can be reviewed with legal advice.
+
+### D-50 · Product stock and benefits per product belong to the order system
+2026-12-28. The platform does not manage the stock of the products on sale nor calculate a percentage per product sold: that is the role of the order system. It manages only the stock of its rewards, and that stock is optional: a cap has units, a dish made to order does not.
+
+### D-51 · Other industries are a condition for the design, not a goal
+2026-12-28. Answers Q-40. The first version is only for restaurants. It is built so that other events, such as attendance at a gym, can earn points later without rebuilding it. No screen or function is added now for other industries.
+
+### D-52 · Points stay; a reward can be a discount
+2026-12-28. Answers Q-33. The program uses points, not cashback. Besides an item, a reward can be a discount that the customer obtains with points: a percentage on the whole order or on one product, up to 100% (a free product). The restaurant chooses the percentage. The waiter validates the redemption and applies the discount by hand in the order system, so no integration is needed. How it is applied is up to the restaurant (D-53).
+
+### D-53 · Applying a discount is managed by the restaurant
+2026-12-28. Answers Q-43. The platform's part ends when the redemption is validated. Points are calculated on the final amount of the receipt, with or without a discount. Whether discounts are combined, whether they have a maximum, how alcohol is left out of them and whether the staff applies the right one are matters of the restaurant and its order system. The platform sets no rules or checks for them.
+
+### D-54 · The customer confirms the purchase before receiving the points
+2026-12-28. Answers part of Q-35. After scanning the QR code, or entering the code later, the customer sees the location, the amount, the points and the account, and confirms. Only then are the points credited and the code used. With "It is not my purchase" nothing is credited and the code stays valid until it expires. When the waiter scans the customer's code (D-45) there is no confirmation: the points are credited at once and the customer gets a notice.
+
+The customer who confirms does not have to be the person who paid: someone else can pay, and the points go to the account that confirms.
+
+### D-55 · No limit of claims per account; a report instead
+2026-12-28. Answers Q-32 and changes the limit set in D-44. Claiming later is a normal way to earn at busy times, so a limit would penalize frequent customers. The random single-use code and the period to claim already protect it. The remaining risk is someone of the staff using codes that nobody claimed: the location manager sees a report of the accounts with many claims. No account is blocked automatically.
+
+### D-56 · Each redeemed reward is a separate transaction
+2026-12-28. A customer who wants several rewards requests them one by one. Each one has its own redemption code, its own validation by the waiter and its own ledger entry, so one can expire or be rejected without affecting the others.
+
+The platform has no rules, nor settings, on combining rewards. Whether several can be used in one visit is up to each restaurant, outside the platform; this extends D-53 to every reward.
+
+### D-57 · Products are promoted with a reward on offer
+2026-12-28. Answers Q-41. In the first version, a product or category is promoted with a reward on offer: between two dates it costs fewer points and appears first in the list, for example a dessert for 60 points instead of 100. It can be an item or a discount (D-52) and needs no integration. A benefit for buying the product waits for the integration with the order system (Q-26).

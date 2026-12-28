@@ -8,7 +8,7 @@ Una plataforma de fidelización de clientes para restaurantes, vendida como **li
 ## Quién la compra
 - Un restaurante individual.
 - Una franquicia.
-- Un grupo gastronómico con varias marcas, que puede compartir un mismo club de puntos entre todas.
+- Un grupo gastronómico con varias marcas, que puede compartir un mismo programa de puntos entre todas.
 
 ## Principios
 - **Licencia, no desarrollo a medida**: todo lo que varía es configuración ([`configuration.md`](configuration.md)).

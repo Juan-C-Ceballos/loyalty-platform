@@ -8,7 +8,7 @@ A customer loyalty platform for restaurants, sold as a **license**. End customer
 ## Who buys it
 - A single restaurant.
 - A franchise.
-- A restaurant group with several brands, which can share one points club across all of them.
+- A restaurant group with several brands, which can share one points program across all of them.
 
 ## Principles
 - **License, not custom development**: everything that varies is configuration ([`configuration.md`](configuration.md)).

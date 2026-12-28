@@ -2,6 +2,8 @@
 
 **English** · [Español](../../es/notes/2026-12-28-goals-and-categories.md)
 
+> Decided afterwards: D-47, D-50, D-51.
+
 Ideas of the project owner with a proposal, **to review**. The starting point is always the same question: what does the business want to achieve?
 
 ## From the goal to the rule

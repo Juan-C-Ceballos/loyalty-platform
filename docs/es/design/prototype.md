@@ -25,7 +25,7 @@
 | Cliente · Recompensas | PWA del cliente | Por local, filtro Comida/Merch; las recompensas fuera de alcance muestran cuántos puntos faltan |
 | Cliente · Código de canje | PWA del cliente | QR y código para mostrar al cajero, con vencimiento |
 | Dashboard · Caja | Dashboard del local | Ingresar monto y ticket, generar un QR de un solo uso, validar canjes, transacciones del día |
-| Dashboard · Branding | Dashboard de la organización | Nombre del club, logo, color principal con vista previa en vivo, reglas de puntos, vencimiento, niveles, promociones |
+| Dashboard · Branding | Dashboard de la organización | Nombre del programa, logo, color principal con vista previa en vivo, reglas de puntos, vencimiento, niveles, promociones |
 
 ## Desempaquetado
 

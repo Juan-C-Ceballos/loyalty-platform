@@ -134,6 +134,8 @@ Local nunca es producción, y los datos reales nunca salen de producción.
 ### D-37 · Emails promocionales y niveles de cliente en el MVP
 2026-12-24. Responde Q-17 y Q-19: el product owner quiere ambos desde el inicio. Los emails promocionales se envían solo a clientes que dieron su consentimiento de marketing, y todo email permite darse de baja (GDPR). Las reglas de los niveles están abiertas (Q-25). Las promociones automáticas, como los puntos dobles, siguen fuera del MVP (REQ-92).
 
+**Los niveles pasan a la segunda versión: ver D-47.**
+
 ### D-38 · Pantallas del camarero, mobile first
 2026-12-24. En el piloto, el camarero hace todo en un único dispositivo móvil. Las pantallas para sumar puntos y validar canjes se diseñan primero para teléfono. Amplía D-15 y D-31, que las ubicaban en un panel para tablet o escritorio; gerentes y administradores conservan el panel web.
 
@@ -156,8 +158,55 @@ Local nunca es producción, y los datos reales nunca salen de producción.
 2026-12-28. Reemplaza D-23 y responde de nuevo Q-09. En los momentos de mucha clientela, el cliente no debería tener que escanear ni registrarse en la mesa: puede llevarse el código de la compra e ingresarlo después en la página. Los puntos se siguen acreditando solo a un cliente con sesión iniciada.
 
 - El código es aleatorio y de un solo uso. El número de ticket no alcanza: suele ser correlativo y se puede adivinar.
-- El plazo para reclamar se define por programa; 14 días por defecto.
-- Cada cuenta tiene un límite de reclamos (el valor está abierto, Q-32).
+- El plazo para reclamar se define por programa; 1 mes por defecto.
+- No hay un límite de reclamos por cuenta; un reporte muestra las cuentas con muchos reclamos (D-55).
 - Los puntos vencen contando desde la compra, no desde el reclamo.
 
 Las tarjetas preimpresas con un código se evaluaron y se descartaron.
+
+### D-45 · El camarero puede acreditar puntos con el código del cliente
+2026-12-28. Responde Q-34. Segunda forma de sumar, junto al código QR de la compra: el cliente muestra un código de identificación (QR y texto), el camarero lo escanea o lo escribe, ingresa monto y ticket, y los puntos se acreditan en el momento. El código solo sirve para sumar, nunca para canjear. El camarero ve a qué cliente corresponde y el cliente recibe un aviso.
+
+### D-46 · Recompensas por local con una billetera compartida
+2026-12-28. Responde Q-36. Un local puede tener recompensas propias aunque comparta la billetera con otros; se canjean solo allí. Las pueden crear el administrador de la organización y el gerente del local. El stock se cuenta por local: la misma gorra puede estar disponible en uno y agotada en otro. Los reportes muestran los puntos ganados en un local y gastados en otro.
+
+### D-47 · Objetivos de la primera versión; niveles en la segunda
+2026-12-28. Responde Q-37. La primera versión apunta a dos objetivos: que el cliente vuelva, y promocionar productos o categorías de productos. Los niveles pasan a la segunda versión, diseñados a partir del comportamiento real de los clientes; esto cambia la parte de D-37 que los ubicaba en el MVP. El product owner está de acuerdo con el cambio. En la primera versión el cliente vuelve por los puntos y las recompensas en sí; un beneficio adicional por volver dentro de un plazo también espera a la segunda versión (Q-42). Cómo se promociona un producto: D-57.
+
+### D-48 · La encuesta es un módulo opcional
+2026-12-28. Responde parte de Q-35. Cada organización puede activar o desactivar la encuesta de satisfacción. Por defecto aparece después de cada compra que suma puntos, porque pregunta por ese servicio puntual; la frecuencia es configurable. Los puntos nunca dependen de responder.
+
+Cada organización escribe sus propias preguntas, tantas como necesite. En cada pregunta elige si lleva una escala del 1 al 5 y si lleva un campo de texto, opcional u obligatorio.
+
+Cada organización elige también si las respuestas son anónimas o muestran al cliente. El cliente ve cuál de las dos se aplica antes de responder.
+
+### D-49 · El alcohol queda excluido
+2026-12-28. Responde Q-38. El alcohol no suma puntos ni se ofrece como recompensa. Sin integración con el sistema de comandas, el camarero ingresa el monto sin alcohol. La plataforma no puede detectar el alcohol dentro de un monto, así que cumplirlo es responsabilidad del restaurante, y el contrato de licencia debe indicarlo. Se puede revisar con asesoramiento legal.
+
+### D-50 · El stock de productos y los beneficios por producto son del sistema de comandas
+2026-12-28. La plataforma no gestiona el stock de los productos a la venta ni calcula un porcentaje por producto vendido: ese es el rol del sistema de comandas. Gestiona solo el stock de sus recompensas, y ese stock es opcional: una gorra tiene unidades, un plato que se prepara en el momento no.
+
+### D-51 · Otros rubros son una condición del diseño, no un objetivo
+2026-12-28. Responde Q-40. La primera versión es solo para restaurantes. Se construye de modo que otros eventos, como la asistencia a un gimnasio, puedan sumar puntos más adelante sin rehacerla. No se agrega ahora ninguna pantalla ni función para otros rubros.
+
+### D-52 · Se mantienen los puntos; una recompensa puede ser un descuento
+2026-12-28. Responde Q-33. El programa usa puntos, no cashback. Además de un artículo, una recompensa puede ser un descuento que el cliente obtiene con puntos: un porcentaje sobre todo el pedido o sobre un producto, hasta el 100 % (un producto gratis). El restaurante elige el porcentaje. El camarero valida el canje y aplica el descuento a mano en el sistema de comandas, así que no hace falta integración. Cómo se aplica es gestión del restaurante (D-53).
+
+### D-53 · La aplicación de un descuento es gestión del restaurante
+2026-12-28. Responde Q-43. La parte de la plataforma termina cuando se valida el canje. Los puntos se calculan sobre el monto final del ticket, con o sin descuento. Si los descuentos se combinan, si tienen un máximo, cómo se deja fuera el alcohol y si el personal aplica el correcto son asuntos del restaurante y de su sistema de comandas. La plataforma no define reglas ni controles para eso.
+
+### D-54 · El cliente confirma la compra antes de recibir los puntos
+2026-12-28. Responde parte de Q-35. Después de escanear el código QR, o de ingresar el código más tarde, el cliente ve el local, el monto, los puntos y la cuenta, y confirma. Recién entonces se acreditan los puntos y el código queda usado. Con "No es mi compra" no se acredita nada y el código sigue vigente hasta que venza. Cuando el camarero escanea el código del cliente (D-45) no hay confirmación: los puntos se acreditan en el momento y el cliente recibe un aviso.
+
+El cliente que confirma no tiene que ser quien pagó: puede pagar otra persona, y los puntos van a la cuenta que confirma.
+
+### D-55 · Sin límite de reclamos por cuenta; en su lugar, un reporte
+2026-12-28. Responde Q-32 y cambia el límite definido en D-44. Reclamar después es una forma normal de sumar en los momentos de mucha clientela, así que un límite perjudicaría a los clientes frecuentes. El código aleatorio de un solo uso y el plazo para reclamar ya lo protegen. El riesgo que queda es que alguien del personal use códigos que nadie reclamó: el gerente del local ve un reporte de las cuentas con muchos reclamos. Ninguna cuenta se bloquea de forma automática.
+
+### D-56 · Cada recompensa canjeada es una transacción separada
+2026-12-28. Un cliente que quiere varias recompensas las pide de a una. Cada una tiene su propio código de canje, su propia validación del camarero y su propio movimiento en el ledger, así que una puede vencer o rechazarse sin afectar a las demás.
+
+La plataforma no tiene reglas ni configuración sobre la combinación de recompensas. Si se pueden usar varias en una misma visita lo define cada restaurante, fuera de la plataforma; esto extiende D-53 a todas las recompensas.
+
+### D-57 · Los productos se promocionan con una recompensa en oferta
+2026-12-28. Responde Q-41. En la primera versión, un producto o una categoría se promociona con una recompensa en oferta: entre dos fechas cuesta menos puntos y aparece primero en la lista, por ejemplo un postre por 60 puntos en lugar de 100. Puede ser un artículo o un descuento (D-52) y no necesita integración. Un beneficio por comprar el producto espera a la integración con el sistema de comandas (Q-26).

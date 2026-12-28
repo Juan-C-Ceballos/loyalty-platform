@@ -27,5 +27,12 @@ El proveedor es quien es dueño de la plataforma y vende la licencia: hoy, el du
 | Fraude en la caja | QR de un solo uso, log de auditoría | Conducta del personal | No hacer mal uso |
 | Fin del programa | Exportación de datos, borrado al terminar el contrato | Aviso a los clientes | — |
 | Puntos como pasivo (contabilidad, impuestos) | — | Contador del restaurante (Q-12) | — |
+| Alcohol excluido del programa (D-49) | Informa la regla; no puede detectar el alcohol dentro de un monto | Ingresar el monto sin alcohol y no ofrecerlo como recompensa | — |
+| Descuentos obtenidos como recompensa (D-53) | Validar el canje | Aplicar el descuento en su sistema de comandas: monto, límites, combinaciones, alcohol y control del personal | — |
+
+El contrato de licencia debe aclarar que:
+
+- Los adaptadores de integración son del proveedor.
+- El restaurante es responsable de dejar el alcohol fuera de los montos y de las recompensas. Un abogado debe confirmar hasta dónde cubre esta cláusula al proveedor.
 
 Los puntos legales abiertos están en [`../discovery/open-questions.md`](../discovery/open-questions.md) con responsable `legal`.

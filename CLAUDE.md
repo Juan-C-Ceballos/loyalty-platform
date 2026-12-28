@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-A licensable loyalty (points club) platform for restaurants, franchises and restaurant groups. First market: Norway.
+A licensable loyalty (points program) platform for restaurants, franchises and restaurant groups. First market: Norway.
 
 ## Start of every session
 1. Read `docs/en/plan.md` (current phase and next steps). Then read only the docs the task needs; `docs/en/README.md` is the index.
