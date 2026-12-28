@@ -2,7 +2,22 @@
 
 [English](../../en/design/prototype.md) · **Español**
 
-## Versión 2 (vigente)
+## Versión 3 (actual)
+
+Tres archivos HTML autocontenidos en `design/prototype/v3/`, que reflejan las decisiones hasta D-58. Cada uno se abre en un navegador y no necesita servidor.
+
+| Archivo | Para | Qué cubre |
+|---|---|---|
+| `customer.html` | Cliente, teléfono | Ingreso, unirse a un programa, billeteras, escanear o ingresar un código, confirmar la compra, encuesta, recompensas en oferta, código de canje, actividad, perfil |
+| `waiter.html` | Camarero, teléfono | Venta con código QR o con el código del cliente, ticket repetido, validación de artículos y descuentos, movimientos del día |
+| `panel.html` | Administrador y gerente del local, computadora | Indicadores, puntos por vencer, recompensas con ofertas y stock por local, reportes, personal, creación de programas y locales, reglas del programa, preguntas de la encuesta, color de la marca |
+
+- **Conectados**: abiertos en el mismo navegador, comparten los datos de ejemplo. El cliente puede confirmar una venta que registró el camarero, y un cambio en el panel se ve en la app.
+- **Idiomas**: español e inglés. Faltan noruego e italiano.
+- **Límites**: datos ficticios, códigos QR ilustrativos, cámara simulada, dibujos en lugar de fotografías. Lo que puede hacer el gerente es una propuesta (Q-15). No incluye los emails promocionales ni el backoffice de la plataforma.
+- **Edición**: se cambian los archivos de `v3/src/` y se ejecuta `python design/prototype/v3/build.py`.
+
+## Versión 2 (histórica)
 
 `design/prototype/v2/index.html`: un prototipo HTML autocontenido y navegable que refleja las decisiones D-14 a D-32. Se abre en un navegador; no necesita servidor.
 
@@ -25,7 +40,7 @@
 | Cliente · Recompensas | PWA del cliente | Por local, filtro Comida/Merch; las recompensas fuera de alcance muestran cuántos puntos faltan |
 | Cliente · Código de canje | PWA del cliente | QR y código para mostrar al cajero, con vencimiento |
 | Dashboard · Caja | Dashboard del local | Ingresar monto y ticket, generar un QR de un solo uso, validar canjes, transacciones del día |
-| Dashboard · Branding | Dashboard de la organización | Nombre del club, logo, color principal con vista previa en vivo, reglas de puntos, vencimiento, niveles, promociones |
+| Dashboard · Branding | Dashboard de la organización | Nombre del programa, logo, color principal con vista previa en vivo, reglas de puntos, vencimiento, niveles, promociones |
 
 ## Desempaquetado
 

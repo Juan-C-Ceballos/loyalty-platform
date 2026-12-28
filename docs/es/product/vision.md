@@ -8,7 +8,7 @@ Una plataforma de fidelización de clientes para restaurantes, vendida como **li
 ## Quién la compra
 - Un restaurante individual.
 - Una franquicia.
-- Un grupo gastronómico con varias marcas, que puede compartir un mismo club de puntos entre todas.
+- Un grupo gastronómico con varias marcas, que puede compartir un mismo programa de puntos entre todas.
 
 ## Principios
 - **Licencia, no desarrollo a medida**: todo lo que varía es configuración ([`configuration.md`](configuration.md)).
@@ -17,7 +17,7 @@ Una plataforma de fidelización de clientes para restaurantes, vendida como **li
 - **Solo web**: PWA instalable, sin tiendas de apps.
 
 ## Flujos principales
-1. **Ganar**: el camarero ingresa el monto → código QR de un solo uso que vence en minutos → el cliente lo escanea → se acreditan los puntos.
+1. **Ganar**: el camarero ingresa el monto → código de un solo uso, mostrado como QR y texto → el cliente lo escanea, o lo ingresa después en la página (D-44) → se acreditan los puntos.
 2. **Canjear**: el cliente elige una recompensa → código de canje con vencimiento → el camarero lo valida → se descuentan puntos y stock.
 
 Lo que el sistema debe hacer, ítem por ítem: [`../discovery/requirements.md`](../discovery/requirements.md).

@@ -18,8 +18,8 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 - [ ] **Próximo: design system.** Insumos: `docs/es/design/inspiration.md`, D-15 y REQ-60 a REQ-66; el propietario del producto entrega el resto de las funcionalidades de interfaz. A partir de ellos se definen componentes, pantallas y tokens finales en `docs/es/design/design-system.md` (reemplaza los tokens v0 de `brand.md`).
 - [x] Primera revisión enviada y respondida (`notes/2026-12-24-first-review-answers.md`).
 - [ ] **Definir el modelo de entrega** (Q-23, `business/delivery-model.md`): afecta billeteras, backoffice, hosting y precio.
-- [ ] Segunda ronda con el product owner: billeteras (Q-28), niveles (Q-25), reportes (Q-30).
-- [ ] Rediseñar en el prototipo las pantallas del camarero para teléfono (D-38), con los comentarios sobre las billeteras.
+- [ ] Segunda ronda con el product owner: billeteras (Q-28), reportes (Q-30), y las ideas del 2026-12-28 (Q-35, Q-39).
+- [x] Pantallas del camarero rediseñadas para teléfono en el prototipo v3 (D-38). Los comentarios sobre las billeteras siguen pendientes (Q-28).
 - [ ] En espera: sistema de comandas del piloto (Q-26), hasta consultar a su administrador.
 - [ ] **Pendiente de modelar**: roles y permisos del personal (Q-15) y planes de suscripción (Q-16), antes de la fase de construcción.
 - [ ] Crear una dirección de email general para el proyecto (tests, notificaciones de soporte); tarea del propietario.
@@ -38,6 +38,12 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 ## Registro
 
 <!-- Lo más reciente primero: ### YYYY-MM-DD · qué ocurrió -->
+
+### 2026-12-28
+- Prototipos navegables v3: cliente, camarero y panel (`design/prototype.md`).
+- Redondeo hacia arriba, un solo cliente por compra y reclamo posterior con un código (D-42 a D-44; D-23 reemplazada).
+- Código del cliente, recompensas por local, objetivos de la primera versión, encuesta como módulo, alcohol excluido y stock de productos fuera de alcance (D-45 a D-51). Se mantienen los puntos y las recompensas pueden ser descuentos, que aplica el restaurante (D-52, D-53). El cliente confirma la compra (D-54). Sin límite de reclamos; en su lugar, un reporte (D-55). Cada recompensa se canjea por separado (D-56). Los productos se promocionan con una recompensa en oferta (D-57). El cliente se une a un programa en la app antes de sumar (D-58). Solo el administrador crea locales y programas (D-59).
+- Ideas registradas como notas y preguntas abiertas (Q-32 a Q-44): cashback, código del cliente, confirmación y encuesta, recompensas por local, categorías y objetivos, otros rubros, sistema de socios del piloto. Investigación sobre programas de millas.
 
 ### 2026-12-24
 - Primera revisión respondida: rol de camarero, vencimiento a 24 meses, emails promocionales y niveles en el MVP, pantallas del camarero mobile first (D-35 a D-38); 12 requerimientos acordados.

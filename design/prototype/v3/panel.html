@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototipo · Panel del restaurante</title>
+<style>:root {
+  /* Colors */
+  --color-primary: #4A6741;      /* tenant-overridable */
+  --color-on-primary: #FFFFFF;   /* tenant-overridable */
+  --color-secondary: #A8431F;    /* tenant-overridable */
+  --color-on-secondary: #FFFFFF; /* tenant-overridable */
+  --color-text: #2A2420;
+  --color-text-muted: #6B6058;
+  --color-bg: #FFFDFA;
+  --color-surface: #F6F1EA;
+  --color-border: #E2D8CC;
+  --color-success: #1F7A4D;
+  --color-warning: #A15C07;
+  --color-danger: #B42318;
+
+  /* Points transaction types (D-30): always shown with an icon and a label too */
+  --color-earn: #1F7A4D;
+  --color-redeem: #6D4AB8;
+  --color-expire: #756A60;
+  --color-adjust: #2F5FA7;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --line-height: 1.5;
+
+  /* Spacing (4 px base), radius, elevation, focus */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
+  --space-4: 16px; --space-6: 24px; --space-8: 32px;
+  --radius: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --shadow-1: 0 1px 3px rgba(42, 36, 32, 0.08);
+  --shadow-2: 0 8px 24px rgba(42, 36, 32, 0.12);
+  --focus-ring: 0 0 0 3px rgba(74, 103, 65, 0.4);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-theme="dark"] {
+  --color-primary: #A9C79B;
+  --color-on-primary: #15210F;
+  --color-secondary: #F2A07B;
+  --color-on-secondary: #2B1207;
+  --color-text: #F2ECE4;
+  --color-text-muted: #B8AEA3;
+  --color-bg: #1A1714;
+  --color-surface: #24201C;
+  --color-border: #3D362F;
+  --color-success: #6FD39B;
+  --color-warning: #F2C14E;
+  --color-danger: #F38B7E;
+  --color-earn: #6FD39B;
+  --color-redeem: #B9A2F0;
+  --color-expire: #B8AEA3;
+  --color-adjust: #8FB4EE;
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --focus-ring: 0 0 0 3px rgba(169, 199, 155, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }
+}
+
+*{box-sizing:border-box}
+html{color-scheme:light;font-size:100%}
+[data-theme="dark"]{color-scheme:dark}
+body{margin:0;font-family:var(--font-sans);font-size:var(--font-size-md);line-height:var(--line-height);color:var(--color-text);background:var(--color-surface);scrollbar-width:thin;scrollbar-color:var(--color-primary) transparent}
+*{scrollbar-width:thin;scrollbar-color:var(--color-primary) transparent}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1{font-size:var(--font-size-xl);line-height:1.2;text-wrap:balance}
+h2{font-size:var(--font-size-lg);line-height:1.3;text-wrap:balance}
+h3{font-size:var(--font-size-md)}
+h1:focus{outline:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+button:disabled{cursor:not-allowed;opacity:.55}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;box-shadow:var(--focus-ring)}
+.muted{color:var(--color-text-muted)}
+.sm{font-size:var(--font-size-sm)}
+.num{font-variant-numeric:tabular-nums}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:48px;padding:var(--space-2) var(--space-6);border-radius:999px;font-weight:600;background:var(--color-primary);color:var(--color-on-primary);transition:transform var(--duration-fast) var(--ease-out)}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn.alt{background:color-mix(in srgb,var(--color-primary) 14%,var(--color-bg));color:var(--color-text)}
+.btn.text{background:none;color:var(--color-primary);padding-inline:var(--space-3)}
+.btn.bad{background:none;color:var(--color-danger)}
+.btn.wide{width:100%}
+.field{display:grid;gap:var(--space-1)}
+.field>span,.field>label{font-weight:600;font-size:var(--font-size-sm)}
+.field input:not([type=checkbox]):not([type=color]),.field select,.field textarea{width:100%;min-height:48px;padding:var(--space-2) var(--space-4);border:1px solid var(--color-text-muted);border-radius:var(--radius-lg);background:var(--color-bg)}
+.field textarea{min-height:88px;resize:vertical}
+.err{color:var(--color-danger);font-size:var(--font-size-sm);display:flex;gap:var(--space-2);align-items:flex-start}
+.err:empty{display:none}
+.chips{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.chip{min-height:44px;padding:var(--space-2) var(--space-4);border-radius:999px;background:color-mix(in srgb,var(--color-text) 7%,transparent);font-size:var(--font-size-sm);font-weight:600}
+.chip[aria-pressed=true]{background:var(--color-primary);color:var(--color-on-primary)}
+.tag{display:inline-flex;align-items:center;gap:var(--space-1);padding:2px var(--space-2);border-radius:999px;font-size:var(--font-size-sm);font-weight:600;background:color-mix(in srgb,var(--k,var(--color-text)) 13%,transparent);color:var(--color-text)}
+.tag .ico{width:16px;height:16px;color:var(--k,currentColor)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:48px;cursor:pointer}
+.switch input{appearance:none;flex:none;width:48px;height:28px;border-radius:999px;background:var(--color-text-muted);position:relative;margin:0;cursor:pointer}
+.switch input::after{content:"";position:absolute;inset:4px auto auto 4px;width:20px;height:20px;border-radius:50%;background:var(--color-bg);transition:transform var(--duration-fast) var(--ease-out)}
+.switch input:checked{background:var(--color-primary)}
+.switch input:checked::after{transform:translateX(20px)}
+.rows>li{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) 0}
+.rows>li+li{border-top:1px solid var(--color-border)}
+.rows .grow,.grow{flex:1;min-width:0}
+.rowbtn{display:flex;width:100%;align-items:center;gap:var(--space-3);min-height:48px;text-align:start;padding:0}
+.dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--k) 15%,transparent);color:var(--k)}
+.note{display:flex;gap:var(--space-3);padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);background:color-mix(in srgb,var(--k,var(--color-primary)) 12%,var(--color-bg));font-size:var(--font-size-sm)}
+.note .ico{color:var(--k,var(--color-primary));width:20px;height:20px}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);align-content:start}
+.stack.tight{gap:var(--space-2)}
+.line{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+.facts{display:grid;gap:var(--space-2)}
+.facts>div{display:flex;justify-content:space-between;gap:var(--space-4)}
+.facts dt{color:var(--color-text-muted)}.facts dd{font-weight:600;text-align:end;overflow-wrap:anywhere}
+.qr{width:min(220px,100%);aspect-ratio:1;margin-inline:auto;padding:var(--space-3);background:#FFFFFF;color:#2A2420;border-radius:var(--radius-lg)}
+.qr svg{display:block;width:100%;height:100%}
+.code{font-size:var(--font-size-xl);font-weight:700;letter-spacing:.06em;text-align:center;font-variant-numeric:tabular-nums}
+.sk{border-radius:var(--radius-lg);background:color-mix(in srgb,var(--color-text) 9%,transparent);animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.45}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes pop{0%{opacity:0;transform:scale(.7)}70%{transform:scale(1.05)}}
+.in{animation:rise var(--duration-base) var(--ease-out)}
+.pop{animation:pop var(--duration-slow) var(--ease-out)}
+dialog{width:min(560px,calc(100% - 32px));max-height:88vh;overflow:auto;border:0;border-radius:var(--radius-xl);padding:var(--space-6);background:var(--color-bg);color:var(--color-text);box-shadow:var(--shadow-2)}
+dialog::backdrop{background:rgba(26,23,20,.5)}
+#toast{position:fixed;z-index:20;left:50%;bottom:112px;transform:translateX(-50%);width:max-content;max-width:min(360px,calc(100% - 32px));padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);background:var(--color-text);color:var(--color-bg);font-size:var(--font-size-sm);box-shadow:var(--shadow-2)}
+#toast:empty{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Phone shell: customer and waiter */
+.stage{min-height:100dvh}
+.phone{position:relative;display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:color-mix(in srgb,var(--color-primary) 5%,var(--color-bg))}
+.view{flex:1;overflow:auto;padding:var(--space-6) var(--space-4) var(--space-8)}
+.view>*{max-width:560px;margin-inline:auto}
+.bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:var(--space-2) var(--space-2) max(var(--space-2),env(safe-area-inset-bottom));background:var(--color-bg);box-shadow:var(--shadow-2);z-index:2}
+.bar button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:52px;font-size:0.75rem;font-weight:600;color:var(--color-text-muted);border-radius:var(--radius-lg);padding:0}
+.bar button[aria-current]{color:var(--color-primary)}
+.bar .scan{color:var(--color-text)}
+.bar .scan i{display:grid;place-items:center;width:60px;height:60px;margin-top:-28px;border-radius:50%;background:var(--color-primary);color:var(--color-on-primary);box-shadow:var(--shadow-2)}
+.guide{display:none}
+@media (min-width:900px){
+ .stage{display:grid;grid-template-columns:minmax(280px,380px) 390px;gap:var(--space-8) calc(var(--space-8)*2);justify-content:center;align-content:center;padding:var(--space-6)}
+ .guide{display:grid;gap:var(--space-4);align-content:center}
+ .phone{height:min(844px,calc(100dvh - 48px));border-radius:40px;border:10px solid #2A2420;box-shadow:var(--shadow-2)}
+ .guide ol{display:grid;gap:var(--space-3);counter-reset:g}
+ .guide ol li{counter-increment:g;padding-inline-start:36px;position:relative}
+ .guide ol li::before{content:counter(g);position:absolute;inset-inline-start:0;font-weight:700;color:var(--color-secondary)}
+}
+[hidden]{display:none!important}
+
+body{background:var(--color-bg)}
+#toast{bottom:var(--space-6)}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100dvh}
+.app.min{grid-template-columns:76px minmax(0,1fr)}
+.side{position:sticky;top:0;height:100dvh;overflow:auto;display:flex;flex-direction:column;gap:var(--space-1);padding:var(--space-4) var(--space-3);background:var(--color-surface)}
+.side .brand{font-weight:700;font-size:var(--font-size-lg);padding:var(--space-2) var(--space-3) var(--space-4)}
+.side button,.side a{display:flex;align-items:center;gap:var(--space-3);min-height:48px;padding:0 var(--space-3);border-radius:var(--radius-lg);text-align:start;font-weight:600;color:var(--color-text);text-decoration:none}
+.side button[aria-current]{background:var(--color-primary);color:var(--color-on-primary)}
+.side .sp{flex:1}
+.min .side span,.min .brand{display:none}.min .side button,.min .side a{justify-content:center;padding:0}
+.top{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;justify-content:space-between;padding:var(--space-4) var(--space-8) 0}
+.top .pick{display:flex;gap:var(--space-3);flex-wrap:wrap}
+.top select{min-height:44px;border-radius:999px;border:1px solid var(--color-text-muted);padding:0 var(--space-4);background:var(--color-bg);max-width:100%}
+main{padding:var(--space-6) var(--space-8) calc(var(--space-8)*2)}
+main>*{max-width:1160px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:var(--space-6) var(--space-8)}
+.kpis b{display:block;font-size:var(--font-size-xl);line-height:1.2}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--space-8)}
+.big{gap:var(--space-8)}
+.wrap{position:relative;overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:var(--space-3) var(--space-3) var(--space-3) 0;border-bottom:1px solid var(--color-border);vertical-align:middle}
+thead th{font-size:var(--font-size-sm);color:var(--color-text-muted);white-space:nowrap}
+.r{text-align:end}
+.legend{display:flex;gap:var(--space-4);font-size:var(--font-size-sm)}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.chart{position:relative;display:grid;grid-template-columns:44px 1fr;gap:var(--space-2)}
+.ax{display:flex;flex-direction:column;justify-content:space-between;height:232px;margin:-6px 0;text-align:end;font-size:0.75rem;color:var(--color-text-muted);line-height:12px}
+.plot{display:grid;grid-template-columns:repeat(8,1fr);height:220px;background:repeating-linear-gradient(to bottom,var(--color-border) 0 1px,transparent 1px 55px);border-bottom:1px solid var(--color-text-muted)}
+.wk{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100%;padding:0}
+.wk:hover,.wk:focus-visible{background:color-mix(in srgb,var(--color-text) 6%,transparent)}
+.wk i{width:min(20px,34%);border-radius:4px 4px 0 0}
+.wk .tip{display:none;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);z-index:3;width:max-content;padding:var(--space-2) var(--space-3);border-radius:var(--radius);background:var(--color-text);color:var(--color-bg);font-size:var(--font-size-sm);text-align:start}
+.wk:last-child .tip{left:auto;right:0;transform:none}
+.wk:hover .tip,.wk:focus-visible .tip{display:block}
+.xl{grid-column:2;display:grid;grid-template-columns:repeat(8,1fr);text-align:center;font-size:0.75rem;color:var(--color-text-muted)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--color-primary);font-weight:600}
+.form{display:grid;gap:var(--space-4)}.form .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-4)}
+.save{justify-self:start}
+.swatch{display:flex;gap:var(--space-3);align-items:center}
+.swatch input{width:64px;height:48px;padding:2px;border:1px solid var(--color-text-muted);border-radius:var(--radius);background:none}
+.mini{width:min(290px,100%);border-radius:var(--radius-xl);padding:var(--space-4);box-shadow:var(--shadow-2);display:grid;gap:var(--space-3);background:color-mix(in srgb,var(--color-primary) 5%,var(--color-bg));color:var(--color-text)}
+.mini>div{padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-primary);color:var(--color-on-primary)}
+.qrow{display:grid;gap:var(--space-3);padding:var(--space-4) 0;border-bottom:1px solid var(--color-border)}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%}
+@media (max-width:767px){.app,.app.min{grid-template-columns:60px minmax(0,1fr)}.side{padding-inline:var(--space-2)}.side span,.side .brand{display:none}.side button,.side a{justify-content:center;padding:0}.top,main{padding-inline:var(--space-4)}.colbtn{display:none!important}}
+</style></head>
+<body data-app="panel">
+<div class="app" id="app"><nav class="side" id="side"></nav><div><header class="top" id="top"></header><main id="view"></main></div></div>
+<div id="toast" role="status"></div><dialog id="dlg"></dialog>
+<script>/* Shared by the three prototypes: sample data, storage, texts, icons and helpers. */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5,KEY='loyalty-proto-v3';
+const disk={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+
+const seed=()=>{const n=Date.now(),d=x=>n+x*DAY;return{
+ v:4,
+ locs:{sentrum:{name:'Lumo Sentrum',prog:'pizza'},havna:{name:'Lumo Havna',prog:'pizza'},torget:{name:'Café Torget',prog:'cafe'}},
+ progs:{pizza:{name:'Lumo Pizzerías',color:'#A8431F',rate:10,months:24,claim:1},cafe:{name:'Lumo Café',color:'#6B4A2B',rate:10,months:24,claim:1}},
+ darkOn:true,
+ customer:{name:'Ingrid Solberg',email:'ingrid@example.com',code:'K7PM-4RQX',joined:['pizza']},
+ other:{name:'Lars Berg',code:'W3HT-9ZNC',joined:[]},
+ ledger:[
+  {who:'K7PM-4RQX',prog:'pizza',type:'earn',pts:62,loc:'sentrum',at:d(-3)},
+  {who:'K7PM-4RQX',prog:'pizza',type:'redeem',pts:-40,loc:'havna',what:'espresso',at:d(-3.1)},
+  {who:'K7PM-4RQX',prog:'pizza',type:'earn',pts:88,loc:'havna',at:d(-19)},
+  {who:'K7PM-4RQX',prog:'pizza',type:'adjust',pts:10,loc:'sentrum',at:d(-30)},
+  {who:'K7PM-4RQX',prog:'pizza',type:'expire',pts:-15,loc:'sentrum',at:d(-41)},
+  {who:'K7PM-4RQX',prog:'pizza',type:'earn',pts:45,loc:'sentrum',at:d(-58)}],
+ sales:[
+  {code:'GA89-BU3F',amt:500,ticket:'4821',loc:'sentrum',at:n-36e5,open:true,by:'Emil'},
+  {code:'CF27-MX4K',amt:120,ticket:'0317',loc:'torget',at:n-72e5,open:true,by:'Nora'},
+  {code:'PD63-VK9A',amt:845,ticket:'4819',loc:'sentrum',at:n-5e6,open:false,by:'Emil',pts:85}],
+ reds:[
+  {code:'TQ4M-82HD',rid:'ten',who:'M6JD-3TEV',name:'Maja Holm',loc:'sentrum',cost:120,exp:d(30),st:'open',at:n},
+  {code:'HX7C-55NB',rid:'espresso',who:'M6JD-3TEV',name:'Maja Holm',loc:'sentrum',cost:40,exp:d(30),st:'done',at:n-4e6}],
+ rewards:[
+  {id:'tiramisu',es:'Tiramisú de la casa',en:'House tiramisu',art:'tiramisu',cat:'food',prog:'pizza',loc:'',cost:100,offer:{cost:60,from:d(-7),to:d(30)},kind:'item'},
+  {id:'ten',es:'10 % en todo el pedido',en:'10% off the whole order',art:'percent',cat:'discount',prog:'pizza',loc:'',cost:120,kind:'order',pct:10},
+  {id:'marg',es:'Pizza Margherita gratis',en:'Free Margherita pizza',art:'pizza',cat:'food',prog:'pizza',loc:'',cost:180,kind:'product',pct:100},
+  {id:'espresso',es:'Espresso',en:'Espresso',art:'coffee',cat:'drink',prog:'pizza',loc:'',cost:40,kind:'item'},
+  {id:'lemon',es:'Limonada con albahaca',en:'Basil lemonade',art:'lemon',cat:'drink',prog:'pizza',loc:'havna',cost:45,kind:'item'},
+  {id:'cap',es:'Gorra Lumo',en:'Lumo cap',art:'cap',cat:'merch',prog:'pizza',loc:'',cost:250,kind:'item',stock:{sentrum:6,havna:0}},
+  {id:'roll',es:'Rol de canela',en:'Cinnamon roll',art:'roll',cat:'food',prog:'cafe',loc:'',cost:50,kind:'item'},
+  {id:'twenty',es:'20 % en un café',en:'20% off a coffee',art:'percent',cat:'discount',prog:'cafe',loc:'',cost:30,kind:'product',pct:20}],
+ survey:{on:true,anon:false,every:'each',qs:[{es:'¿Cómo fue la atención?',en:'How was the service?',scale:true,text:'none'},{es:'¿Qué se podría mejorar?',en:'What could be better?',scale:false,text:'opt'}]},
+ answers:[],
+ staff:[{name:'Marta Lunde',email:'marta@example.com',role:'admin',loc:'',st:'active'},{name:'Jonas Vik',email:'jonas@example.com',role:'manager',loc:'sentrum',st:'active'},{name:'Emil Aas',email:'emil@example.com',role:'waiter',loc:'sentrum',num:'12',st:'active'},{name:'Sofie Dahl',email:'sofie@example.com',role:'waiter',loc:'havna',num:'7',st:'invited'}]
+}};
+let db=disk.get(KEY);if(!db||db.v!==4){db=seed();disk.set(KEY,db)}
+let LOCS=db.locs;
+const save=()=>disk.set(KEY,db);
+const resetDemo=()=>{disk.del(KEY);Object.keys(localStorage||{}).filter(k=>k.startsWith(KEY)).forEach(k=>disk.del(k));location.reload()};
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){db=JSON.parse(e.newValue);LOCS=db.locs;window.onShared?.()}});
+
+/* Interface preferences of each prototype */
+const APP=document.body.dataset.app;
+const pref=Object.assign({lang:'es',dark:matchMedia('(prefers-color-scheme: dark)').matches},disk.get(KEY+APP));
+const setPref=(k,v)=>{pref[k]=v;disk.set(KEY+APP,pref);paint()};
+const L=(es,en)=>pref.lang==='en'?en:es;
+const tx=o=>pref.lang==='en'?o.en||o.es:o.es;
+const loc=()=>pref.lang==='en'?'en-GB':'es-ES';
+const nf=n=>new Intl.NumberFormat(loc(),{useGrouping:true}).format(n);
+const nok=n=>nf(n)+' NOK';
+const date=t=>new Date(t).toLocaleDateString(loc(),{day:'numeric',month:'short'});
+const time=t=>new Date(t).toLocaleTimeString(loc(),{hour:'2-digit',minute:'2-digit'});
+const pts=n=>`${nf(n)} ${n===1?L('punto','point'):L('puntos','points')}`;
+
+/* Domain rules used by the demonstration */
+const earned=(amt,prog)=>Math.ceil(amt/db.progs[prog].rate);
+const balance=(prog,who=db.customer.code)=>db.ledger.filter(x=>x.who===who&&x.prog===prog).reduce((a,x)=>a+x.pts,0);
+const onOffer=r=>!!r.offer&&r.offer.from<=Date.now()&&r.offer.to>=Date.now();
+const costOf=r=>onOffer(r)?r.offer.cost:r.cost;
+const reward=id=>db.rewards.find(r=>r.id===id)||{es:'Recompensa retirada',en:'Removed reward',art:'percent',kind:'item',cost:0};
+/* Customers only see programs that already have a location */
+const openProgs=()=>Object.keys(db.progs).filter(k=>Object.values(LOCS).some(l=>l.prog===k));
+const placesOf=r=>r.loc?[r.loc]:Object.keys(LOCS).filter(k=>LOCS[k].prog===r.prog);
+const inStock=(r,l)=>!r.stock||(r.stock[l]??0)>0;
+const newCode=()=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789',c=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>a[b%a.length]).join('');return c.slice(0,4)+'-'+c.slice(4)};
+const cleanCode=s=>{const c=String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');return c.slice(0,4)+'-'+c.slice(4)};
+const expiry=(at,m)=>{const d=new Date(at);d.setMonth(d.getMonth()+m);return d.getTime()};
+
+/* Tenant theme: the color is adjusted until its contrast is at least 4.5:1 */
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const hex=a=>'#'+a.map(x=>Math.round(x).toString(16).padStart(2,'0')).join('');
+const lum=h=>{const [r,g,b]=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const contrast=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)};
+const adapt=(c,dark)=>{const to=dark?255:0,base=dark?'#24201C':'#F6F1EA';let k=0,o=c;while(contrast(o,base)<4.7&&k<1){k+=.04;o=hex(rgb(c).map(v=>v+(to-v)*k))}return o};
+const tenant=(color,dark,el)=>{el.style.setProperty('--color-primary',adapt(color,dark));el.style.setProperty('--color-on-primary',dark?'#1A1714':'#FFFFFF')};
+
+const P={home:'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6',gift:'M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7S10 2 7.500 3.500 9 7 12 7zM12 7s2-5 4.500-3.500S15 7 12 7z',scan:'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16',list:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.500-6 8-6s8 2 8 6',plus:'M12 5v14M5 12h14',minus:'M5 12h14',clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',check:'M5 12.500l4.500 4.500L19 7',x:'M6 6l12 12M18 6L6 18',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',info:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 8h.01',warn:'M12 4l9 16H3zM12 10v4M12 17h.01',pin:'M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12zM12 11.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z',swap:'M4 8h14l-4-4M20 16H6l4 4',edit:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',cash:'M3 6h18v12H3zM12 15a3 3 0 100-6 3 3 0 000 6z',chart:'M4 20h16M7 16v-5M12 16V6M17 16v-8',team:'M9 11a3.500 3.500 0 100-7 3.500 3.500 0 000 7zM2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 4.500a3.500 3.500 0 010 6.500M18 14.500c2.200.8 3.500 2.700 3.500 5.500',store:'M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5',chat:'M4 5h16v11H9l-5 4z',brush:'M14 4l6 6-8 8H6v-6zM4 20h16',menu:'M4 6h16M4 12h16M4 18h16',star:'M12 3l2.700 5.700 6.300.9-4.500 4.400 1 6.200L12 17.300 6.500 20.200l1-6.200L3 9.600l6.300-.9z',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',mail:'M3 6h18v12H3zM3 7l9 7 9-7'};
+const ico=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const TYPES={earn:['plus','--color-earn',()=>L('Puntos ganados','Points earned')],redeem:['gift','--color-redeem',()=>L('Canje','Redemption')],expire:['clock','--color-expire',()=>L('Vencimiento','Expired')],adjust:['edit','--color-adjust',()=>L('Ajuste','Adjustment')]};
+const dot=t=>`<span class="dot" style="--k:var(${TYPES[t][1]})">${ico(TYPES[t][0])}</span>`;
+
+/* Flat drawings: they stand in for the photographs of each restaurant */
+const ART={
+ pizza:'<circle cx="60" cy="50" r="34" fill="var(--a)"/><circle cx="60" cy="50" r="27" fill="var(--b)"/><g fill="var(--c)"><circle cx="50" cy="42" r="5"/><circle cx="70" cy="40" r="5"/><circle cx="66" cy="60" r="5"/><circle cx="48" cy="60" r="4"/></g><path d="M60 50V16M60 50l29 17M60 50L31 67" stroke="var(--a)" stroke-width="2"/>',
+ tiramisu:'<path d="M28 40h64v36H28z" fill="var(--b)"/><path d="M28 34h64v10H28z" fill="var(--c)"/><path d="M28 54h64v7H28z" fill="var(--a)"/><path d="M20 78h80" stroke="var(--c)" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="30" r="4" fill="var(--a)"/>',
+ percent:'<circle cx="60" cy="50" r="32" fill="var(--a)"/><path d="M48 64l24-28" stroke="var(--b)" stroke-width="5" stroke-linecap="round"/><circle cx="49" cy="40" r="6" fill="var(--b)"/><circle cx="71" cy="60" r="6" fill="var(--b)"/>',
+ coffee:'<path d="M34 38h44v18a20 20 0 01-20 20h-4a20 20 0 01-20-20z" fill="var(--a)"/><path d="M78 43h6a8 8 0 010 16h-7" fill="none" stroke="var(--a)" stroke-width="5"/><ellipse cx="56" cy="39" rx="22" ry="5" fill="var(--c)"/><path d="M48 28c-4-5 4-7 0-12M62 28c-4-5 4-7 0-12" fill="none" stroke="var(--b)" stroke-width="3" stroke-linecap="round"/>',
+ lemon:'<path d="M42 28h36l-5 52H47z" fill="var(--b)"/><path d="M44 44h32l-3 36H47z" fill="var(--a)" opacity=".75"/><circle cx="78" cy="30" r="12" fill="var(--a)"/><circle cx="78" cy="30" r="7" fill="var(--b)"/><path d="M58 60l8-46" stroke="var(--c)" stroke-width="3" stroke-linecap="round"/>',
+ cap:'<path d="M32 60a27 27 0 0154 0z" fill="var(--a)"/><path d="M30 60h62c10 0 14 6 14 10H30z" fill="var(--c)"/><circle cx="59" cy="33" r="4" fill="var(--c)"/>',
+ roll:'<circle cx="60" cy="50" r="31" fill="var(--a)"/><path d="M60 50c0-6 9-5 9 2s-9 12-17 7-9-20 2-26 28 2 28 18-14 26-27 25" fill="none" stroke="var(--b)" stroke-width="5" stroke-linecap="round"/>'};
+const art=k=>`<svg class="art" viewBox="0 0 120 100" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${ART[k]||ART.percent}</svg>`;
+const qr=c=>{let h=7;for(const x of c)h=(h*31+x.charCodeAt(0))>>>0;let d='';const eye=(x,y)=>x<8&&y<8||x>12&&y<8||x<8&&y>12;for(let y=0;y<21;y++)for(let x=0;x<21;x++){h=(Math.imul(h,1664525)+1013904223)>>>0;if(!eye(x,y)&&h>>>31)d+=`M${x} ${y}h1v1h-1z`}for(const [x,y] of [[0,0],[14,0],[0,14]])d+=`M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z`;return `<div class="qr"><svg viewBox="0 0 21 21" role="img" aria-label="${L('QR ilustrativo del código','Illustrative QR of the code')} ${c}"><path fill="currentColor" shape-rendering="crispEdges" d="${d}"/></svg></div>`};
+
+let toastT;const toast=m=>{$('#toast').textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').textContent='',3600)};
+const modal=h=>{const d=$('#dlg');d.innerHTML=h;if(!d.open)d.showModal()};
+const closeModal=()=>$('#dlg').close();
+const langs=()=>`<div class="chips" role="group" aria-label="${L('Idioma','Language')}">${[['es','Español'],['en','English']].map(([k,n])=>`<button class="chip" data-a="lang" data-v="${k}" aria-pressed="${pref.lang===k}">${n}</button>`).join('')}</div>`;
+const sw=(label,on,a,v='')=>`<label class="switch"><span>${label}</span><input type="checkbox" role="switch" data-c="${a}" data-v="${v}" ${on?'checked':''}></label>`;
+
+/* Events: data-a on click, data-c on change, data-f on submit */
+const A={lang:v=>setPref('lang',v),reset:resetDemo,close:closeModal},C={dark:(v,el)=>setPref('dark',el.checked)},F={};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a]?.(b.dataset.v,b)});
+document.addEventListener('change',e=>{const b=e.target.closest('[data-c]');if(b)C[b.dataset.c]?.(b.dataset.v,b)});
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-f]');if(f){e.preventDefault();$$('.err[role=alert]',f).forEach(x=>x.textContent='');F[f.dataset.f]?.(Object.fromEntries(new FormData(f)),f)}});
+const fail=(f,m)=>{const x=$('.err',f);x.innerHTML=ico('warn')+`<span>${esc(m)}</span>`;f.querySelector('input:not([type=hidden])')?.focus()};
+const err='<p class="err" role="alert"></p>';
+function paint(){document.documentElement.lang=pref.lang;document.documentElement.dataset.theme=pref.dark?'dark':'light';render()}
+
+let S={scr:'home',role:'admin',loc:'',prog:'pizza'};
+const admin=()=>S.role==='admin',MINE='sentrum';
+const go=(scr,x={})=>{Object.assign(S,x,{scr});render();scrollTo(0,0);$('#view h1')?.focus({preventScroll:true})};
+const h1=(t,b='')=>`<div class="line" style="flex-wrap:wrap"><h1 tabindex="-1">${t}</h1>${b}</div>`;
+const WEEK={sentrum:[[620,140],[680,210],[590,190],[710,260],[760,240],[820,330],[790,380],[910,420]],havna:[[410,90],[450,120],[430,160],[480,150],[520,210],[500,190],[560,240],[610,260]],torget:[[180,30],[210,60],[190,50],[240,90],[260,80],[250,120],[290,110],[310,140]]};
+const KP={sentrum:{open:6240,act:312,cost:4180,days:24,exp:[410,530,690],expc:[38,51,62]},havna:{open:4115,act:204,cost:2650,days:27,exp:[265,340,455],expc:[24,33,41]},torget:{open:1580,act:118,cost:930,days:19,exp:[60,95,130],expc:[9,14,18]}};
+const wk=k=>WEEK[k]||Array.from({length:8},()=>[0,0]),kp=k=>KP[k]||{open:0,act:0,cost:0,days:0,exp:[0,0,0],expc:[0,0,0]};
+const scope=()=>S.loc?[S.loc]:Object.keys(LOCS);
+const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
+const pct=(a,b)=>!b?L('sin datos anteriores','no earlier data'):`${a>=b?'+':'−'}${nf(Math.abs(Math.round((a/b-1)*100)))} %`;
+const roleName=r=>({admin:L('Administrador','Admin'),manager:L('Gerente del local','Location manager'),waiter:L('Camarero','Waiter')}[r]);
+const kindName=r=>r.kind==='item'?L('Artículo','Item'):`${r.pct} % ${r.kind==='order'?L('en el pedido','off the order'):L('en un producto','off a product')}`;
+const pend=t=>`<span class="tag" style="--k:var(--color-warning)">${ico('clock')}${t}</span>`;
+const opt=(v,t,s)=>`<option value="${esc(v)}" ${s?'selected':''}>${esc(t)}</option>`;
+const day=t=>{const d=new Date(t);return new Date(t-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const claims=()=>[['Kari Moen',11,14],['Ola Strand',7,9],[db.customer.name,db.sales.filter(s=>s.who===db.customer.code&&Date.now()-s.at>36e5).length+1,6]];
+
+const V={
+home(){const ks=scope(),xs=ks.filter(k=>db.progs[LOCS[k].prog].months),dk=ks.filter(k=>kp(k).days),w=Array.from({length:8},(_,i)=>[sum(ks,k=>wk(k)[i][0]),sum(ks,k=>wk(k)[i][1])]),max=Math.max(400,Math.ceil(Math.max(...w.flat())/400)*400),f=(a,b,j)=>sum(w.slice(a,b),x=>x[j]),name=i=>date(Date.now()-(7-i)*7*DAY);
+const low=db.answers.filter(a=>a.a.some(x=>x.n&&x.n<3)&&(!S.loc||a.loc===S.loc)),out=db.rewards.filter(r=>r.stock&&ks.some(l=>placesOf(r).includes(l)&&!inStock(r,l)));
+return `<div class="stack big">${h1(L('Inicio','Home'))}<p class="muted">${S.loc?esc(LOCS[S.loc].name):L('Todos los locales','All locations')} · ${L('últimas cuatro semanas, comparadas con las cuatro anteriores','last four weeks, compared with the four before')}</p>
+<section class="kpis" aria-label="${L('Indicadores','Indicators')}">${[[L('Puntos otorgados','Points issued'),nf(f(4,8,0)),pct(f(4,8,0),f(0,4,0))],[L('Puntos canjeados','Points redeemed'),nf(f(4,8,1)),pct(f(4,8,1),f(0,4,1))],[L('Puntos pendientes de canje','Points outstanding'),nf(sum(ks,k=>kp(k).open)),L('saldo de los clientes','held by customers')],[L('Puntos por vencer','Points about to expire'),nf(sum(xs,k=>kp(k).exp[0])),xs.length?L('en los próximos 30 días','in the next 30 days'):L('el programa no tiene vencimiento','the program has no expiry')],[L('Clientes activos','Active customers'),nf(sum(ks,k=>kp(k).act)),L('con al menos una compra','with at least one purchase')],[L('Costo de las recompensas','Cost of rewards'),nok(sum(ks,k=>kp(k).cost)),L('según el costo cargado','from the cost entered')],[L('Tiempo hasta el canje','Time to redemption'),dk.length?nf(Math.round(sum(dk,k=>kp(k).days)/dk.length))+' '+L('días','days'):'–',L('promedio','average')]].map(([a,b,c])=>`<div><span class="sm muted">${a}</span><b class="num">${b}</b><span class="sm muted">${c}</span></div>`).join('')}</section>
+<section class="stack"><div class="line" style="flex-wrap:wrap"><h2>${L('Puntos por semana','Points per week')}</h2><p class="legend"><span><i style="background:var(--color-earn)"></i>${L('Otorgados','Issued')}</span><span><i style="background:var(--color-redeem)"></i>${L('Canjeados','Redeemed')}</span></p></div>
+<div class="chart"><div class="ax num">${[4,3,2,1,0].map(i=>`<span>${nf(max/4*i)}</span>`).join('')}</div><div class="plot">${w.map(([a,b],i)=>`<button class="wk" aria-label="${name(i)}: ${nf(a)} ${L('otorgados','issued')}, ${nf(b)} ${L('canjeados','redeemed')}"><i style="height:${a/max*100}%;background:var(--color-earn)"></i><i style="height:${b/max*100}%;background:var(--color-redeem)"></i><span class="tip"><b>${L('Semana del','Week of')} ${name(i)}</b><br>${nf(a)} ${L('otorgados','issued')}<br>${nf(b)} ${L('canjeados','redeemed')}</span></button>`).join('')}</div><div class="xl">${w.map((_,i)=>`<span>${name(i)}</span>`).join('')}</div></div>
+<details><summary>${L('Ver los datos en una tabla','See the data as a table')}</summary><div class="wrap"><table><thead><tr><th>${L('Semana','Week')}</th><th class="r">${L('Otorgados','Issued')}</th><th class="r">${L('Canjeados','Redeemed')}</th></tr></thead><tbody>${w.map(([a,b],i)=>`<tr><td>${name(i)}</td><td class="r num">${nf(a)}</td><td class="r num">${nf(b)}</td></tr>`).join('')}</tbody></table></div></details></section>
+<section class="stack tight"><h2>${L('Puntos por vencer','Points about to expire')}</h2><p class="muted">${L('Saldo que los clientes pierden si no lo canjean antes. Se asigna al local donde se ganó.','Balance customers lose unless they redeem it first. It is counted at the location where it was earned.')}</p>${xs.length?`<div class="wrap"><table><thead><tr><th>${L('Vencen en','Expire in')}</th><th class="r">${L('Puntos','Points')}</th><th class="r">${L('Clientes','Customers')}</th></tr></thead><tbody>${[L('Próximos 30 días','Next 30 days'),L('De 31 a 60 días','31 to 60 days'),L('De 61 a 90 días','61 to 90 days')].map((t,i)=>`<tr><th>${t}</th><td class="r num">${nf(sum(xs,k=>kp(k).exp[i]))}</td><td class="r num">${nf(sum(xs,k=>kp(k).expc[i]))}</td></tr>`).join('')}</tbody></table></div>`:`<p>${L('Los puntos de este programa no vencen.','The points of this program do not expire.')}</p>`}</section>
+<section class="stack tight"><h2>${L('Para revisar','To review')}</h2><ul class="rows">${out.map(r=>`<li>${ico('gift')}<span class="grow">${esc(tx(r))}: ${L('agotada en','out of stock at')} ${ks.filter(l=>placesOf(r).includes(l)&&!inStock(r,l)).map(l=>esc(LOCS[l].name)).join(', ')}</span><button class="btn alt sm" data-a="edit" data-v="${r.id}">${L('Editar','Edit')}</button></li>`).join('')}${low.map(a=>`<li>${ico('chat')}<span class="grow">${L('Puntuación baja en','Low score at')} ${esc(LOCS[a.loc].name)}: ${esc(a.who||L('respuesta anónima','anonymous answer'))}</span><button class="btn alt sm" data-a="go" data-v="reports">${L('Ver','View')}</button></li>`).join('')}<li>${ico('clock')}<span class="grow">${claims()[0][0]}: ${claims()[0][1]} ${L('compras reclamadas después este mes','purchases claimed later this month')}</span><button class="btn alt sm" data-a="go" data-v="reports">${L('Ver','View')}</button></li></ul></section></div>`},
+rewards(){const l=db.rewards.filter(r=>!S.loc||placesOf(r).includes(S.loc));return `<div class="stack">${h1(L('Recompensas','Rewards'),`<button class="btn" data-a="edit" data-v="">${ico('plus')}${L('Crear recompensa','Create reward')}</button>`)}<p class="muted">${admin()?L('Las del programa valen en todos sus locales. Las de un local se canjean solo allí.','Program rewards work at every location. Location rewards are redeemed only there.'):L('El gerente crea y edita las recompensas de su local.','The manager creates and edits the rewards of their location.')}</p>${l.length?`<div class="wrap"><table><thead><tr><th>${L('Recompensa','Reward')}</th><th>${L('Tipo','Type')}</th><th>${L('Dónde','Where')}</th><th class="r">${L('Puntos','Points')}</th><th>${L('Oferta','Offer')}</th><th>${L('Stock','Stock')}</th><th><span class="vh">${L('Acciones','Actions')}</span></th></tr></thead><tbody>${l.map(r=>`<tr><td><b>${esc(tx(r))}</b></td><td>${kindName(r)}</td><td>${r.loc?esc(LOCS[r.loc].name):esc(db.progs[r.prog].name)}</td><td class="r num">${nf(r.cost)}</td><td>${onOffer(r)?`<span class="tag" style="--k:var(--color-success)">${ico('check')}${nf(r.offer.cost)}, ${L('hasta','until')} ${date(r.offer.to)}</span>`:r.offer?`<span class="sm muted">${r.offer.from>Date.now()?L('Desde','From')+' '+date(r.offer.from):L('Terminada','Ended')}</span>`:'–'}</td><td class="sm">${r.stock?placesOf(r).map(k=>`${esc(LOCS[k].name)}: <b class="num">${r.stock[k]??0}</b>`).join('<br>'):L('Sin control','Not tracked')}</td><td class="r">${admin()||r.loc===MINE?`<button class="ib" data-a="edit" data-v="${r.id}" aria-label="${L('Editar','Edit')} ${esc(tx(r))}">${ico('edit')}</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:`<p>${L('Todavía no hay recompensas.','No rewards yet.')}</p>`}<div class="note">${ico('info')}<span>${L('Los descuentos se aplican a mano en el sistema de comandas. El alcohol no se ofrece como recompensa.','Discounts are applied by hand in the order system. Alcohol is never offered as a reward.')}</span></div></div>`},
+reports(){const a=db.answers.filter(x=>!S.loc||x.loc===S.loc);return `<div class="stack big">${h1(L('Reportes','Reports'))}
+<section class="stack tight"><h2>${L('Ganados en un local, gastados en otro','Earned at one location, spent at another')}</h2><p class="muted">${L('Muestra qué local entrega recompensas pagadas con puntos de otro.','Shows which location hands over rewards paid with points from another.')}</p><div class="wrap"><table><thead><tr><th>${L('Ganados en','Earned at')}</th><th class="r">${L('Gastados en','Spent at')} Lumo Sentrum</th><th class="r">${L('Gastados en','Spent at')} Lumo Havna</th></tr></thead><tbody><tr><th>Lumo Sentrum</th><td class="r num">${nf(1040)}</td><td class="r num"><b>${nf(330)}</b></td></tr><tr><th>Lumo Havna</th><td class="r num"><b>${nf(330)}</b></td><td class="r num">${nf(570)}</td></tr></tbody></table></div></section>
+<section class="stack tight"><h2>${L('Cuentas con muchos reclamos','Accounts with many claims')}</h2><p class="muted">${L('Compras cargadas después con el código. Ninguna cuenta se bloquea sola: el gerente revisa y decide.','Purchases entered later with the code. No account is blocked automatically: the manager reviews and decides.')}</p><div class="wrap"><table><thead><tr><th>${L('Cliente','Customer')}</th><th class="r">${L('Reclamos este mes','Claims this month')}</th><th class="r">${L('Compras totales','Total purchases')}</th></tr></thead><tbody>${claims().map(([n,c,t])=>`<tr><td>${esc(n)}</td><td class="r num">${c}</td><td class="r num">${Math.max(c,t)}</td></tr>`).join('')}</tbody></table></div></section>
+<section class="stack tight"><h2>${L('Respuestas de la encuesta','Survey answers')}</h2>${a.length?`<ul class="rows">${[...a].reverse().map(x=>`<li style="align-items:flex-start">${ico('chat')}<div class="grow"><b>${esc(x.who||L('Anónima','Anonymous'))}</b> <span class="sm muted">${esc(LOCS[x.loc].name)}, ${date(x.at)}</span>${x.a.filter(q=>q.n||q.t).map(q=>`<p>${esc(L(q.q,q.qe||q.q))} ${q.n?`<b class="num">${q.n} ${L('de','of')} 5</b>`:''} ${esc(q.t)}</p>`).join('')}</div></li>`).join('')}</ul>`:`<p class="muted">${L('Todavía no hay respuestas. Aparecen aquí al responder la encuesta en el prototipo del cliente.','No answers yet. They show here after answering the survey in the customer prototype.')}</p>`}</section>
+<div class="note" style="--k:var(--color-warning)">${ico('clock')}<span>${L('Por definir: con qué frecuencia y por qué canal se envían los reportes, y el retorno publicitario (Q-30).','To be defined: how often and by which channel reports are sent, and the advertising return (Q-30).')}</span></div></div>`},
+staff(){const l=db.staff.filter(s=>admin()||s.loc===MINE);return `<div class="stack">${h1(L('Personal','Staff'),admin()?`<button class="btn" data-a="invite">${ico('plus')}${L('Invitar','Invite')}</button>`:'')}<p class="muted">${L('Cada persona tiene su cuenta. Siempre queda al menos un administrador.','Each person has their own account. At least one admin always remains.')}</p><div class="wrap"><table><thead><tr><th>${L('Nombre','Name')}</th><th>${L('Rol','Role')}</th><th>${L('Local','Location')}</th><th>${L('N.º en comandas','Order system no.')}</th><th>${L('Estado','Status')}</th></tr></thead><tbody>${l.map(s=>`<tr><td><b>${esc(s.name)}</b><br><span class="sm muted">${esc(s.email)}</span></td><td>${roleName(s.role)}</td><td>${s.loc?esc(LOCS[s.loc].name):L('Todos','All')}</td><td class="num">${esc(s.num||'–')}</td><td>${s.st==='active'?`<span class="tag" style="--k:var(--color-success)">${ico('check')}${L('Activo','Active')}</span>`:pend(L('Invitado','Invited'))}</td></tr>`).join('')}</tbody></table></div><div class="note" style="--k:var(--color-warning)">${ico('clock')}<span>${L('Por definir: qué puede hacer cada rol (Q-15). Lo que ve el gerente aquí es una propuesta.','To be defined: what each role can do (Q-15). What the manager sees here is a proposal.')}</span></div></div>`},
+program(){const p=db.progs[S.prog];return `<div class="stack">${h1(L('Programas y locales','Programs and locations'),`<div class="chips"><button class="btn" data-a="newloc">${ico('plus')}${L('Crear local','Create location')}</button><button class="btn alt" data-a="newprog">${ico('plus')}${L('Crear programa','Create program')}</button></div>`)}<div class="chips" role="group" aria-label="${L('Programa','Program')}">${Object.entries(db.progs).map(([k,x])=>`<button class="chip" data-a="prog" data-v="${k}" aria-pressed="${S.prog===k}">${esc(x.name)}</button>`).join('')}</div><div class="two"><form class="form" data-f="prog" novalidate><h2>${L('Reglas','Rules')}</h2><label class="field"><span>${L('Nombre del programa','Program name')}</span><input name="name" value="${esc(p.name)}"></label><label class="field"><span>${L('Monto por cada punto (NOK)','Amount per point (NOK)')}</span><input name="rate" type="number" min="1" value="${p.rate}"></label><div class="pair"><label class="field"><span>${L('Vencimiento de los puntos','Points expiry')}</span><select name="months">${[0,12,24,36].map(m=>opt(m,m?`${m} ${L('meses','months')}`:L('Sin vencimiento','No expiry'),p.months===m)).join('')}</select></label><label class="field"><span>${L('Plazo para reclamar','Period to claim')}</span><select name="claim">${[1,2,3].map(m=>opt(m,`${m} ${m===1?L('mes','month'):L('meses','months')}`,p.claim===m)).join('')}</select></label></div><p class="sm muted">${L('Los puntos se redondean hacia arriba y se calculan sobre el monto final del ticket. Un cambio nunca modifica puntos ya otorgados.','Points are rounded up and based on the final ticket amount. A change never alters points already issued.')}</p>${err}<button class="btn save">${L('Guardar','Save')}</button></form><section class="stack tight"><h2>${L('Locales del programa','Program locations')}</h2><p class="muted">${L('Comparten el saldo de cada cliente.','They share each customer balance.')}</p>${openProgs().includes(S.prog)?`<ul class="rows">${Object.entries(LOCS).filter(([,l])=>l.prog===S.prog).map(([k,l])=>`<li>${ico('store')}<span class="grow">${esc(l.name)}</span><button class="ib" data-a="newloc" data-v="${k}" aria-label="${L('Editar','Edit')} ${esc(l.name)}">${ico('edit')}</button></li>`).join('')}</ul>`:`<div class="note" style="--k:var(--color-warning)">${ico('warn')}<span>${L('Este programa todavía no tiene locales. Los clientes no lo ven hasta que tenga al menos uno.','This program has no locations yet. Customers do not see it until it has at least one.')}</span></div>`}</section></div></div>`},
+survey(){const q=db.survey;return `<div class="stack">${h1(L('Encuesta','Survey'))}${sw(`<b>${L('Encuesta activada','Survey switched on')}</b><br><span class="sm muted">${L('Aparece después de recibir los puntos. El cliente siempre puede omitirla.','It shows after receiving the points. The customer can always skip it.')}</span>`,q.on,'son')}${q.on?`<div class="two"><label class="field"><span>${L('Frecuencia por cliente','Frequency per customer')}</span><select data-c="sev">${opt('each',L('Después de cada compra','After every purchase'),q.every==='each')}${opt('week',L('Una vez por semana','Once a week'),q.every==='week')}${opt('month',L('Una vez por mes','Once a month'),q.every==='month')}</select></label><label class="field"><span>${L('Quién respondió','Who answered')}</span><select data-c="san">${opt('0',L('Mostrar al cliente','Show the customer'),!q.anon)}${opt('1',L('Respuestas anónimas','Anonymous answers'),q.anon)}</select></label></div><div class="line" style="flex-wrap:wrap;margin-top:var(--space-4)"><h2>${L('Preguntas','Questions')}</h2><button class="btn alt" data-a="addq">${ico('plus')}${L('Agregar pregunta','Add question')}</button></div>${q.qs.length?q.qs.map((x,i)=>`<fieldset class="qrow" style="border-inline:0;border-top:0;margin:0"><legend class="vh">${L('Pregunta','Question')} ${i+1}</legend><div class="two" style="gap:var(--space-4)"><label class="field"><span>${L('Pregunta','Question')} ${i+1} · Español</span><input data-c="qes" data-v="${i}" value="${esc(x.es)}"></label><label class="field"><span>English</span><input data-c="qen" data-v="${i}" value="${esc(x.en)}"></label></div><div class="line" style="flex-wrap:wrap"><label class="switch"><input type="checkbox" role="switch" data-c="qsc" data-v="${i}" ${x.scale?'checked':''}><span>${L('Escala de 1 a 5','Scale from 1 to 5')}</span></label><label class="line"><span class="sm">${L('Texto','Text')}</span><select data-c="qtx" data-v="${i}" style="min-height:44px;border-radius:var(--radius-lg);padding:0 var(--space-3);background:var(--color-bg);border:1px solid var(--color-text-muted)">${opt('none',L('Sin texto','No text'),x.text==='none')}${opt('opt',L('Opcional','Optional'),x.text==='opt')}${opt('req',L('Obligatorio','Required'),x.text==='req')}</select></label><button class="ib" data-a="delq" data-v="${i}" aria-label="${L('Quitar la pregunta','Remove question')} ${i+1}">${ico('trash')}</button></div>${!x.scale&&x.text==='none'?`<p class="err">${ico('warn')}${L('La pregunta necesita escala, texto o ambos.','The question needs a scale, text or both.')}</p>`:''}</fieldset>`).join(''):`<p class="muted">${L('Sin preguntas, la encuesta no se muestra.','Without questions, the survey is not shown.')}</p>`}<p class="sm muted">${L('Los cambios se guardan al instante.','Changes are saved at once.')}</p>`:''}</div>`},
+theme(){const p=db.progs[S.prog],c=p.color,ok=contrast(c,'#FFFFFF');return `<div class="stack">${h1(L('Marca','Brand'))}<div class="chips" role="group" aria-label="${L('Programa','Program')}">${Object.entries(db.progs).map(([k,x])=>`<button class="chip" data-a="prog" data-v="${k}" aria-pressed="${S.prog===k}">${esc(x.name)}</button>`).join('')}</div><div class="two"><section class="stack"><label class="field"><span>${L('Color principal','Primary color')}</span><span class="swatch"><input type="color" value="${c}" data-c="color"><span class="num">${c.toUpperCase()}</span></span></label><div class="note" style="--k:var(${ok>=4.5?'--color-success':'--color-warning'})">${ico(ok>=4.5?'check':'warn')}<span>${ok>=4.5?L('El contraste es suficiente para leer los textos.','The contrast is enough to read the texts.'):L('El color es muy claro. En la app se oscurece para que los textos se lean.','The color is too light. The app darkens it so texts stay readable.')}</span></div>${sw(L('Permitir el tema oscuro a los clientes','Let customers use the dark theme'),db.darkOn,'don')}<p class="sm muted">${L('El cambio se ve al instante en el prototipo del cliente.','The change shows at once in the customer prototype.')}</p></section><div class="two">${[0,1].filter(d=>!d||db.darkOn).map(d=>`<figure class="stack tight"><figcaption class="sm muted">${d?L('Tema oscuro','Dark theme'):L('Tema claro','Light theme')}</figcaption><div class="mini" data-mini="${d}" ${d?'data-theme="dark"':''}><div><p class="sm">${esc(p.name)}</p><b style="font-size:var(--font-size-xl)">148</b> ${L('puntos','points')}</div><span class="btn">${L('Escanear','Scan')}</span></div></figure>`).join('')}</div></div></div>`}
+};
+const NAV=()=>[['home','home',L('Inicio','Home'),1],['rewards','gift',L('Recompensas','Rewards'),1],['reports','chart',L('Reportes','Reports'),1],['staff','team',L('Personal','Staff'),1],['program','store',L('Programas y locales','Programs and locations'),0],['survey','chat',L('Encuesta','Survey'),0],['theme','brush',L('Marca','Brand'),0]].filter(x=>x[3]||admin());
+function render(){
+ if(!NAV().some(x=>x[0]===S.scr))S.scr='home';if(!admin())S.loc=MINE;
+ $('#app').classList.toggle('min',!!pref.min);
+ $('#side').setAttribute('aria-label',L('Principal','Main'));
+ $('#side').innerHTML=`<p class="brand">Grupo Lumo</p>${NAV().map(([k,i,t])=>`<button data-a="go" data-v="${k}" title="${t}" ${S.scr===k?'aria-current="page"':''}>${ico(i)}<span>${t}</span></button>`).join('')}<div class="sp"></div><a href="customer.html" target="_blank" title="${L('Abrir cliente','Open customer')}">${ico('user')}<span>${L('Abrir cliente','Open customer')}</span></a><a href="waiter.html" target="_blank" title="${L('Abrir camarero','Open waiter')}">${ico('cash')}<span>${L('Abrir camarero','Open waiter')}</span></a><button class="colbtn" data-a="min" aria-expanded="${!pref.min}" title="${L('Contraer el menú','Collapse the menu')}">${ico('menu')}<span>${L('Contraer','Collapse')}</span></button>`;
+ $('#top').innerHTML=`<div class="pick"><label><span class="vh">${L('Ver como','View as')}</span><select data-c="role">${opt('admin',`${L('Ver como','View as')}: ${roleName('admin')}`,admin())}${opt('manager',`${L('Ver como','View as')}: ${roleName('manager')}`,!admin())}</select></label><label><span class="vh">${L('Local','Location')}</span><select data-c="loc" ${admin()?'':'disabled'}>${opt('',L('Todos los locales','All locations'),!S.loc)}${Object.entries(LOCS).map(([k,l])=>opt(k,l.name,S.loc===k)).join('')}</select></label></div><div class="pick"><select data-c="lang" aria-label="${L('Idioma','Language')}">${opt('es','Español',pref.lang==='es')}${opt('en','English',pref.lang==='en')}</select><button class="chip" data-a="dark" aria-pressed="${pref.dark}">${L('Tema oscuro','Dark theme')}</button><button class="chip" data-a="reset">${L('Reiniciar la demostración','Restart demonstration')}</button></div>`;
+ $('#view').innerHTML=V[S.scr]();
+ $$('[data-mini]').forEach(e=>{const d=e.dataset.mini==='1';tenant(db.progs[S.prog].color,d,e);if(!d)for(const [k,v] of [['--color-bg','#FFFDFA'],['--color-text','#2A2420']])e.style.setProperty(k,v)});
+}
+const form=r=>`<form class="form" data-f="reward" novalidate><h2>${r.id?L('Editar recompensa','Edit reward'):L('Crear recompensa','Create reward')}</h2><input type="hidden" name="id" value="${r.id||''}"><div class="pair"><label class="field"><span>${L('Nombre en español','Name in Spanish')}</span><input name="es" value="${esc(r.es||'')}"></label><label class="field"><span>${L('Nombre en inglés','Name in English')}</span><input name="en" value="${esc(r.en||'')}"></label></div>
+<div class="pair"><label class="field"><span>${L('Tipo','Type')}</span><select name="kind" data-c="rk">${opt('item',L('Artículo','Item'),r.kind==='item')}${opt('order',L('Descuento en todo el pedido','Discount on the order'),r.kind==='order')}${opt('product',L('Descuento en un producto','Discount on a product'),r.kind==='product')}</select></label><label class="field" id="fp" ${r.kind==='item'?'hidden':''}><span>${L('Porcentaje (100 es gratis)','Percentage (100 is free)')}</span><input name="pct" type="number" min="1" max="100" value="${r.pct||10}"></label></div>
+<div class="pair"><label class="field"><span>${L('Dónde se canjea','Where it is redeemed')}</span><select name="where">${admin()?Object.entries(db.progs).map(([k,p])=>opt('p:'+k,`${L('Programa','Program')}: ${p.name}`,!r.loc&&r.prog===k)).join(''):''}${Object.entries(LOCS).filter(([k])=>admin()||k===MINE).map(([k,l])=>opt('l:'+k,`${L('Solo en','Only at')} ${l.name}`,r.loc===k||(!r.id&&!admin()))).join('')}</select></label><label class="field"><span>${L('Costo en puntos','Cost in points')}</span><input name="cost" type="number" min="1" value="${r.cost||''}"></label></div>
+${`<label class="switch"><span>${L('Poner en oferta','Put on offer')}</span><input type="checkbox" role="switch" name="off" data-c="tog" data-v="fo" ${r.offer?'checked':''}></label>`}<div class="pair" id="fo" ${r.offer?'':'hidden'}><label class="field"><span>${L('Puntos en oferta','Offer points')}</span><input name="ocost" type="number" min="1" value="${r.offer?.cost||''}"></label><label class="field"><span>${L('Desde','From')}</span><input name="from" type="date" value="${day(r.offer?.from||Date.now())}"></label><label class="field"><span>${L('Hasta','Until')}</span><input name="to" type="date" value="${day(r.offer?.to||Date.now()+30*DAY)}"></label></div>
+<label class="switch"><span>${L('Controlar stock por local','Track stock per location')}</span><input type="checkbox" role="switch" name="stk" data-c="tog" data-v="fs" ${r.stock?'checked':''}></label><div class="pair" id="fs" ${r.stock?'':'hidden'}>${Object.entries(LOCS).filter(([k])=>admin()||k===MINE).map(([k,l])=>`<label class="field"><span>${esc(l.name)}</span><input name="st_${k}" type="number" min="0" value="${r.stock?.[k]??0}"></label>`).join('')}</div>${err}<div class="line" style="flex-wrap:wrap"><button class="btn">${L('Guardar','Save')}</button><button type="button" class="btn text" data-a="close">${L('Cancelar','Cancel')}</button>${r.id?`<button type="button" class="btn bad" data-a="delr" data-v="${r.id}">${L('Eliminar','Delete')}</button>`:''}</div></form>`;
+F.reward=(d,f)=>{const c=+d.cost;if(!d.es.trim())return fail(f,L('Falta el nombre en español.','The Spanish name is missing.'));if(!(c>0&&Number.isInteger(c)))return fail(f,L('El costo tiene que ser un número entero mayor que cero.','The cost must be a whole number above zero.'));if(d.kind!=='item'&&!(+d.pct>=1&&+d.pct<=100))return fail(f,L('El porcentaje va de 1 a 100.','The percentage goes from 1 to 100.'));
+ let offer;if(d.off){const from=new Date(d.from+'T00:00').getTime(),to=new Date(d.to+'T23:59').getTime();if(!(+d.ocost>0&&+d.ocost<c))return fail(f,L('En oferta tiene que costar menos puntos que lo normal.','The offer must cost fewer points than usual.'));if(!(to>from))return fail(f,L('La fecha final tiene que ser posterior a la inicial.','The end date must be after the start date.'));offer={cost:+d.ocost,from,to}}
+ const [t,k]=d.where.split(':'),old=db.rewards.find(r=>r.id===d.id),r=Object.assign(old||{id:'r'+Date.now(),art:d.kind==='item'?'tiramisu':'percent',cat:d.kind==='item'?'food':'discount'},{es:d.es.trim(),en:d.en.trim(),kind:d.kind,cost:c,prog:t==='p'?k:LOCS[k].prog,loc:t==='l'?k:''});
+ r.pct=d.kind==='item'?undefined:+d.pct;r.offer=offer;r.stock=undefined;if(d.stk){r.stock={};placesOf(r).forEach(l=>r.stock[l]=Math.max(0,parseInt(d['st_'+l])||0))}
+ if(!old)db.rewards.push(r);save();closeModal();render();toast(L('Recompensa guardada','Reward saved'))};
+F.prog=(d,f)=>{if(!d.name.trim())return fail(f,L('Falta el nombre del programa.','The program name is missing.'));if(!(+d.rate>=1))return fail(f,L('El monto por punto tiene que ser 1 o más.','The amount per point must be 1 or more.'));Object.assign(db.progs[S.prog],{name:d.name.trim(),rate:+d.rate,months:+d.months,claim:+d.claim});save();render();toast(L('Cambios guardados','Changes saved'))};
+F.invite=(d,f)=>{if(!d.name.trim())return fail(f,L('Falta el nombre.','The name is missing.'));if(!/^\S+@\S+\.\S+$/.test(d.email))return fail(f,L('Se necesita un email válido.','A valid email is needed.'));if(db.staff.some(s=>s.email===d.email))return fail(f,L('Ya hay una persona con ese email.','Someone already has that email.'));db.staff.push({name:d.name.trim(),email:d.email,role:d.role,loc:d.role==='admin'?'':d.loc,num:d.num,st:'invited'});save();closeModal();render();toast(L('Invitación registrada (no se envía en la demostración)','Invitation recorded (not sent in the demonstration)'))};
+const names=(o,n,skip)=>Object.entries(o).some(([k,x])=>k!==skip&&x.name.toLowerCase()===n.toLowerCase());
+F.newloc=(d,f)=>{const n=d.name.trim();if(!n)return fail(f,L('Falta el nombre del local.','The location name is missing.'));if(names(LOCS,n,d.k))return fail(f,L('Ya hay un local con ese nombre.','A location already has that name.'));
+ const k=d.k||'l'+Date.now();LOCS[k]={...LOCS[k],name:n,prog:d.prog};db.rewards.forEach(r=>{if(r.loc===k)r.prog=d.prog;else if(!r.loc&&r.stock&&r.prog===d.prog)r.stock[k]??=0});save();closeModal();go('program',{prog:d.prog});toast(d.k?L('Local guardado','Location saved'):L('Local creado','Location created'))};
+F.newprog=(d,f)=>{const n=d.name.trim();if(!n)return fail(f,L('Falta el nombre del programa.','The program name is missing.'));if(names(db.progs,n))return fail(f,L('Ya hay un programa con ese nombre.','A program already has that name.'));if(!(+d.rate>=1))return fail(f,L('El monto por punto tiene que ser 1 o más.','The amount per point must be 1 or more.'));
+ const k='p'+Date.now();db.progs[k]={name:n,color:d.color,rate:+d.rate,months:+d.months,claim:1};save();closeModal();go('program',{prog:k});toast(L('Programa creado. Falta agregarle un local.','Program created. It still needs a location.'))};
+Object.assign(A,{newloc(k){const l=LOCS[k];modal(`<form class="form" data-f="newloc" novalidate><h2>${l?L('Editar local','Edit location'):L('Crear local','Create location')}</h2><input type="hidden" name="k" value="${l?k:''}"><label class="field"><span>${L('Nombre del local','Location name')}</span><input name="name" autocomplete="off" value="${esc(l?.name||'')}"></label><label class="field"><span>${L('Programa','Program')}</span><select name="prog">${Object.entries(db.progs).map(([p,x])=>opt(p,x.name,p===(l?.prog||S.prog))).join('')}</select></label><p class="sm muted">${l?L('Si cambia de programa, los puntos ya otorgados quedan en el programa anterior.','If the program changes, points already issued stay in the previous program.'):L('Sus clientes suman y canjean con el saldo de ese programa.','Its customers earn and redeem with the balance of that program.')}</p>${err}<div class="line"><button class="btn">${L('Guardar','Save')}</button><button type="button" class="btn text" data-a="close">${L('Cancelar','Cancel')}</button></div></form>`)},
+ newprog:()=>modal(`<form class="form" data-f="newprog" novalidate><h2>${L('Crear programa','Create program')}</h2><p class="muted">${L('Un programa nuevo tiene su propio saldo: los puntos no pasan de un programa a otro.','A new program has its own balance: points do not move between programs.')}</p><label class="field"><span>${L('Nombre del programa','Program name')}</span><input name="name" autocomplete="off"></label><div class="pair"><label class="field"><span>${L('Monto por cada punto (NOK)','Amount per point (NOK)')}</span><input name="rate" type="number" min="1" value="10"></label><label class="field"><span>${L('Vencimiento de los puntos','Points expiry')}</span><select name="months">${[0,12,24,36].map(m=>opt(m,m?`${m} ${L('meses','months')}`:L('Sin vencimiento','No expiry'),m===24)).join('')}</select></label></div><label class="field"><span>${L('Color principal','Primary color')}</span><span class="swatch"><input type="color" name="color" value="#2F5FA7"></span></label>${err}<div class="line"><button class="btn">${L('Crear','Create')}</button><button type="button" class="btn text" data-a="close">${L('Cancelar','Cancel')}</button></div></form>`),
+ go:v=>go(v),min:()=>setPref('min',!pref.min),dark:()=>setPref('dark',!pref.dark),prog:v=>go(S.scr,{prog:v}),
+ edit:v=>modal(form(db.rewards.find(r=>r.id===v)||{kind:'item',prog:'pizza'})),
+ delr:v=>modal(`<div class="stack"><h2>${L('¿Eliminar la recompensa?','Delete the reward?')}</h2><p>${esc(tx(reward(v)))}. ${L('Los clientes dejan de verla. Los canjes ya hechos se conservan.','Customers stop seeing it. Past redemptions are kept.')}</p><div class="line"><button class="btn" data-a="close">${L('Conservar','Keep')}</button><button class="btn bad" data-a="delr2" data-v="${v}">${L('Eliminar','Delete')}</button></div></div>`),
+ delr2(v){db.rewards=db.rewards.filter(r=>r.id!==v);save();closeModal();render();toast(L('Recompensa eliminada','Reward deleted'))},
+ invite:()=>modal(`<form class="form" data-f="invite" novalidate><h2>${L('Invitar a una persona','Invite a person')}</h2><label class="field"><span>${L('Nombre','Name')}</span><input name="name" autocomplete="off"></label><label class="field"><span>Email</span><input name="email" type="email" autocomplete="off"></label><div class="pair"><label class="field"><span>${L('Rol','Role')}</span><select name="role">${['waiter','manager','admin'].map(r=>opt(r,roleName(r))).join('')}</select></label><label class="field"><span>${L('Local','Location')}</span><select name="loc">${Object.entries(LOCS).map(([k,l])=>opt(k,l.name)).join('')}</select></label></div><label class="field"><span>${L('Número en el sistema de comandas (opcional)','Number in the order system (optional)')}</span><input name="num" inputmode="numeric"></label>${err}<div class="line"><button class="btn">${L('Invitar','Invite')}</button><button type="button" class="btn text" data-a="close">${L('Cancelar','Cancel')}</button></div></form>`),
+ addq(){db.survey.qs.push({es:'',en:'',scale:true,text:'none'});save();render();$$('[data-c=qes]').pop().focus()},delq(v){db.survey.qs.splice(+v,1);save();render()}});
+const sv=(f)=>{f(db.survey);save();render()};
+Object.assign(C,{role:(v,el)=>go(S.scr,{role:el.value,loc:el.value==='admin'?'':MINE}),loc:(v,el)=>go(S.scr,{loc:el.value}),lang:(v,el)=>setPref('lang',el.value),son:(v,el)=>sv(s=>s.on=el.checked),sev:(v,el)=>sv(s=>s.every=el.value),san:(v,el)=>sv(s=>s.anon=el.value==='1'),qes:(v,el)=>{db.survey.qs[v].es=el.value;save()},qen:(v,el)=>{db.survey.qs[v].en=el.value;save()},qsc:(v,el)=>sv(s=>s.qs[v].scale=el.checked),qtx:(v,el)=>sv(s=>s.qs[v].text=el.value),color:(v,el)=>{db.progs[S.prog].color=el.value;save();render()},don:(v,el)=>{db.darkOn=el.checked;save();render()},rk:(v,el)=>{$('#fp').hidden=el.value==='item'},tog:(v,el)=>{$('#'+v).hidden=!el.checked}});
+window.onShared=()=>{if(['home','reports','rewards'].includes(S.scr)&&!$('#dlg').open)render()};
+paint();
+</script></body></html>

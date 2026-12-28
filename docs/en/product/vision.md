@@ -8,7 +8,7 @@ A customer loyalty platform for restaurants, sold as a **license**. End customer
 ## Who buys it
 - A single restaurant.
 - A franchise.
-- A restaurant group with several brands, which can share one points club across all of them.
+- A restaurant group with several brands, which can share one points program across all of them.
 
 ## Principles
 - **License, not custom development**: everything that varies is configuration ([`configuration.md`](configuration.md)).
@@ -17,7 +17,7 @@ A customer loyalty platform for restaurants, sold as a **license**. End customer
 - **Web only**: installable PWA, no app stores.
 
 ## Main flows
-1. **Earn**: waiter enters the amount → single-use QR code that expires in minutes → customer scans it → points credited.
+1. **Earn**: waiter enters the amount → single-use code, shown as QR and text → customer scans it, or enters it later on the website (D-44) → points credited.
 2. **Redeem**: customer picks a reward → time-limited redemption code → waiter validates it → points and stock deducted.
 
 What the system must do, item by item: [`../discovery/requirements.md`](../discovery/requirements.md).

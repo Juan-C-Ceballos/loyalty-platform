@@ -9,13 +9,14 @@ One term per concept, used the same way in docs, code and translations. The code
 | Party that holds the license | `organization` | organization | organización | organisasjon | organizzazione |
 | Commercial brand | `brand` | brand | marca | merkevare | marchio |
 | Physical restaurant | `location` | location | local | restaurant | locale |
-| Points club and its rules | `program` | program | programa | program | programma |
+| Points program and its rules (never "club") | `program` | program | programa | program | programma |
 | End customer | `customer` | customer | cliente | kunde | cliente |
+| Code that identifies the customer, only to earn | `customer_code` | customer code | código de cliente | kundekode | codice cliente |
 | Customer ↔ program relationship: the customer's wallet in a program | `membership` | membership (wallet) | membresía (billetera) | medlemskap | iscrizione |
 | Purchase recorded at the till | `purchase` | purchase | consumo | kjøp | consumazione |
 | Single-use QR code of a purchase | `purchase_token` | purchase code | código de consumo | kjøpskode | codice di acquisto |
 | Ledger entry | `points_transaction` | points transaction | movimiento de puntos | poengtransaksjon | movimento punti |
-| Item that can be obtained with points | `reward` | reward | recompensa | belønning | premio |
+| Item or discount that can be obtained with points | `reward` | reward | recompensa | belønning | premio |
 | Request for a reward | `redemption` | redemption | canje | innløsning | riscatto |
 | Level reached by a customer | `tier` | tier | nivel | nivå | livello |
 | Staff who serves the customer, adds points and validates redemptions | `waiter` | waiter | camarero | servitør | cameriere |
