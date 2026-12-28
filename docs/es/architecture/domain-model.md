@@ -66,7 +66,7 @@ flowchart TD
 | `program` | El programa de puntos | Puntos por unidad de moneda, vencimiento (D-22) |
 | `program_location` | Locales que participan en un programa | |
 | `customer` | La persona, cuenta **global** | Inicia sesión con un código de un solo uso por email o con Google (D-34); locale preferido; código de identificación, solo para sumar (D-45) |
-| `membership` | Cliente ↔ Programa: la **billetera** del cliente en ese programa | Una persona puede tener varias billeteras; los puntos se usan solo en los locales del programa (D-25) |
+| `membership` | Cliente ↔ Programa: la **billetera** del cliente en ese programa | Una persona puede tener varias billeteras; los puntos se usan solo en los locales del programa (D-25); se crea cuando el cliente se une, antes de sumar (D-58) |
 | `purchase` | Registrada por el local | Monto, número de ticket, camarero, local |
 | `purchase_token` | El código de una compra, mostrado como QR y como texto | Aleatorio, de un solo uso; válido durante el plazo de reclamo del programa (D-44). Un solo cliente por compra (D-43) |
 | `points_transaction` | Ledger, **insert-only** | Tipo: earn, redeem, expire, adjust. Registra el local de origen |
@@ -91,7 +91,7 @@ flowchart TD
 ## El código QR
 Un código QR fijo en la mesa no es válido (cualquiera puede escanearlo muchas veces). En cambio:
 1. El camarero ingresa el monto → el backend crea un `purchase_token` aleatorio, de un solo uso, válido durante el plazo de reclamo del programa (1 mes por defecto, D-44).
-2. El cliente lo escanea, o lo ingresa después en la página, inicia sesión y confirma la compra (D-54); en una sola transacción de base de datos el backend marca el token como usado y agrega un movimiento del ledger de tipo `earn` (los puntos acreditados). Escanearlo de nuevo no tiene efecto: el token ya está usado (D-21).
+2. El cliente lo escanea, o lo ingresa después en la página, inicia sesión, se une al programa si todavía no es miembro (D-58) y confirma la compra (D-54); en una sola transacción de base de datos el backend marca el token como usado y agrega un movimiento del ledger de tipo `earn` (los puntos acreditados). Escanearlo de nuevo no tiene efecto: el token ya está usado (D-21).
 3. El canje funciona a la inversa: el cliente muestra su código de canje y el camarero lo valida.
 
 ## Arquitectura de alto nivel

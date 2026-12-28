@@ -210,3 +210,11 @@ The platform has no rules, nor settings, on combining rewards. Whether several c
 
 ### D-57 · Products are promoted with a reward on offer
 2026-12-28. Answers Q-41. In the first version, a product or category is promoted with a reward on offer: between two dates it costs fewer points and appears first in the list, for example a dessert for 60 points instead of 100. It can be an item or a discount (D-52) and needs no integration. A benefit for buying the product waits for the integration with the order system (Q-26).
+
+### D-58 · The customer joins a program in the app before earning
+2026-12-28. Answers Q-44. A customer joins a program by an explicit step in the app: the app shows the program and its terms, and the customer accepts them once. Only then does the wallet exist and can receive points. A purchase never adds a customer to a program on its own.
+
+A customer who scans or claims a purchase of a program not joined yet is asked to join first; the code stays valid until it expires (D-44), so the purchase is not lost. With the customer code (D-45), the waiter sees that the customer has not joined and no points are credited; the purchase QR code is used instead.
+
+### D-59 · Only the admin creates locations and programs
+2026-12-28. Answers part of Q-15. The organization admin creates and edits locations and programs from the panel, without approval from the provider. The location manager and the waiter cannot. A program without locations is not shown to customers. When a location moves to another program, the points already issued stay in the previous one. Whether a subscription plan limits the number of locations is still open (Q-16).

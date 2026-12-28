@@ -18,8 +18,8 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - [ ] **Next: design system.** Inputs: `docs/en/design/inspiration.md`, D-15 and REQ-60 to REQ-66; the owner provides the remaining interface features. From them, define components, screens and final tokens in `docs/en/design/design-system.md` (replaces the v0 tokens of `brand.md`).
 - [x] First review sent and answered (`notes/2026-12-24-first-review-answers.md`).
 - [ ] **Decide the delivery model** (Q-23, `business/delivery-model.md`): it affects wallets, backoffice, hosting and price.
-- [ ] Second round with the product owner: wallets (Q-28), reports (Q-30), and the ideas of 2026-12-28 (Q-35, Q-39, Q-44).
-- [ ] Redesign the waiter screens for a phone in the prototype (D-38), with the feedback on wallets.
+- [ ] Second round with the product owner: wallets (Q-28), reports (Q-30), and the ideas of 2026-12-28 (Q-35, Q-39).
+- [x] Waiter screens redesigned for a phone in prototype v3 (D-38). The feedback on wallets is still pending (Q-28).
 - [ ] On hold: order system of the pilot (Q-26), until its administrator is consulted.
 - [ ] **Pending modeling**: staff roles and permissions (Q-15) and subscription plans (Q-16), before the build phase.
 - [ ] Create a general email address for the project (tests, support notifications); owner task.
@@ -40,8 +40,9 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 <!-- Most recent first: ### YYYY-MM-DD · what happened -->
 
 ### 2026-12-28
+- Clickable prototypes v3: customer, waiter and panel (`design/prototype.md`).
 - Rounding up, one customer per purchase and claiming later with a code (D-42 to D-44; D-23 replaced).
-- Customer code, rewards per location, goals of the first version, survey as a module, alcohol excluded and product stock out of scope (D-45 to D-51). Points stay and rewards can be discounts, applied by the restaurant (D-52, D-53). The customer confirms the purchase (D-54). No claim limit; a report instead (D-55). Each reward is redeemed separately (D-56). Products are promoted with a reward on offer (D-57).
+- Customer code, rewards per location, goals of the first version, survey as a module, alcohol excluded and product stock out of scope (D-45 to D-51). Points stay and rewards can be discounts, applied by the restaurant (D-52, D-53). The customer confirms the purchase (D-54). No claim limit; a report instead (D-55). Each reward is redeemed separately (D-56). Products are promoted with a reward on offer (D-57). Customers join a program in the app before earning (D-58). Only the admin creates locations and programs (D-59).
 - Ideas recorded as notes and open questions (Q-32 to Q-44): cashback, customer code, confirmation and survey, rewards per location, categories and goals, other industries, membership at the pilot. Research on miles programs.
 
 ### 2026-12-24

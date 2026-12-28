@@ -49,4 +49,4 @@ Status: `open` · `answered → D-NN`. Owner: who has to answer (`product` = pro
 | Q-41 | How is a product or category promoted in the first version (D-47)? Suggested: a featured reward with dates, which needs no integration. A benefit for buying the product needs the order system (Q-26, D-50) | product | answered → D-57 |
 | Q-42 | For the second version (D-47). Benefit for returning: which one, and within how many days of the previous visit? | product | open |
 | Q-43 | Discount rewards (D-52): do points count on the amount paid after the discount (suggested), can only one discount be used per purchase (suggested), and is there a maximum amount for discounts on the whole order? | product | answered → D-53 |
-| Q-44 | When does a customer join a program (D-25)? Suggested: when confirming the first purchase at one of its locations; the confirmation screen names the program and asks to accept its terms once. If the first time is with the customer code (D-45), the terms are accepted in the app before the points can be used | product | open |
+| Q-44 | When does a customer join a program (D-25)? | product | answered → D-58 |

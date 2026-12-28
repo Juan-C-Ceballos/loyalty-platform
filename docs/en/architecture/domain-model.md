@@ -66,7 +66,7 @@ flowchart TD
 | `program` | The points program | Points per currency unit, expiry (D-22) |
 | `program_location` | Locations participating in a program | |
 | `customer` | The person, **global** account | Signs in with a one-time code by email or with Google (D-34); preferred locale; identification code, only to earn (D-45) |
-| `membership` | Customer ↔ Program: the customer's **wallet** in that program | One person can have several wallets; points are used only in the program's locations (D-25) |
+| `membership` | Customer ↔ Program: the customer's **wallet** in that program | One person can have several wallets; points are used only in the program's locations (D-25); created when the customer joins, before earning (D-58) |
 | `purchase` | Recorded by the location | Amount, receipt number, waiter, location |
 | `purchase_token` | The code of a purchase, shown as QR and as text | Random, single-use; valid for the claim period of the program (D-44). One customer per purchase (D-43) |
 | `points_transaction` | Ledger, **insert-only** | Type: earn, redeem, expire, adjust. Records the originating location |
@@ -91,7 +91,7 @@ flowchart TD
 ## The QR code
 A fixed QR code on the table does not work (anyone can scan it many times). Instead:
 1. The waiter enters the amount → the backend creates a random `purchase_token`, single-use, valid for the claim period of the program (1 month by default, D-44).
-2. The customer scans it, or enters it later on the website, signs in and confirms the purchase (D-54); in a single database transaction the backend marks the token as used and adds a ledger entry of type `earn` (the points credited). Scanning it again does nothing: the token is already used (D-21).
+2. The customer scans it, or enters it later on the website, signs in, joins the program if not a member yet (D-58) and confirms the purchase (D-54); in a single database transaction the backend marks the token as used and adds a ledger entry of type `earn` (the points credited). Scanning it again does nothing: the token is already used (D-21).
 3. Redemption is the other way round: the customer shows their redemption code and the waiter validates it.
 
 ## High-level architecture

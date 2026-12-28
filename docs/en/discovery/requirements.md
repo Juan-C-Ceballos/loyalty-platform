@@ -18,6 +18,7 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 | REQ-08 | Customers claim a purchase later by entering its code, within the period set by the program (D-44) | draft |
 | REQ-09 | Customers can answer a short satisfaction survey after each purchase that earns points, if the organization switches it on; configurable questions and frequency (D-48) | draft |
 | REQ-11 | Customers review the purchase (location, amount, points, account) and confirm it before receiving the points, or reject it (D-54) | draft |
+| REQ-12 | Customers join a program in the app, accepting its terms once, before earning points in it (D-58) | draft |
 
 ## Staff
 
@@ -33,11 +34,11 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 
 | ID | Requirement | Status |
 |---|---|---|
-| REQ-40 | Manage brands and locations, with assistance from the provider during the initial setup | draft |
-| REQ-41 | Configure the program, with assistance from the provider during the initial setup: see [`../product/configuration.md`](../product/configuration.md) | draft |
+| REQ-40 | Manage brands and locations, including creating them; admin only (D-59), with assistance from the provider during the initial setup | draft |
+| REQ-41 | Create programs and configure them; admin only (D-59), with assistance from the provider during the initial setup: see [`../product/configuration.md`](../product/configuration.md) | draft |
 | REQ-42 | Manage rewards (cost in points, stock, validity, translations) | agreed |
 | REQ-43 | Invite or create staff users and assign their roles; an organization always keeps at least one admin (D-18). Each waiter has their own account, which can store their number in the order system (D-40) | draft |
-| REQ-44 | Reports at organization and location level: points issued, redeemed and outstanding, active customers, cost of the rewards, new frequent customers, average time to redemption and ROAS (Q-30) | draft |
+| REQ-44 | Reports at organization and location level: points issued, redeemed, outstanding and about to expire (next 30, 60 and 90 days), active customers, cost of the rewards, new frequent customers, average time to redemption and ROAS (Q-30) | draft |
 | REQ-45 | Assign to each staff user one or more fixed roles (admin, location manager, waiter), per location where it applies (D-35, Q-15) | draft |
 | REQ-46 | Assign locations to programs: the points of a program are used only in its locations (D-25) | agreed |
 | REQ-47 | Configure the theme: enable the dark theme and set the brand colors (D-24) | agreed |

@@ -18,6 +18,7 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 | REQ-08 | Los clientes reclaman una compra después ingresando su código, dentro del plazo que define el programa (D-44) | draft |
 | REQ-09 | Los clientes pueden responder una encuesta breve de satisfacción después de cada compra que suma puntos, si la organización la activa; preguntas y frecuencia configurables (D-48) | draft |
 | REQ-11 | Los clientes revisan la compra (local, monto, puntos, cuenta) y la confirman antes de recibir los puntos, o la rechazan (D-54) | draft |
+| REQ-12 | Los clientes se unen a un programa en la app, aceptando sus términos una sola vez, antes de sumar puntos en él (D-58) | draft |
 
 ## Personal
 
@@ -33,11 +34,11 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 
 | ID | Requerimiento | Estado |
 |---|---|---|
-| REQ-40 | Gestionar marcas y locales, con asesoramiento del proveedor durante la puesta en marcha | draft |
-| REQ-41 | Configurar el programa, con asesoramiento del proveedor durante la puesta en marcha: ver [`../product/configuration.md`](../product/configuration.md) | draft |
+| REQ-40 | Gestionar marcas y locales, incluso crearlos; solo el administrador (D-59), con asesoramiento del proveedor durante la puesta en marcha | draft |
+| REQ-41 | Crear programas y configurarlos; solo el administrador (D-59), con asesoramiento del proveedor durante la puesta en marcha: ver [`../product/configuration.md`](../product/configuration.md) | draft |
 | REQ-42 | Gestionar recompensas (costo en puntos, stock, vigencia, traducciones) | agreed |
 | REQ-43 | Invitar o crear usuarios del personal y asignarles roles; una organización siempre conserva al menos un admin (D-18). Cada camarero tiene su propia cuenta, que puede guardar su número en el sistema de comandas (D-40) | draft |
-| REQ-44 | Reportes a nivel de organización y de local: puntos emitidos, canjeados y pendientes, clientes activos, costo de las recompensas, nuevos clientes frecuentes, tiempo promedio hasta el canje y ROAS (Q-30) | draft |
+| REQ-44 | Reportes a nivel de organización y de local: puntos emitidos, canjeados, pendientes y por vencer (próximos 30, 60 y 90 días), clientes activos, costo de las recompensas, nuevos clientes frecuentes, tiempo promedio hasta el canje y ROAS (Q-30) | draft |
 | REQ-45 | Asignar a cada usuario del personal uno o más roles fijos (administrador, gerente del local, camarero), por local cuando corresponda (D-35, Q-15) | draft |
 | REQ-46 | Asignar locales a programas: los puntos de un programa se usan solo en sus locales (D-25) | agreed |
 | REQ-47 | Configurar el tema: habilitar el tema oscuro y definir los colores de la marca (D-24) | agreed |

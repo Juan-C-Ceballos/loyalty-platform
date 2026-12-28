@@ -210,3 +210,11 @@ La plataforma no tiene reglas ni configuración sobre la combinación de recompe
 
 ### D-57 · Los productos se promocionan con una recompensa en oferta
 2026-12-28. Responde Q-41. En la primera versión, un producto o una categoría se promociona con una recompensa en oferta: entre dos fechas cuesta menos puntos y aparece primero en la lista, por ejemplo un postre por 60 puntos en lugar de 100. Puede ser un artículo o un descuento (D-52) y no necesita integración. Un beneficio por comprar el producto espera a la integración con el sistema de comandas (Q-26).
+
+### D-58 · El cliente se une a un programa en la app antes de sumar
+2026-12-28. Responde Q-44. El cliente se une a un programa con un paso explícito en la app: la app muestra el programa y sus términos, y el cliente los acepta una sola vez. Recién entonces existe la billetera y puede recibir puntos. Una compra nunca suma por sí sola a un cliente a un programa.
+
+A quien escanea o reclama una compra de un programa al que todavía no se unió se le pide unirse primero; el código sigue vigente hasta que venza (D-44), así que la compra no se pierde. Con el código del cliente (D-45), el camarero ve que el cliente no se unió y no se acreditan puntos; se usa en su lugar el código QR de la compra.
+
+### D-59 · Solo el administrador crea locales y programas
+2026-12-28. Responde parte de Q-15. El administrador de la organización crea y edita locales y programas desde el panel, sin aprobación del proveedor. El gerente del local y el camarero no pueden hacerlo. Un programa sin locales no se muestra a los clientes. Cuando un local pasa a otro programa, los puntos ya otorgados quedan en el anterior. Sigue abierto si un plan de suscripción limita la cantidad de locales (Q-16).

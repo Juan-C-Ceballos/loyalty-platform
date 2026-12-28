@@ -2,7 +2,22 @@
 
 **English** · [Español](../../es/design/prototype.md)
 
-## Version 2 (current)
+## Version 3 (current)
+
+Three self-contained HTML files in `design/prototype/v3/`, reflecting decisions up to D-58. Each one opens in a browser and needs no server.
+
+| File | For | What it covers |
+|---|---|---|
+| `customer.html` | Customer, phone | Sign-in, joining a program, wallets, scanning or entering a code, confirming the purchase, survey, rewards on offer, redemption code, activity, profile |
+| `waiter.html` | Waiter, phone | Sale with a QR code or with the customer code, repeated ticket, validating items and discounts, transactions of the day |
+| `panel.html` | Admin and location manager, computer | Indicators, points about to expire, rewards with offers and stock per location, reports, staff, creating programs and locations, program rules, survey questions, brand color |
+
+- **Connected**: opened in the same browser, they share the sample data. A sale recorded by the waiter can be confirmed by the customer, and a change in the panel shows in the app.
+- **Languages**: Spanish and English. Norwegian and Italian are missing.
+- **Limits**: fictitious data, illustrative QR codes, simulated camera, drawings instead of photographs. What the manager can do is a proposal (Q-15). Promotional emails and the platform backoffice are not included.
+- **Editing**: change the files in `v3/src/` and run `python design/prototype/v3/build.py`.
+
+## Version 2 (historical)
 
 `design/prototype/v2/index.html`: a self-contained, clickable HTML prototype that reflects decisions D-14 to D-32. Open it in a browser; it needs no server.
 
