@@ -65,10 +65,10 @@ flowchart TD
 | `location` | Physical restaurant | Belongs to a brand |
 | `program` | The points club | Points per currency unit, expiry (D-22) |
 | `program_location` | Locations participating in a program | |
-| `customer` | The person, **global** account | Signs in with email or phone + one-time code; preferred locale |
+| `customer` | The person, **global** account | Signs in with a one-time code by email or with Google (D-34); preferred locale |
 | `membership` | Customer ↔ Program: the customer's **wallet** in that program | One person can have several wallets; points are used only in the program's locations (D-25) |
 | `purchase` | Recorded by the location | Amount, receipt number, waiter, location |
-| `purchase_token` | The QR code of a purchase | Unique, single-use, expires within minutes |
+| `purchase_token` | The code of a purchase, shown as QR and as text | Random, single-use; valid for the claim period of the program (D-44). One customer per purchase (D-43) |
 | `points_transaction` | Ledger, **insert-only** | Type: earn, redeem, expire, adjust. Records the originating location |
 | `reward` | Catalog per location or program | Point cost, stock, validity, category (food, merch); translatable name and description |
 | `redemption` | A reward request | Code with expiry; validated by the waiter |
@@ -90,8 +90,8 @@ flowchart TD
 
 ## The QR code
 A fixed QR code on the table does not work (anyone can scan it many times). Instead:
-1. The waiter enters the amount → the backend creates a random `purchase_token`, single-use, expiring within a few minutes.
-2. The customer scans it and signs in; in a single database transaction the backend marks the token as used and adds a ledger entry of type `earn` (the points credited). Scanning it again does nothing: the token is already used (D-21).
+1. The waiter enters the amount → the backend creates a random `purchase_token`, single-use, valid for the claim period of the program (14 days by default, D-44).
+2. The customer scans it, or enters it later on the website, and signs in; in a single database transaction the backend marks the token as used and adds a ledger entry of type `earn` (the points credited). Scanning it again does nothing: the token is already used (D-21).
 3. Redemption is the other way round: the customer shows their redemption code and the waiter validates it.
 
 ## High-level architecture

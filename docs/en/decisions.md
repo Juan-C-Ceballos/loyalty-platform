@@ -90,6 +90,8 @@ Local is never production, and real data never leaves production.
 ### D-23 · No points without an account
 2026-12-20. Answers Q-09. Points are credited only to a signed-in customer who scans the purchase QR before it expires; purchases cannot be claimed later.
 
+**Replaced by D-44.**
+
 ### D-24 · Light and dark themes
 2026-12-20. Every app supports a light and a dark theme built with the same tokens (`design/brand.md`). Each organization decides whether its customers see the theme switch, and sets its logo and its primary and secondary colors; every color passes the contrast check in both themes, otherwise the platform adjusts it. Extends D-14.
 
@@ -143,3 +145,19 @@ Local is never production, and real data never leaves production.
 
 ### D-41 · The four launch languages are kept
 2026-12-24. Answers Q-31. Confirms D-03: `en`, `nb`, `es` and `it` from the start. Each organization enables the ones it needs; the pilot enables Norwegian and English.
+
+### D-42 · Points are rounded up
+2026-12-28. When the amount does not give a whole number of points, the result is rounded up: 645 NOK at 1 point per 10 earns 65 points. Complements D-33.
+
+### D-43 · One purchase, one customer
+2026-12-28. The points of a purchase are credited in full to a single customer, once. They are never split, even if several customers share the table.
+
+### D-44 · Purchases can be claimed later with a code
+2026-12-28. Replaces D-23 and answers Q-09 again. At busy times the customer should not have to scan or sign up at the table: they can take the code of the purchase and enter it later on the website. Points are still credited only to a signed-in customer.
+
+- The code is random and single-use. The receipt number is not enough: it is usually sequential and can be guessed.
+- The period to claim is set per program; 14 days by default.
+- Each account has a limit of claims (the value is open, Q-32).
+- The points expire counting from the purchase, not from the claim.
+
+Preprinted cards with a code were considered and rejected.

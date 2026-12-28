@@ -90,6 +90,8 @@ Local nunca es producción, y los datos reales nunca salen de producción.
 ### D-23 · No se acreditan puntos sin cuenta
 2026-12-20. Responde Q-09. Los puntos se acreditan solo a un cliente con sesión iniciada que escanea el QR de la compra antes de que venza; las compras no se pueden reclamar después.
 
+**Reemplazada por D-44.**
+
 ### D-24 · Temas claro y oscuro
 2026-12-20. Toda app admite un tema claro y uno oscuro construidos con los mismos tokens (`design/brand.md`). Cada organización decide si sus clientes ven el selector de tema, y define su logo y sus colores principal y secundario; cada color pasa el control de contraste en ambos temas; de lo contrario, la plataforma lo ajusta. Amplía D-14.
 
@@ -143,3 +145,19 @@ Local nunca es producción, y los datos reales nunca salen de producción.
 
 ### D-41 · Se mantienen los cuatro idiomas de lanzamiento
 2026-12-24. Responde Q-31. Confirma D-03: `en`, `nb`, `es` e `it` desde el inicio. Cada organización habilita los que necesita; el piloto habilita noruego e inglés.
+
+### D-42 · Los puntos se redondean hacia arriba
+2026-12-28. Cuando el monto no da un número entero de puntos, el resultado se redondea hacia arriba: 645 NOK a 1 punto cada 10 suman 65 puntos. Complementa D-33.
+
+### D-43 · Una compra, un solo cliente
+2026-12-28. Los puntos de una compra se acreditan completos a un único cliente, una sola vez. Nunca se dividen, aunque varios clientes compartan la mesa.
+
+### D-44 · Las compras se pueden reclamar después con un código
+2026-12-28. Reemplaza D-23 y responde de nuevo Q-09. En los momentos de mucha clientela, el cliente no debería tener que escanear ni registrarse en la mesa: puede llevarse el código de la compra e ingresarlo después en la página. Los puntos se siguen acreditando solo a un cliente con sesión iniciada.
+
+- El código es aleatorio y de un solo uso. El número de ticket no alcanza: suele ser correlativo y se puede adivinar.
+- El plazo para reclamar se define por programa; 14 días por defecto.
+- Cada cuenta tiene un límite de reclamos (el valor está abierto, Q-32).
+- Los puntos vencen contando desde la compra, no desde el reclamo.
+
+Las tarjetas preimpresas con un código se evaluaron y se descartaron.

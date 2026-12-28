@@ -14,6 +14,9 @@ Everything a customer can change without code. Set by the organization admin (or
 | Currency | Organization | **One per organization**, set at onboarding (D-04) |
 | Points per currency unit | Program | Default 1 point per 10 currency units (D-33) |
 | Points expiry | Program | Off or N months; default 24 months (D-22, D-36) |
+| Rounding | — | Not configurable: always up (D-42) |
+| Period to claim a purchase | Program | Default 14 days (D-44) |
+| Limit of claims per account | Program | Value pending (Q-32) |
 | Program locations | Program | Which locations share the program's points (D-25) |
 | Tiers | Program | In the MVP; rules pending (D-37, Q-25) |
 | Roles and permissions | Organization | Pending modeling (Q-15) |

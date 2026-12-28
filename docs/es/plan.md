@@ -18,7 +18,7 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 - [ ] **Próximo: design system.** Insumos: `docs/es/design/inspiration.md`, D-15 y REQ-60 a REQ-66; el propietario del producto entrega el resto de las funcionalidades de interfaz. A partir de ellos se definen componentes, pantallas y tokens finales en `docs/es/design/design-system.md` (reemplaza los tokens v0 de `brand.md`).
 - [x] Primera revisión enviada y respondida (`notes/2026-12-24-first-review-answers.md`).
 - [ ] **Definir el modelo de entrega** (Q-23, `business/delivery-model.md`): afecta billeteras, backoffice, hosting y precio.
-- [ ] Segunda ronda con el product owner: billeteras (Q-28), niveles (Q-25), reportes (Q-30).
+- [ ] Segunda ronda con el product owner: billeteras (Q-28), niveles (Q-25), reportes (Q-30), y las ideas del 2026-12-28 (Q-32 a Q-37, Q-39, Q-40). Q-33 (puntos o cashback) va primero: cambia las demás.
 - [ ] Rediseñar en el prototipo las pantallas del camarero para teléfono (D-38), con los comentarios sobre las billeteras.
 - [ ] En espera: sistema de comandas del piloto (Q-26), hasta consultar a su administrador.
 - [ ] **Pendiente de modelar**: roles y permisos del personal (Q-15) y planes de suscripción (Q-16), antes de la fase de construcción.
@@ -38,6 +38,10 @@ Objetivo: acordar los requerimientos del MVP con el product owner. El trabajo se
 ## Registro
 
 <!-- Lo más reciente primero: ### YYYY-MM-DD · qué ocurrió -->
+
+### 2026-12-28
+- Redondeo hacia arriba, un solo cliente por compra y reclamo posterior con un código (D-42 a D-44; D-23 reemplazada).
+- Ideas registradas como notas y preguntas abiertas (Q-32 a Q-40): cashback, código del cliente, confirmación y encuesta, recompensas por local, categorías y objetivos, otros rubros, sistema de socios del piloto. Investigación sobre programas de millas.
 
 ### 2026-12-24
 - Primera revisión respondida: rol de camarero, vencimiento a 24 meses, emails promocionales y niveles en el MVP, pantallas del camarero mobile first (D-35 a D-38); 12 requerimientos acordados.

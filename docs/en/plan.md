@@ -18,7 +18,7 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 - [ ] **Next: design system.** Inputs: `docs/en/design/inspiration.md`, D-15 and REQ-60 to REQ-66; the owner provides the remaining interface features. From them, define components, screens and final tokens in `docs/en/design/design-system.md` (replaces the v0 tokens of `brand.md`).
 - [x] First review sent and answered (`notes/2026-12-24-first-review-answers.md`).
 - [ ] **Decide the delivery model** (Q-23, `business/delivery-model.md`): it affects wallets, backoffice, hosting and price.
-- [ ] Second round with the product owner: wallets (Q-28), tiers (Q-25), reports (Q-30).
+- [ ] Second round with the product owner: wallets (Q-28), tiers (Q-25), reports (Q-30), and the ideas of 2026-12-28 (Q-32 to Q-37, Q-39, Q-40). Q-33 (points or cashback) goes first: it changes the others.
 - [ ] Redesign the waiter screens for a phone in the prototype (D-38), with the feedback on wallets.
 - [ ] On hold: order system of the pilot (Q-26), until its administrator is consulted.
 - [ ] **Pending modeling**: staff roles and permissions (Q-15) and subscription plans (Q-16), before the build phase.
@@ -38,6 +38,10 @@ Goal: agree on the MVP requirements with the product owner. Work happens in [`do
 ## Log
 
 <!-- Most recent first: ### YYYY-MM-DD · what happened -->
+
+### 2026-12-28
+- Rounding up, one customer per purchase and claiming later with a code (D-42 to D-44; D-23 replaced).
+- Ideas recorded as notes and open questions (Q-32 to Q-40): cashback, customer code, confirmation and survey, rewards per location, categories and goals, other industries, membership at the pilot. Research on miles programs.
 
 ### 2026-12-24
 - First review answered: waiter role, 24-month expiry, promotional emails and tiers in the MVP, mobile-first waiter screens (D-35 to D-38); 12 requirements agreed.

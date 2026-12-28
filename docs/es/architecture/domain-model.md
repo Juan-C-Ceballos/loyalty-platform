@@ -65,10 +65,10 @@ flowchart TD
 | `location` | Restaurante físico | Pertenece a una marca |
 | `program` | El club de puntos | Puntos por unidad de moneda, vencimiento (D-22) |
 | `program_location` | Locales que participan en un programa | |
-| `customer` | La persona, cuenta **global** | Inicia sesión con email o teléfono + código de un solo uso; locale preferido |
+| `customer` | La persona, cuenta **global** | Inicia sesión con un código de un solo uso por email o con Google (D-34); locale preferido |
 | `membership` | Cliente ↔ Programa: la **billetera** del cliente en ese programa | Una persona puede tener varias billeteras; los puntos se usan solo en los locales del programa (D-25) |
 | `purchase` | Registrada por el local | Monto, número de ticket, camarero, local |
-| `purchase_token` | El código QR de una compra | Único, de un solo uso, vence en minutos |
+| `purchase_token` | El código de una compra, mostrado como QR y como texto | Aleatorio, de un solo uso; válido durante el plazo de reclamo del programa (D-44). Un solo cliente por compra (D-43) |
 | `points_transaction` | Ledger, **insert-only** | Tipo: earn, redeem, expire, adjust. Registra el local de origen |
 | `reward` | Catálogo por local o programa | Costo en puntos, stock, vigencia, categoría (comida, merch); nombre y descripción traducibles |
 | `redemption` | Un pedido de recompensa | Código con vencimiento; lo valida el camarero |
@@ -90,8 +90,8 @@ flowchart TD
 
 ## El código QR
 Un código QR fijo en la mesa no es válido (cualquiera puede escanearlo muchas veces). En cambio:
-1. El camarero ingresa el monto → el backend crea un `purchase_token` aleatorio, de un solo uso, que vence en pocos minutos.
-2. El cliente lo escanea e inicia sesión; en una sola transacción de base de datos el backend marca el token como usado y agrega un movimiento del ledger de tipo `earn` (los puntos acreditados). Escanearlo de nuevo no tiene efecto: el token ya está usado (D-21).
+1. El camarero ingresa el monto → el backend crea un `purchase_token` aleatorio, de un solo uso, válido durante el plazo de reclamo del programa (14 días por defecto, D-44).
+2. El cliente lo escanea, o lo ingresa después en la página, e inicia sesión; en una sola transacción de base de datos el backend marca el token como usado y agrega un movimiento del ledger de tipo `earn` (los puntos acreditados). Escanearlo de nuevo no tiene efecto: el token ya está usado (D-21).
 3. El canje funciona a la inversa: el cliente muestra su código de canje y el camarero lo valida.
 
 ## Arquitectura de alto nivel

@@ -15,6 +15,7 @@ Estado: `draft` (propuesto, a revisar) · `agreed` (aprobado por el product owne
 | REQ-05 | Los clientes piden una recompensa y reciben un código de canje con vencimiento | agreed |
 | REQ-06 | Los clientes eligen el idioma de la app entre los habilitados por la organización (el piloto habilita noruego e inglés) | agreed |
 | REQ-07 | Los clientes pueden exportar y borrar sus datos | agreed |
+| REQ-08 | Los clientes reclaman una compra después ingresando su código, dentro del plazo que define el programa (D-44) | draft |
 | REQ-95 | Los clientes tienen un nivel con sus propios beneficios (D-37, Q-25) | draft |
 
 ## Personal

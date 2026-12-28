@@ -17,7 +17,7 @@ Una plataforma de fidelización de clientes para restaurantes, vendida como **li
 - **Solo web**: PWA instalable, sin tiendas de apps.
 
 ## Flujos principales
-1. **Ganar**: el camarero ingresa el monto → código QR de un solo uso que vence en minutos → el cliente lo escanea → se acreditan los puntos.
+1. **Ganar**: el camarero ingresa el monto → código de un solo uso, mostrado como QR y texto → el cliente lo escanea, o lo ingresa después en la página (D-44) → se acreditan los puntos.
 2. **Canjear**: el cliente elige una recompensa → código de canje con vencimiento → el camarero lo valida → se descuentan puntos y stock.
 
 Lo que el sistema debe hacer, ítem por ítem: [`../discovery/requirements.md`](../discovery/requirements.md).

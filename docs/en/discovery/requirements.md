@@ -15,6 +15,7 @@ Status: `draft` (proposed, to review) · `agreed` (approved by the product owner
 | REQ-05 | Customers request a reward and get a time-limited redemption code | agreed |
 | REQ-06 | Customers choose the app language among those enabled by the organization (the pilot enables Norwegian and English) | agreed |
 | REQ-07 | Customers can export and delete their data | agreed |
+| REQ-08 | Customers claim a purchase later by entering its code, within the period set by the program (D-44) | draft |
 | REQ-95 | Customers have a tier with its own benefits (D-37, Q-25) | draft |
 
 ## Staff
